@@ -1,0 +1,1175 @@
+{
+  "version": "2026-12-10",
+  "revisado": false,
+  "fuente": {
+    "norma": "Ordenanza N.° 542-MVES",
+    "articulo": 14,
+    "publicacion": "El Peruano, Normas Legales, domingo 10 de mayo de 2026",
+    "pagina_pdf": 4,
+    "pagina_impresa": 47,
+    "url": "https://busquedas.elperuano.pe/dispositivo/NL/2513686-1"
+  },
+  "general": {
+    "disposicion": [
+      "17:00",
+      "20:00"
+    ],
+    "camion": [
+      "20:00",
+      "02:00"
+    ],
+    "frecuencia": "diaria"
+  },
+  "notas": [
+    "El sector XII no figura en la tabla del art. 14."
+  ],
+  "sectores": [
+    {
+      "id": "I",
+      "nombre": "Sector I",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "grupo-01",
+          "nombre": "Grupo 01",
+          "verificado": true
+        },
+        {
+          "id": "grupo-02",
+          "nombre": "Grupo 02",
+          "verificado": true
+        },
+        {
+          "id": "grupo-03",
+          "nombre": "Grupo 03",
+          "verificado": true
+        },
+        {
+          "id": "grupo-04",
+          "nombre": "Grupo 04",
+          "verificado": true
+        },
+        {
+          "id": "grupo-05",
+          "nombre": "Grupo 05",
+          "verificado": true
+        },
+        {
+          "id": "grupo-06",
+          "nombre": "Grupo 06",
+          "verificado": true
+        },
+        {
+          "id": "grupo-07",
+          "nombre": "Grupo 07",
+          "verificado": true
+        },
+        {
+          "id": "grupo-08",
+          "nombre": "Grupo 08",
+          "verificado": true
+        },
+        {
+          "id": "grupo-09",
+          "nombre": "Grupo 09",
+          "verificado": true
+        },
+        {
+          "id": "grupo-10",
+          "nombre": "Grupo 10",
+          "verificado": true
+        },
+        {
+          "id": "grupo-11",
+          "nombre": "Grupo 11",
+          "verificado": true
+        },
+        {
+          "id": "grupo-12",
+          "nombre": "Grupo 12",
+          "verificado": true
+        },
+        {
+          "id": "grupo-13",
+          "nombre": "Grupo 13",
+          "verificado": true
+        },
+        {
+          "id": "grupo-14",
+          "nombre": "Grupo 14",
+          "verificado": true
+        },
+        {
+          "id": "grupo-15",
+          "nombre": "Grupo 15",
+          "verificado": true
+        },
+        {
+          "id": "grupo-16",
+          "nombre": "Grupo 16",
+          "verificado": true
+        },
+        {
+          "id": "grupo-17",
+          "nombre": "Grupo 17",
+          "verificado": true
+        },
+        {
+          "id": "grupo-18",
+          "nombre": "Grupo 18",
+          "verificado": true
+        },
+        {
+          "id": "grupo-19",
+          "nombre": "Grupo 19",
+          "verificado": true
+        },
+        {
+          "id": "grupo-20",
+          "nombre": "Grupo 20",
+          "verificado": true
+        },
+        {
+          "id": "grupo-21",
+          "nombre": "Grupo 21",
+          "verificado": true
+        },
+        {
+          "id": "grupo-21a",
+          "nombre": "Grupo 21A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-22",
+          "nombre": "Grupo 22",
+          "verificado": true
+        },
+        {
+          "id": "grupo-22a",
+          "nombre": "Grupo 22A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-23",
+          "nombre": "Grupo 23",
+          "verificado": true
+        },
+        {
+          "id": "grupo-23a",
+          "nombre": "Grupo 23A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-24",
+          "nombre": "Grupo 24",
+          "verificado": true
+        },
+        {
+          "id": "grupo-26",
+          "nombre": "Grupo 26",
+          "verificado": true
+        },
+        {
+          "id": "grupo-25",
+          "nombre": "Grupo 25",
+          "verificado": true
+        },
+        {
+          "id": "grupo-25a",
+          "nombre": "Grupo 25A",
+          "verificado": true
+        },
+        {
+          "id": "conjunto-de-asentamientos-humanos-del-cerro-papa",
+          "nombre": "Conjunto de Asentamientos Humanos del Cerro Papa",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "II",
+      "nombre": "Sector II",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "grupo-01",
+          "nombre": "Grupo 01",
+          "verificado": true
+        },
+        {
+          "id": "grupo-02",
+          "nombre": "Grupo 02",
+          "verificado": true
+        },
+        {
+          "id": "grupo-03",
+          "nombre": "Grupo 03",
+          "verificado": true
+        },
+        {
+          "id": "grupo-04",
+          "nombre": "Grupo 04",
+          "verificado": true
+        },
+        {
+          "id": "grupo-05",
+          "nombre": "Grupo 05",
+          "verificado": true
+        },
+        {
+          "id": "grupo-06",
+          "nombre": "Grupo 06",
+          "verificado": true
+        },
+        {
+          "id": "grupo-07",
+          "nombre": "Grupo 07",
+          "verificado": true
+        },
+        {
+          "id": "grupo-08",
+          "nombre": "Grupo 08",
+          "verificado": true
+        },
+        {
+          "id": "grupo-09",
+          "nombre": "Grupo 09",
+          "verificado": true
+        },
+        {
+          "id": "grupo-10",
+          "nombre": "Grupo 10",
+          "verificado": true
+        },
+        {
+          "id": "grupo-11",
+          "nombre": "Grupo 11",
+          "verificado": true
+        },
+        {
+          "id": "grupo-12",
+          "nombre": "Grupo 12",
+          "verificado": true
+        },
+        {
+          "id": "grupo-13",
+          "nombre": "Grupo 13",
+          "verificado": true
+        },
+        {
+          "id": "grupo-14",
+          "nombre": "Grupo 14",
+          "verificado": true
+        },
+        {
+          "id": "grupo-15",
+          "nombre": "Grupo 15",
+          "verificado": true
+        },
+        {
+          "id": "grupo-16",
+          "nombre": "Grupo 16",
+          "verificado": true
+        },
+        {
+          "id": "grupo-17",
+          "nombre": "Grupo 17",
+          "verificado": true
+        },
+        {
+          "id": "grupo-18",
+          "nombre": "Grupo 18",
+          "verificado": true
+        },
+        {
+          "id": "grupo-19",
+          "nombre": "Grupo 19",
+          "verificado": true
+        },
+        {
+          "id": "grupo-20",
+          "nombre": "Grupo 20",
+          "verificado": true
+        },
+        {
+          "id": "grupo-21",
+          "nombre": "Grupo 21",
+          "verificado": true
+        },
+        {
+          "id": "grupo-21a",
+          "nombre": "Grupo 21A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-22",
+          "nombre": "Grupo 22",
+          "verificado": true
+        },
+        {
+          "id": "grupo-26",
+          "nombre": "Grupo 26",
+          "verificado": true
+        },
+        {
+          "id": "grupo-23",
+          "nombre": "Grupo 23",
+          "verificado": true
+        },
+        {
+          "id": "grupo-23a",
+          "nombre": "Grupo 23A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-24",
+          "nombre": "Grupo 24",
+          "verificado": true
+        },
+        {
+          "id": "grupo-24a",
+          "nombre": "Grupo 24A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-25",
+          "nombre": "Grupo 25",
+          "verificado": true
+        },
+        {
+          "id": "grupo-25a",
+          "nombre": "Grupo 25A",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "III",
+      "nombre": "Sector III",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "grupo-01",
+          "nombre": "Grupo 01",
+          "verificado": true
+        },
+        {
+          "id": "grupo-02",
+          "nombre": "Grupo 02",
+          "verificado": true
+        },
+        {
+          "id": "grupo-03",
+          "nombre": "Grupo 03",
+          "verificado": true
+        },
+        {
+          "id": "grupo-07",
+          "nombre": "Grupo 07",
+          "verificado": true
+        },
+        {
+          "id": "grupo-08",
+          "nombre": "Grupo 08",
+          "verificado": true
+        },
+        {
+          "id": "grupo-09",
+          "nombre": "Grupo 09",
+          "verificado": true
+        },
+        {
+          "id": "grupo-10",
+          "nombre": "Grupo 10",
+          "verificado": true
+        },
+        {
+          "id": "grupo-11",
+          "nombre": "Grupo 11",
+          "verificado": true
+        },
+        {
+          "id": "grupo-12",
+          "nombre": "Grupo 12",
+          "verificado": true
+        },
+        {
+          "id": "grupo-13",
+          "nombre": "Grupo 13",
+          "verificado": true
+        },
+        {
+          "id": "grupo-14",
+          "nombre": "Grupo 14",
+          "verificado": true
+        },
+        {
+          "id": "grupo-15",
+          "nombre": "Grupo 15",
+          "verificado": true
+        },
+        {
+          "id": "grupo-16",
+          "nombre": "Grupo 16",
+          "verificado": true
+        },
+        {
+          "id": "grupo-17",
+          "nombre": "Grupo 17",
+          "verificado": true
+        },
+        {
+          "id": "grupo-18",
+          "nombre": "Grupo 18",
+          "verificado": true
+        },
+        {
+          "id": "grupo-19",
+          "nombre": "Grupo 19",
+          "verificado": true
+        },
+        {
+          "id": "grupo-20",
+          "nombre": "Grupo 20",
+          "verificado": true
+        },
+        {
+          "id": "grupo-21",
+          "nombre": "Grupo 21",
+          "verificado": true
+        },
+        {
+          "id": "grupo-22",
+          "nombre": "Grupo 22",
+          "verificado": true
+        },
+        {
+          "id": "grupo-22a",
+          "nombre": "Grupo 22A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-23",
+          "nombre": "Grupo 23",
+          "verificado": true
+        },
+        {
+          "id": "grupo-23a",
+          "nombre": "Grupo 23A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-24",
+          "nombre": "Grupo 24",
+          "verificado": true
+        },
+        {
+          "id": "grupo-25",
+          "nombre": "Grupo 25",
+          "verificado": true
+        },
+        {
+          "id": "grupo-25a",
+          "nombre": "Grupo 25A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-26",
+          "nombre": "Grupo 26",
+          "verificado": true
+        },
+        {
+          "id": "grupo-27",
+          "nombre": "Grupo 27",
+          "verificado": true
+        },
+        {
+          "id": "grupo-27a",
+          "nombre": "Grupo 27A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-28",
+          "nombre": "Grupo 28",
+          "verificado": true
+        },
+        {
+          "id": "grupo-29",
+          "nombre": "Grupo 29",
+          "verificado": true
+        },
+        {
+          "id": "grupo-30",
+          "nombre": "Grupo 30",
+          "verificado": true
+        },
+        {
+          "id": "grupo-31",
+          "nombre": "Grupo 31",
+          "verificado": true
+        },
+        {
+          "id": "3ra-etapa-pachacamac",
+          "nombre": "3ra Etapa Pachacamac",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "IV",
+      "nombre": "Sector IV",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "1ra-etapa-de-pachacamac",
+          "nombre": "1ra Etapa de Pachacamac",
+          "verificado": true
+        },
+        {
+          "id": "2da-etapa-de-pachacamac",
+          "nombre": "2da Etapa de Pachacamac",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-principe-de-asturias",
+          "nombre": "AA.HH. Príncipe de Asturias",
+          "verificado": true
+        },
+        {
+          "id": "joshiyama",
+          "nombre": "Joshiyama",
+          "verificado": true
+        },
+        {
+          "id": "higuchi",
+          "nombre": "Higuchi",
+          "verificado": true
+        },
+        {
+          "id": "japon",
+          "nombre": "Japón",
+          "verificado": true
+        },
+        {
+          "id": "parcela-3c",
+          "nombre": "Parcela 3C",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-cristo-de-pachacamilla",
+          "nombre": "AA.HH. Cristo de Pachacamilla",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-los-portales",
+          "nombre": "AA.HH. Los Portales",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-santa-maria",
+          "nombre": "AA.HH. Santa María",
+          "verificado": true
+        },
+        {
+          "id": "sector-1-barrio-1",
+          "nombre": "Sector 1 Barrio 1",
+          "verificado": true
+        },
+        {
+          "id": "sector-1-barrio-2",
+          "nombre": "Sector 1 Barrio 2",
+          "verificado": true
+        },
+        {
+          "id": "sector-2-barrio-1",
+          "nombre": "Sector 2 Barrio 1",
+          "verificado": true
+        },
+        {
+          "id": "sector-2-barrio-2",
+          "nombre": "Sector 2 Barrio 2",
+          "verificado": true
+        },
+        {
+          "id": "sector-2-barrio-3",
+          "nombre": "Sector 2 Barrio 3",
+          "verificado": true
+        },
+        {
+          "id": "sector-2-barrio-4",
+          "nombre": "Sector 2 Barrio 4",
+          "verificado": true
+        },
+        {
+          "id": "parque-metropolitano",
+          "nombre": "Parque Metropolitano",
+          "verificado": true
+        },
+        {
+          "id": "parcela-3a-hoyada-alta-y-baja",
+          "nombre": "Parcela 3A (Hoyada Alta y Baja)",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "nombre": "Sector V",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "asoc-virgen-de-cocharcas",
+          "nombre": "Asoc. Virgen de Cocharcas",
+          "verificado": true
+        },
+        {
+          "id": "asoc-villa-de-jesus",
+          "nombre": "Asoc. Villa de Jesús",
+          "verificado": true
+        },
+        {
+          "id": "asoc-cruz-de-motupe",
+          "nombre": "Asoc. Cruz de Motupe",
+          "verificado": true
+        },
+        {
+          "id": "asoc-villa-del-mar",
+          "nombre": "Asoc. Villa del Mar",
+          "verificado": true
+        },
+        {
+          "id": "asoc-san-ramon",
+          "nombre": "Asoc. San Ramón",
+          "verificado": true
+        },
+        {
+          "id": "asoc-jesus-la-luz-del-mundo",
+          "nombre": "Asoc. Jesús la Luz del Mundo",
+          "verificado": true
+        },
+        {
+          "id": "asoc-granada",
+          "nombre": "Asoc. Granada",
+          "verificado": true
+        },
+        {
+          "id": "asoc-republica-de-francia",
+          "nombre": "Asoc. República de Francia",
+          "verificado": true
+        },
+        {
+          "id": "asoc-jose-maria-arguedas",
+          "nombre": "Asoc. José María Arguedas",
+          "verificado": true
+        },
+        {
+          "id": "lotizacion-m-capcha",
+          "nombre": "Lotización M. Capcha",
+          "verificado": true
+        },
+        {
+          "id": "apa-lurin",
+          "nombre": "APA Lurín",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "VI",
+      "nombre": "Sector VI",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "grupo-1",
+          "nombre": "Grupo 1",
+          "verificado": true
+        },
+        {
+          "id": "grupo-1a",
+          "nombre": "Grupo 1A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-2",
+          "nombre": "Grupo 2",
+          "verificado": true
+        },
+        {
+          "id": "grupo-2a",
+          "nombre": "Grupo 2A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-3",
+          "nombre": "Grupo 3",
+          "verificado": true
+        },
+        {
+          "id": "grupo-3a",
+          "nombre": "Grupo 3A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-4",
+          "nombre": "Grupo 4",
+          "verificado": true
+        },
+        {
+          "id": "grupo-4a",
+          "nombre": "Grupo 4A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-5",
+          "nombre": "Grupo 5",
+          "verificado": true
+        },
+        {
+          "id": "grupo-5a",
+          "nombre": "Grupo 5A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-6",
+          "nombre": "Grupo 6",
+          "verificado": true
+        },
+        {
+          "id": "grupo-6a",
+          "nombre": "Grupo 6A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-7",
+          "nombre": "Grupo 7",
+          "verificado": true
+        },
+        {
+          "id": "grupo-7a",
+          "nombre": "Grupo 7A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-8",
+          "nombre": "Grupo 8",
+          "verificado": true
+        },
+        {
+          "id": "grupo-8a",
+          "nombre": "Grupo 8A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-9",
+          "nombre": "Grupo 9",
+          "verificado": true
+        },
+        {
+          "id": "grupo-10",
+          "nombre": "Grupo 10",
+          "verificado": true
+        },
+        {
+          "id": "grupo-11",
+          "nombre": "Grupo 11",
+          "verificado": true
+        },
+        {
+          "id": "grupo-12-conafovicer",
+          "nombre": "Grupo 12 (CONAFOVICER)",
+          "verificado": true
+        },
+        {
+          "id": "grupo-11-conafovicer",
+          "nombre": "Grupo 11 (CONAFOVICER)",
+          "verificado": true
+        },
+        {
+          "id": "grupo-13-conafovicer",
+          "nombre": "Grupo 13 (CONAFOVICER)",
+          "verificado": true
+        },
+        {
+          "id": "asoc-viv-san-juan-de-miraflores",
+          "nombre": "Asoc. Viv. San Juan de Miraflores",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "VII",
+      "nombre": "Sector VII",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "grupo-1",
+          "nombre": "Grupo 1",
+          "verificado": true
+        },
+        {
+          "id": "grupo-1a",
+          "nombre": "Grupo 1A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-2",
+          "nombre": "Grupo 2",
+          "verificado": true
+        },
+        {
+          "id": "grupo-2a",
+          "nombre": "Grupo 2A",
+          "verificado": true
+        },
+        {
+          "id": "grupo-3",
+          "nombre": "Grupo 3",
+          "verificado": true
+        },
+        {
+          "id": "grupo-3a",
+          "nombre": "Grupo 3A",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-senor-de-los-milagros",
+          "nombre": "AA.HH. Señor de los Milagros",
+          "verificado": true
+        },
+        {
+          "id": "grupo-4",
+          "nombre": "Grupo 4",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "VIII",
+      "nombre": "Sector VIII",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "llanavilla",
+          "nombre": "Llanavilla",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-hijos-de-villa",
+          "nombre": "AA.HH. Hijos de Villa",
+          "verificado": true
+        },
+        {
+          "id": "parque-industrial-parcela-01",
+          "nombre": "Parque Industrial Parcela 01",
+          "verificado": true
+        },
+        {
+          "id": "parcela-02",
+          "nombre": "Parcela 02",
+          "verificado": true
+        },
+        {
+          "id": "parcela-2a",
+          "nombre": "Parcela 2A",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "IX",
+      "nombre": "Sector IX",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "grupo-1",
+          "nombre": "Grupo 1",
+          "verificado": true
+        },
+        {
+          "id": "grupo-2",
+          "nombre": "Grupo 2",
+          "verificado": true
+        },
+        {
+          "id": "grupo-3",
+          "nombre": "Grupo 3",
+          "verificado": true
+        },
+        {
+          "id": "grupo-4",
+          "nombre": "Grupo 4",
+          "verificado": true
+        },
+        {
+          "id": "grupo-5",
+          "nombre": "Grupo 5",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "X",
+      "nombre": "Sector X",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "oasis-grupo-1-grupo-2-grupo-2a-grupo-3-grupo-3a-grupo-4",
+          "nombre": "OASIS (Grupo 1 - Grupo 2 - Grupo 2A - Grupo 3 -Grupo 3A - Grupo 4)",
+          "verificado": true
+        },
+        {
+          "id": "ampliacion-oasis-grupo-1-grupo-2-grupo-3",
+          "nombre": "Ampliación OASIS (Grupo 1 - Grupo 2 - Grupo 3)",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-edilberto-ramos-grupo-1-grupo-2-grupo-3",
+          "nombre": "AA.HH. Edilberto Ramos (Grupo 1 - Grupo 2 - Grupo 3)",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-las-palmeras",
+          "nombre": "AA.HH. Las Palmeras",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-heroes-del-cenepa",
+          "nombre": "AA.HH. Héroes del Cenepa",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-valle-de-jesus",
+          "nombre": "AA.HH. Valle de Jesús",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-senor-del-morro-de-conchan",
+          "nombre": "AA.HH. Señor del Morro de Conchán",
+          "verificado": true
+        },
+        {
+          "id": "asociacion-de-viviendas-los-ficus-de-montecarlo",
+          "nombre": "Asociación de Viviendas Los Ficus de Montecarlo",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-mirador-de-villa-200-millas",
+          "nombre": "AA.HH. Mirador de Villa 200 Millas",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-jardines-de-pachacamac",
+          "nombre": "AA.HH. Jardines de Pachacamac",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-ida-lossio",
+          "nombre": "AA.HH. Ida Lossio",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-vina-del-mar",
+          "nombre": "AA.HH. Viña del Mar",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-laureles-de-villa",
+          "nombre": "AA.HH. Laureles de Villa",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "XI",
+      "nombre": "Sector XI",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "lomo-de-corvina-aa-hh-mirador-de-villa-aa-hh-11-de-diciembre-org-social-collasuyo-aa-hh-san-ignacio-de-loyola-grupo-3a-grupo-6",
+          "nombre": "Lomo de Corvina (AA.HH. Mirador de Villa/ AA.HH. 11 de diciembre/ Org. Social Collasuyo/ AA.HH. San Ignacio de Loyola/Grupo 3A/Grupo 6)",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-la-encantada-grupo-1-2",
+          "nombre": "AA.HH. La Encantada (Grupo 1 - 2)",
+          "verificado": true
+        },
+        {
+          "id": "zona-cementerio",
+          "nombre": "Zona Cementerio",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "XIII",
+      "nombre": "Sector XIII",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "zona-playa-venecia-barlovento-hipocampo-aa-hh-huertos-de-conchan-aa-hh-villa-el-milagro-aa-hh-santa-rosa-de-llanavilla",
+          "nombre": "Zona Playa (Venecia - Barlovento - Hipocampo - AA.HH. Huertos de Conchán - AA.HH. Villa El Milagro - AA.HH. Santa Rosa de Llanavilla)",
+          "verificado": true
+        }
+      ]
+    },
+    {
+      "id": "XIV",
+      "nombre": "Sector XIV",
+      "disposicion": [
+        "17:00",
+        "20:00"
+      ],
+      "camion": [
+        "20:00",
+        "02:00"
+      ],
+      "zonas": [
+        {
+          "id": "zona-vertientes-lado-norte-lado-sur",
+          "nombre": "Zona Vertientes (Lado Norte - Lado Sur)",
+          "verificado": true
+        },
+        {
+          "id": "asoc-rinconada-de-villa",
+          "nombre": "Asoc. Rinconada de Villa",
+          "verificado": true
+        },
+        {
+          "id": "asoc-inmaculada-concepcion",
+          "nombre": "Asoc. Inmaculada Concepción",
+          "verificado": true
+        },
+        {
+          "id": "asoc-santa-beatriz-de-villa-del-mar-asoc-santa-beatriz-de-surco",
+          "nombre": "Asoc. Santa Beatriz de Villa del Mar- Asoc. Santa Beatriz de Surco",
+          "verificado": true
+        },
+        {
+          "id": "asoc-santa-elena",
+          "nombre": "Asoc. Santa Elena",
+          "verificado": true
+        },
+        {
+          "id": "asoc-california",
+          "nombre": "Asoc. California",
+          "verificado": true
+        },
+        {
+          "id": "aa-hh-suc-colonizadores",
+          "nombre": "AA.HH. SUC Colonizadores",
+          "verificado": true
+        },
+        {
+          "id": "asoc-villa-flores",
+          "nombre": "Asoc. Villa Flores",
+          "verificado": true
+        },
+        {
+          "id": "residencial-unicachi",
+          "nombre": "Residencial Unicachi",
+          "verificado": true
+        },
+        {
+          "id": "ollarraya",
+          "nombre": "Ollarraya",
+          "verificado": true
+        },
+        {
+          "id": "condominios-n-1-2-3",
+          "nombre": "Condominios N° 1, 2, 3",
+          "verificado": true
+        },
+        {
+          "id": "agrosilves",
+          "nombre": "AGROSILVES",
+          "verificado": true
+        }
+      ]
+    }
+  ]
+}

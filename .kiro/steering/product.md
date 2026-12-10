@@ -9,7 +9,8 @@ Hackatón «AWS desde cero» (Código Facilito), vertical **Impacto social**. Pa
 - Fuente: **Ordenanza N.° 542-MVES, art. 14**. Franja para sacar residuos: **17:00–20:00**. Camión: **20:00–02:00**. Frecuencia diaria (art. 15).
 - Nunca confundir las dos franjas: mostrar siempre ambas por separado.
 - Presentar el servicio como **horario oficial programado**; la hora real del camión puede variar.
-- Solo `verificado: true` si la fila está transcrita del PDF oficial con su página. Un grupo sin verificar muestra el horario general y lo dice explícitamente.
+- El horario es **el mismo en todo el distrito**; por sector cambia solo la lista de zonas (grupos, AA.HH., asociaciones). Datos en `backend/data/horarios.json` (sector → zonas), transcritos de la tabla del art. 14 (El Peruano, página 4 del PDF). Ver `docs/fuentes/README.md`.
+- El sector XII no figura en la tabla: para él y para cualquier zona que no esté en la tabla, mostrar el horario general y decir explícitamente que la zona no aparece en la ordenanza.
 - Todo cálculo de hora se hace en **America/Lima** (UTC−5, sin horario de verano), en el servidor.
 - Incluir el enlace a Reporta Residuos (OEFA) para la basura botada en la vía pública.
 

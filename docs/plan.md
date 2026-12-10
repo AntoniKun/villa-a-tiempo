@@ -80,6 +80,8 @@ CLAUDE.md              una línea: «Lee .kiro/steering/*.md»
 
 ## Datos — `horarios.json`
 
+> **Actualización (10 dic):** ya está transcrita la tabla completa: 13 sectores y 193 zonas, todas con el mismo horario. El modelo real es sector → zonas, no sector → grupo. El esquema vigente es el de `backend/data/horarios.json` y los detalles están en `docs/fuentes/README.md`. El esquema de abajo es el boceto original.
+
 ```json
 {
   "version": "2026-12-11",
