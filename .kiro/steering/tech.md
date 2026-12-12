@@ -1,18 +1,29 @@
 # Tecnología
 
-- **Backend:** AWS Lambda en Python 3.13, detrás de API Gateway **HTTP API**. Sin frameworks web; ruteo por path en `app.py`.
-- **IaC:** AWS SAM (`template.yaml`). Todo recurso de AWS se define ahí, nada a mano en la consola (salvo Amplify y el Budget).
-- **Datos:** `backend/data/horarios.json` versionado y empaquetado con la Lambda. Sin base de datos en el MVP.
-- **Frontend:** HTML/CSS/JS estático sin framework ni build, móvil primero. Hosting en AWS Amplify.
-- **Monitoreo:** CloudWatch Logs y una alarma de errores de la Lambda.
-- **Costo objetivo:** capa gratuita (US$0–0,20). Hay un AWS Budget de US$1 con alerta.
+- **Región:** única, **us-east-1**.
+- **Backend:** AWS Lambda en **Python 3.12**, detrás de API Gateway **HTTP API**. Sin frameworks web; ruteo por path en `app.py`.
+- **IA y voz:** Amazon **Bedrock** (modelo económico: Amazon Nova Lite/Micro o Claude Haiku, `max_tokens` bajo) y Amazon **Polly** (voz neural en español: `es-US` Lupe/Pedro o `es-MX` Mia). Opcionales: Rekognition (`DetectLabels`), Transcribe, DynamoDB.
+- **Almacenamiento:** Amazon **S3** para la ordenanza, audios de Polly y fotos temporales, con lifecycle de 1 día en audios y fotos. Acceso por URL prefirmada.
+- **IaC:** AWS SAM (`template.yaml`). Todo recurso de AWS se define ahí (Lambda, API, bucket, lifecycle, permisos IAM mínimos, alarma), nada a mano en la consola salvo Amplify, el Budget y el acceso a modelos de Bedrock.
+- **Datos:** `backend/data/ordenanza.json` (curado a mano desde el PDF, un objeto por artículo con `texto` y `lectura_facil`), versionado y empaquetado con la Lambda. `backend/data/horarios.json` (sector → zonas) queda como dato de apoyo.
+- **Frontend:** HTML/CSS/JS estático sin framework ni build, móvil primero y accesible. Hosting en AWS Amplify desde el repo de GitHub.
+- **Monitoreo:** CloudWatch Logs, métricas y una alarma de errores de la Lambda.
+- **Costo:** objetivo de pocos USD. AWS Budget de **US$5** con alerta por correo.
+
+## Prohibido por costo
+
+- **No usar Bedrock Knowledge Bases con OpenSearch Serverless** (cobra por hora aunque no se use). La ordenanza es corta: meter el texto curado en el prompt («context stuffing»).
+- No dejar recursos con cobro por hora. Apagar o borrar todo después del 17 dic.
 
 ## Convenciones
 
-- `franja.py` es lógica pura (sin boto3 ni AWS): recibe la hora de Lima y el grupo, devuelve un dict. Así se prueba con pytest sin mocks.
-- Zona horaria: `zoneinfo.ZoneInfo("America/Lima")`; si el runtime no trae tzdata, usar un desfase fijo de UTC−5.
+- `estado.py` es lógica pura (sin boto3 ni AWS): recibe la hora de Lima y devuelve un dict. Se prueba con pytest sin mocks. Bordes obligatorios: 16:59, 17:00, 19:59, 20:00, 23:59, 00:30 y 01:59/02:00.
+- Zona horaria: `zoneinfo.ZoneInfo("America/Lima")`; si el runtime no trae tzdata, desfase fijo UTC−5.
 - La ventana del camión cruza la medianoche (20:00–02:00): tratarla explícitamente.
+- Los módulos que llaman a AWS (`ask.py`, `tts.py`, `reporte.py`) reciben el cliente de boto3 como parámetro para poder probarlos con stubs.
+- Prompt de Bedrock: contexto cerrado con `ordenanza.json`, español peruano sencillo, ~80 palabras, cita «(art. N)» obligatoria, vigencia desde enero de 2027 al hablar de multas.
 - Respuestas JSON con CORS habilitado para el dominio de Amplify.
+- Nunca subir credenciales al repo. Pedir confirmación antes de cualquier comando que cree recursos en AWS.
 
 ## Comandos
 

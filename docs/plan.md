@@ -1,170 +1,158 @@
 # Plan — Villa a Tiempo (Hackatón AWS desde cero, 11–14 dic 2026)
 
-## Contexto
+> **Versión 2 (12 dic 2026).** Reemplaza el plan del 10 dic (selector de sector y grupo). Origen del cambio: `VILLA_A_TIEMPO_CONTEXTO.md`. Equipo **Desvelados Yamtonio**: Antonio y Leysi.
 
-En muchas esquinas de Villa El Salvador (VES) se forman puntos de basura todos los días. Las calles no tienen letreros con el horario, los vecinos lo desconocen o lo olvidan, los perros rompen las bolsas y las multas anunciadas no cambian la conducta. **Villa a Tiempo** es para el vecino que quiere cumplir y no tiene cómo saber cuándo. Le dice si ya puede sacar sus residuos, cuándo abre la próxima franja y le deja un recordatorio en su calendario. Además genera un cartel con QR para pegar en la esquina. Quien bota basura al paso queda fuera del alcance: para eso la app enlaza a Reporta Residuos del OEFA.
+## Por qué cambió el enfoque
 
-- **Vertical:** Impacto social. Confirmar el jueves 11 que el tema anunciado lo permite.
-- **Restricción:** el proyecto se construye con **Kiro**. Claude Code es solo apoyo.
-- **Participación:** individual. Tiempo efectivo: unos 3,5 días.
+1. **El horario es igual en todo el distrito** (art. 14): elegir sector y grupo no aporta.
+2. **La ordenanza rige desde enero de 2027** (2026 es sensibilización): en semanas empiezan las multas y las reglas están en un PDF legal.
+3. **Reporta Residuos del OEFA ya existe**, pero no se instala en celulares nuevos (captura propia en un Samsung S25 Ultra), tiene 7 opiniones, no explica la ordenanza y no tiene voz. Postura: **complementarlo, no competir**.
+4. El **Reto 3** pide guiar a un usuario paso a paso, con foco en barreras tecnológicas y de accesibilidad.
+5. **Uso de AWS pesa 35 %** de la nota: Bedrock, Polly y S3 lo evidencian mucho más que una Lambda sola.
 
-## Lo que dice la ordenanza (verificado en El Peruano)
+## Reglas del hackatón
 
-Ordenanza N.° 542-MVES. Se apoya en el Plan de Rutas aprobado por la RGM N.° 306-2025-GM/MVES.
+- Entregable: **web funcional publicada en AWS con URL pública**; al menos un servicio de AWS; solo datos públicos o de prueba; proyecto original hecho entre el 11 y el 14.
+- Entregables: **repo público en GitHub con README**, enlace de la demo y **video de máximo 5 minutos** (si se pasa, descalificado). En la entrega final deben figurar ambos integrantes.
+- Criterios: uso de AWS 35 %, impacto 25 %, innovación 25 %, funcional y entregables 15 %.
+- Construir con ayuda de **Kiro** y contarlo en el README y el video. En este repo, Kiro genera el código del producto; Claude Code apoya con revisiones, depuración y documentación.
+- **Cierre:** 14 dic 2026, 23:59 UTC−6 = **15 dic, 00:59 en Lima**. ⚠️ El 14 dic 2026 es **lunes** (el contexto original lo llama domingo): confirmarlo en las bases. Meta interna: **entregar el lunes 14 antes de las 21:00 (Lima)**, con una versión entregable ya el domingo 13 por la noche.
 
-- **Art. 14.** La franja para sacar residuos es de **17:00 a 20:00**. El camión recoge en un único horario, de **20:00 a 02:00**. La tabla por sector y grupo **solo está en el PDF**, no en el HTML. También prevé un **servicio adicional** en zonas con problemas, según la disponibilidad de unidades. Eso probablemente explica que hayas visto al camión a las 12:00 o a las 14:00.
-- **Art. 15.** La frecuencia es diaria, de lunes a domingo.
-- **Art. 16.** Las juntas vecinales vigilan el cumplimiento de horarios y rutas. Esto respalda el cartel y el futuro reporte de vecinos.
-- **Art. 18.** Prohíbe sacar los residuos fuera del horario y anuncia multa. Los códigos de infracción también están en el PDF.
+## La solución
 
-**Implicación:** la franja de 17:00 a 20:00 rige para todos los vecinos. La tabla del PDF aporta el detalle por sector y grupo (microruta y ventana del camión). La app funciona aunque la tabla no esté completa: un grupo sin verificar muestra la franja general y avisa de la cobertura.
+**Villa a Tiempo**: asistente web por voz para cumplir la nueva ordenanza de residuos de VES y reportar problemas. Usuario: vecinos, sobre todo adultos mayores, personas con baja visión y con poca experiencia digital.
 
-## Alcance
+### MVP (en orden de prioridad)
 
-**MVP (obligatorio)**
-1. Elegir sector y grupo. Empieza con 2 sectores y 10 grupos transcritos del PDF; el resto aparece como «sin verificar».
-2. Estado en vivo:
-   - Antes de las 17:00: «Aún no. Abre hoy a las 17:00».
-   - Entre 17:00 y 20:00: «Puedes sacar tus residuos hasta las 20:00».
-   - Desde las 20:00: «La próxima franja abre mañana a las 17:00».
-3. Las dos franjas siempre visibles: horario para sacar los residuos y horario del camión. Lleva la leyenda «Horario oficial programado (Ord. 542-MVES, art. 14). La hora real del camión puede variar.»
-4. Fuente por fila: ordenanza, artículo, página del PDF y URL.
-5. Descarga de un `.ics` **recurrente diario** con aviso a las 16:45.
-6. Enlace a Reporta Residuos (OEFA).
-7. Reloj de demo: parámetro `ahora` para simular la hora. La respuesta lo marca como `simulado: true`. Es de solo lectura, así que no implica riesgo.
+1. **Estado ahora** (`/status`, determinístico): dentro de 17:00–20:00 → «Sí, hasta las 8:00 p. m.»; fuera → «La próxima franja abre hoy/mañana a las 5:00 p. m.». Siempre las dos franjas (sacar vs. camión) y el aviso «rige desde enero de 2027».
+2. **Pregúntale a Villa** (`/ask`, Bedrock): «¿me pueden multar?», «¿qué hago con el desmonte?», «¿puedo quemar basura?». Lectura fácil, cita del artículo, solo con el contenido de la ordenanza.
+3. **Escuchar** (`/tts`, Polly): voz neural en español en cada respuesta.
+4. **Recordatorio `.ics`**: diario a las 17:00 (`RRULE:FREQ=DAILY`, `TZID=America/Lima`).
+5. **Reporte guiado**: tipo de problema (camión no pasó / punto crítico / quema / desmonte) → foto (Rekognition detecta basura, desmonte o humo) → referencia del lugar → texto de reporte listo → botón a Reporta Residuos con instrucciones.
+6. **Accesibilidad**: micrófono grande, alto contraste, letra grande, lectura fácil, teclado, `aria-label`, sin depender solo del color.
 
-**Extra 1 (alto impacto, poco costo):** cartel imprimible por grupo, en formato A4, con la franja, el QR que abre la app con ese grupo elegido y la cita de la ordenanza.
+**Orden de recorte:** Transcribe (plan B: Web Speech API) → Rekognition → DynamoDB → Location. **Nunca se recortan:** status, Bedrock, Polly, `.ics` y reporte guiado (aunque sea sin foto).
 
-**Extra 2 (solo si sobra el sábado):** botón «¿Ya pasó el camión?» que guarda reportes en DynamoDB y muestra «visto hoy a las 14:10». Se presenta como vigilancia ciudadana (art. 16).
+**Fuera de alcance:** cuentas, WhatsApp/push, app nativa, mapa propio.
 
-**Fuera de alcance:** cuentas de usuario, notificaciones por WhatsApp o push, todos los sectores de VES y aplicación móvil nativa.
+## Lo que dice la ordenanza (542-MVES)
+
+| Tema | Qué dice | Artículo |
+|---|---|---|
+| Franja para sacar | 17:00–20:00 | 14 |
+| Camión | 20:00–02:00, horario único; servicio adicional en zonas con problemas | 14 |
+| Cobertura | 13 sectores (I–XI, XIII, XIV; no hay XII) | 14 |
+| Frecuencia | Diaria, lunes a domingo | 15 |
+| Cómo entregar | Bolsa negra bien cerrada, en puntos de acopio o donde se estacione el camión; vereda limpia | 9 |
+| Separación | Orgánicos e inorgánicos (Recicla VES) | 4 b |
+| Prohibido | Sacar fuera de horario o botar en la vía pública → multa | 18 |
+| Prohibido | Quemar residuos | 13 |
+| Desmonte | EO-RS o servicio especial municipal (TUSNE) | 8 |
+| No entregar | A recicladores informales no registrados | 7 |
+| Vigilancia | Juntas vecinales | 16 |
+| Multas nuevas | 03-149 romper bolsas (10 % UIT); 03-150 mercados sin acopio (100 %); 03-151 incinerar (50 %); 03-152 abandono de vehículo (100 %) | Disp. compl. |
+| Vigencia | Desde enero de 2027 | Art. segundo |
+
+Detalle y fuentes: `docs/fuentes/README.md`. La multa por sacar fuera de hora está en la Ordenanza 422-MVES (sin verificar: no dar monto).
 
 ## Arquitectura
 
 ```
-Vecino (celular)
-   │
-Amplify Hosting ── HTML/CSS/JS estático (index, cartel)
+Navegador / celular
+   │ HTTPS
+Amplify Hosting (frontend estático)
    │ fetch
 API Gateway HTTP API
    │
-Lambda Python 3.13 ── horarios.json (versionado, va dentro del paquete)
-   │
-CloudWatch: logs, métricas de errores y latencia, alarma de errores
+Lambda Python 3.12 ──► Bedrock (respuestas con contexto cerrado)
+   │               ├──► Polly (texto → MP3)
+   │               ├──► Rekognition (DetectLabels)      [recortable]
+   │               ├──► Transcribe (voz → texto)        [recortable]
+   │               └──► DynamoDB (reportes de prueba)   [recortable]
+   ▼
+S3 (audios y fotos temporales, lifecycle 1 día)
+CloudWatch (logs, métricas, alarma de errores)
+AWS Budgets (alerta de US$5) · IaC con AWS SAM · región us-east-1
 ```
 
-- La **IaC** se hace con **AWS SAM** (`template.yaml`): API, Lambda y alarma. La clase del 11 cubre IaC, monitoreo y costos, y esto lo demuestra.
-- El **frontend** es estático sin framework. Se carga rápido en el celular y no tiene paso de build.
-- **Costo:** capa gratuita, entre 0 y 0,20 USD. Hay que crear un **AWS Budget de 1 USD con alerta por correo** antes de desplegar.
-- **Por qué hay Lambda y no solo un JSON** (respuesta para el jurado): la hora oficial de Lima la calcula el servidor, así que no depende del reloj del celular. Hay una sola fuente de verdad para la app, el `.ics` y el cartel, el monitoreo es real y se puede crecer hacia los reportes.
+**Costo:** pocos USD. Sin Knowledge Bases ni OpenSearch Serverless (cobran por hora). Modelo económico con `max_tokens` bajo. Cachear en S3 audios de respuestas frecuentes.
 
-## Estructura del repo
+**Por qué el estado lo calcula Lambda y no el LLM:** la hora oficial de Lima sale del servidor (no del reloj del celular), es determinística, se prueba con pytest y evita alucinaciones. El LLM solo redacta y explica.
 
-```
-.kiro/steering/        product.md, tech.md, structure.md  (contexto que Kiro lee siempre)
-.kiro/specs/villa-a-tiempo/  requirements.md, design.md, tasks.md  (los genera Kiro desde este plan)
-backend/
-  src/app.py           handler de Lambda y ruteo por path
-  src/franja.py        lógica pura del estado de la franja (sin AWS)
-  src/ics.py           generación del .ics
-  data/horarios.json   datos transcritos
-  tests/               pytest
-template.yaml          SAM
-frontend/
-  index.html, app.js, styles.css
-  cartel.html, cartel.js, vendor/qrcode.min.js
-docs/fuentes/          enlace y capturas de las páginas del PDF usadas
-README.md              problema, demo, arquitectura, costos, cómo desplegar
-CLAUDE.md              una línea: «Lee .kiro/steering/*.md»
-```
+Estructura del repo y API: `.kiro/steering/structure.md`.
 
-## Datos — `horarios.json`
+## Datos — `backend/data/ordenanza.json`
 
-> **Actualización (10 dic):** ya está transcrita la tabla completa: 13 sectores y 193 zonas, todas con el mismo horario. El modelo real es sector → zonas, no sector → grupo. El esquema vigente es el de `backend/data/horarios.json` y los detalles están en `docs/fuentes/README.md`. El esquema de abajo es el boceto original.
+Curado a mano desde el PDF (arts. 4, 7, 8, 9, 13, 14, 15, 16, 18 y disposición complementaria):
 
 ```json
 {
-  "version": "2026-12-11",
-  "fuente": {"norma": "Ordenanza N.° 542-MVES", "articulo": 14,
-             "url": "https://busquedas.elperuano.pe/dispositivo/NL/2513686-1"},
-  "general": {"disposicion": ["17:00","20:00"], "camion": ["20:00","02:00"], "frecuencia": "diaria"},
-  "sectores": [
-    {"id": "I", "nombre": "Sector I", "grupos": [
-      {"id": "01", "verificado": true, "disposicion": ["17:00","20:00"],
-       "camion": ["20:00","02:00"], "pagina_pdf": 3, "nota": null}
-    ]}
-  ]
+  "norma": "Ordenanza N.° 542-MVES",
+  "fuente_url": "https://www.gob.pe/institucion/munivillaelsalvador/normas-legales/8117064-542-mves",
+  "vigencia": "Desde enero de 2027 (2026 es periodo de sensibilización)",
+  "franja_sacar": {"inicio": "17:00", "fin": "20:00"},
+  "servicio_camion": {"inicio": "20:00", "fin": "02:00"},
+  "frecuencia": "diaria",
+  "zona_horaria": "America/Lima",
+  "articulos": [
+    {"num": "14", "titulo": "Horario", "texto": "…", "lectura_facil": "…"}
+  ],
+  "sectores": ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XIII","XIV"]
 }
 ```
 
-La regla es que solo se marca `verificado: true` lo que está transcrito con su página del PDF.
-
-## API
-
-| Método | Ruta | Respuesta |
-|---|---|---|
-| GET | `/sectores` | sectores y grupos con su indicador `verificado` |
-| GET | `/franja?sector=I&grupo=01[&ahora=2026-12-14T20:15]` | `estado` (antes / dentro / despues), `mensaje`, `disposicion`, `camion`, `proxima_apertura`, `cierra_en_min`, `verificado`, `fuente`, `simulado` |
-| GET | `/ics?sector=I&grupo=01` | `text/calendar` con `RRULE:FREQ=DAILY`, `DTSTART` a las 17:00 en America/Lima y `VALARM -PT15M` |
-
-**Lógica de `franja.py`:** es una función pura, `calcular(ahora_lima, grupo) -> dict`. Lima está en UTC−5 y no tiene horario de verano. Se usa `zoneinfo("America/Lima")`, con respaldo a un desfase fijo de −5 si el runtime no trae `tzdata`. La ventana del camión cruza la medianoche (de 20:00 a 02:00), así que hay que tratarla aparte.
+`horarios.json` (13 sectores, 193 zonas, ya revisado) queda como apoyo, por ejemplo para responder «¿mi zona está en la ordenanza?».
 
 ## Pantallas (móvil primero)
 
-```
-┌──────────────────────────┐
-│ Villa a Tiempo           │
-│ [Sector I ▾] [Grupo 01 ▾]│
-│                          │
-│  ✅ Puedes sacar tus      │
-│     residuos hasta 20:00 │
-│     (cierra en 2 h 30)   │
-│                          │
-│ Sacar residuos: 17–20 h  │
-│ Pasa el camión: 20–02 h  │
-│ Horario programado ·     │
-│ Ord. 542-MVES art. 14 ↗  │
-│                          │
-│ [📅 Agregar recordatorio]│
-│ [🖨 Cartel para mi esquina]│
-│ ¿Basura botada? Reporta ↗│
-└──────────────────────────┘
-```
+Inicio (estado ahora + micrófono grande) → Respuesta (texto + Escuchar + Recordatorio) → Reportar (asistente de 4 pasos) → Acerca de (fuente oficial y aviso «Proyecto de hackathon. No es un servicio oficial de la Municipalidad ni del OEFA»).
 
-Si el grupo no está verificado, aparece el aviso «Grupo sin verificar: mostramos el horario general del distrito».
-
-## Cronograma
+## Cronograma (hora de Lima)
 
 | Día | Trabajo |
 |---|---|
-| **Mié 10 (hoy)** | Instalar Kiro. Preparar la cuenta de AWS con MFA, un usuario IAM para el CLI y el Budget de 1 USD. Instalar AWS CLI y SAM CLI. **Descargar el PDF de la ordenanza y transcribir 2 sectores y 10 grupos** con su página (esto no depende del tema). Crear el repo con `.kiro/steering/`. |
-| **Jue 11** | Clase de arranque: confirmar reglas, entregables y el formato del video. Ajustar la idea al tema si hace falta. En Kiro, generar la spec desde este plan. `franja.py` con tests. |
-| **Vie 12** | `app.py`, `/sectores` y `/franja`. `sam deploy`. Frontend `index.html` conectado a la API. Desplegar en Amplify. |
-| **Sáb 13** | `.ics`, cartel con QR, alarma de CloudWatch y pulido móvil. Si va bien, el Extra 2 (DynamoDB). |
-| **Dom 14** | Congelar el código a mediodía. README con arquitectura y costos. Grabar el video de la demo. Entregar con margen. |
+| **Sáb 12** | Setup de AWS: us-east-1, Budget de US$5, acceso a modelos de Bedrock, credenciales para CLI y SAM. Repo público con ambos como colaboradores. Actualizar steering (hecho) y generar la spec en Kiro. Curar `ordenanza.json`. `/status` con tests de bordes + `/reminder.ics`. **Primer deploy (SAM + Amplify) antes de dormir.** |
+| **Dom 13** | `/ask` (Bedrock) y `/tts` (Polly + S3). Frontend: inicio conectado a `/status`, respuesta con Escuchar. Reporte guiado (`/upload-url`, Rekognition, borrador, enlace OEFA). Alarma de CloudWatch. **Versión entregable por la noche.** |
+| **Lun 14** | Voz de entrada (Transcribe o Web Speech API). Accesibilidad y prueba en celulares reales. Diagrama en `docs/`. README. Grabar el video (≤ 4:45). **Entregar antes de las 21:00.** |
 
-**Recortes si se complica** (en este orden): sacar el Extra 2, luego el contador «cierra en», luego reducir a un sector. **Nunca se recortan** la respuesta de la franja, la fuente ni el calendario.
+## División de tareas
 
-## Demo (unos 2 minutos)
+- **Antonio:** backend en AWS (SAM, Lambda, Bedrock, Polly, Rekognition, DynamoDB), IAM y costos, diagrama y README.
+- **Leysi:** frontend accesible en Amplify, flujo del reporte guiado, textos en lectura fácil, guion y grabación del video.
+- **Ambos:** curar `ordenanza.json`, probar en celulares reales, commit final con ambos nombres.
 
-1. **Problema (20 s):** una foto de una esquina de tu zona con basura acumulada. «No hay ni un letrero con el horario.»
-2. **Wow:** Sector I, Grupo 01. Con el reloj a las 17:30 aparece «Puedes sacar hasta las 20:00». Al pasarlo a las 20:15 cambia a «La próxima franja abre mañana a las 17:00». Descargas el `.ics` y lo abres en el calendario: se repite todos los días.
-3. **Cartel:** el A4 con el QR. El celular escanea el QR y la app abre con ese grupo.
-4. **Confianza:** muestras la fila real de la ordenanza y su página, y la leyenda «horario programado».
-5. **AWS (20 s):** el diagrama, la plantilla SAM, un dashboard de CloudWatch y el costo de 0,0x USD.
-6. **Límite honesto:** «Para quien bota la basura al paso, enlazamos a OEFA.»
+## Demo y video (≤ 5 min)
+
+1. **0:00–0:30 Problema:** desde enero de 2027 hay multas; las reglas están en un PDF legal; la app del OEFA no se instala en un celular nuevo (captura).
+2. **0:30–1:00 Solución y usuario.**
+3. **1:00–3:00 Demo (momento wow):** reloj simulado `?now=…T21:00`. La vecina pregunta por voz «¿todavía puedo sacar mi basura?» y la app responde en voz: «No. Desde enero la franja es de 5 a 8 de la noche y podrían multarte (artículo 18). Mañana desde las 5 puedes sacarla. ¿Te pongo un recordatorio?». Un toque al `.ics`. Foto de una esquina y reporte listo para el OEFA en 3 toques.
+4. **3:00–4:15 AWS:** diagrama y servicio por servicio, SAM, CloudWatch y control de costos.
+5. **4:15–4:45 Impacto y próximos pasos:** otros distritos, quechua, WhatsApp, alianza con la Municipalidad o el OEFA.
+
+## Riesgos
+
+| Riesgo | Mitigación |
+|---|---|
+| Que se vea como «solo información» | Destacar voz, guía paso a paso y reporte |
+| Confundir franja y camión | Siempre ambas, con etiquetas claras |
+| Alucinaciones del LLM | Contexto cerrado, cita obligatoria, estado calculado en Lambda |
+| Costos inesperados | Sin OpenSearch Serverless, Budget de US$5, lifecycle en S3, apagar todo después del 17 |
+| La ordenanza aún no rige | Decirlo: «prepárate antes de enero de 2027» |
+| Falta de tiempo | Deploy temprano y orden de recorte |
+| Video de más de 5 min | Guion cronometrado, grabar con 4:45 como límite |
 
 ## Verificación
 
-- `pytest backend/tests`: casos en 16:59, 17:00, 19:59, 20:00, 23:59 y 00:30 (dentro de la ventana del camión que cruza la medianoche), además de un grupo sin verificar y un sector inexistente (debe dar 404).
-- `sam local start-api`, y `curl` a `/franja` con distintos valores de `ahora`.
-- Tras `sam deploy`, `curl` a la URL real y comprobar que la latencia y las invocaciones aparecen en CloudWatch.
-- Abrir el `.ics` en Google Calendar y en el calendario del celular, y comprobar que se repite y avisa a las 16:45.
-- Imprimir o ver en PDF el cartel y escanear el QR con el celular.
-- Probar en un celular real con datos móviles, no solo en la PC.
+- `pytest backend/tests`: bordes 16:59, 17:00, 19:59, 20:00, 23:59, 00:30, 01:59 y 02:00.
+- `sam local start-api` y `curl` a `/status?now=…` con varias horas.
+- `/ask` con preguntas dentro y fuera de la ordenanza (la segunda debe derivar a la Municipalidad, sin inventar).
+- Tras `sam deploy`: `curl` a la URL real; invocaciones y errores visibles en CloudWatch; costo en Billing.
+- `.ics` abierto en Google Calendar y en el celular: se repite y avisa.
+- Prueba en celular real con datos móviles, lector de pantalla y zoom.
 
-## Pendientes del usuario
+## Pendientes
 
-- Conseguir el PDF oficial de la ordenanza: la tabla por sector y grupo y los códigos de multa.
-- Tomar la foto de una esquina real para el pitch.
-- Decidir si se intenta el Extra 2 (reportes de vecinos) según cómo llegue el sábado.
+- Confirmar en las bases el día y la hora exactos del cierre.
+- Captura de Reporta Residuos en Google Play para el video.
+- Foto de una esquina real, sin personas identificables.
+- Revisar la Ordenanza 422-MVES (multa por sacar fuera de hora).
