@@ -1,0 +1,60 @@
+﻿AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+
+Description: >
+  Villa a Tiempo — Asistente de residuos para Villa El Salvador (Lima).
+  MVP mínimo: /status y /reminder.ics. Region: us-east-2.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures:
+      - x86_64
+    Timeout: 30
+    MemorySize: 256
+
+Resources:
+
+  VillaAtiempoApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+
+  VillaAtiempoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src.app.lambda_handler
+      CodeUri: backend/
+      Description: Handler principal de Villa a Tiempo
+      Environment:
+        Variables:
+          ASK_MODO: local
+      Events:
+        StatusGet:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VillaAtiempoApi
+            Path: /status
+            Method: GET
+        ReminderIcsGet:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VillaAtiempoApi
+            Path: /reminder.ics
+            Method: GET
+
+Outputs:
+  ApiUrl:
+    Description: URL base del API Gateway (HTTP API)
+    Value: !Sub "https://${VillaAtiempoApi}.execute-api.${AWS::Region}.amazonaws.com"
+  FunctionArn:
+    Description: ARN de la funcion Lambda
+    Value: !GetAtt VillaAtiempoFunction.Arn

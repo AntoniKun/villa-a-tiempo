@@ -103,7 +103,7 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 ### Wave 3.5 — `template.yaml` mínimo + primer deploy
 
-- [ ] 7.7 Escribir `template.yaml` mínimo: `AWS::Serverless::Function` (Python 3.12, `Handler: src.app.lambda_handler`, `CodeUri: backend/`, timeout 30 s, memoria 256 MB, `ASK_MODO: local`) + `AWS::Serverless::HttpApi` con `CorsConfiguration` (GET, POST, OPTIONS; Content-Type) con rutas `GET /status` y `GET /reminder.ics`
+- [x] 7.7 Escribir `template.yaml` mínimo: `AWS::Serverless::Function` (Python 3.12, `Handler: src.app.lambda_handler`, `CodeUri: backend/`, timeout 30 s, memoria 256 MB, `ASK_MODO: local`) + `AWS::Serverless::HttpApi` con `CorsConfiguration` (GET, POST, OPTIONS; Content-Type) con rutas `GET /status` y `GET /reminder.ics`
   _Requirements: 7.1, 7.2, 7.6_
 - [ ] 7.8 Ejecutar `sam build` y verificar que `.aws-sam/build/VillaAtiempoFunction/data/ordenanza.json` existe
   _Requirements: 7.6_
