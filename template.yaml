@@ -1,4 +1,4 @@
-﻿AWSTemplateFormatVersion: "2010-09-09"
+AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 
 Description: >
@@ -22,18 +22,15 @@ Resources:
         Rules:
           - Id: expire-tts
             Status: Enabled
-            Filter:
-              Prefix: tts/
+            Prefix: tts/
             ExpirationInDays: 1
           - Id: expire-fotos
             Status: Enabled
-            Filter:
-              Prefix: fotos/
+            Prefix: fotos/
             ExpirationInDays: 1
           - Id: expire-audios
             Status: Enabled
-            Filter:
-              Prefix: audios/
+            Prefix: audios/
             ExpirationInDays: 1
       CorsConfiguration:
         CorsRules:
