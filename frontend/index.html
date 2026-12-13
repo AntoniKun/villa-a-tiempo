@@ -5,16 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <title>Villa a Tiempo — Residuos VES</title>
+
+  <!-- Fuente Lexend -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Material Symbols Rounded (relleno) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0&display=block" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <!-- ── 1. Aviso de hackathon ───────────────────────────────────────────── -->
   <div class="aviso-hackathon" role="note">
-    ⚠️ Proyecto de hackathon. No es un servicio oficial de la Municipalidad ni del OEFA.
+    <span class="material-symbols-rounded" aria-hidden="true">warning</span>
+    Proyecto de hackathon. No es un servicio oficial de la Municipalidad ni del OEFA.
   </div>
 
   <!-- ── 2. Encabezado ──────────────────────────────────────────────────── -->
@@ -48,14 +55,14 @@
       <!-- Franjas siempre visibles -->
       <div class="franjas" aria-label="Horarios del servicio de recojo">
         <div class="franja">
-          <span class="franja-icono" aria-hidden="true">🟢</span>
+          <span class="material-symbols-rounded franja-icono" aria-hidden="true" style="font-size:28px">schedule</span>
           <div>
             <strong>Puedes sacar:</strong>
             <span class="franja-hora">17:00 a 20:00</span>
           </div>
         </div>
         <div class="franja">
-          <span class="franja-icono" aria-hidden="true">🚛</span>
+          <span class="material-symbols-rounded franja-icono" aria-hidden="true" style="font-size:28px">local_shipping</span>
           <div>
             <strong>Camión:</strong>
             <span class="franja-hora">20:00 a 02:00</span>
@@ -70,14 +77,15 @@
         <button id="btn-escuchar-estado"
                 class="btn-escuchar"
                 aria-label="Escuchar el estado del horario en voz alta">
-          🔊 Escuchar
+          <span class="material-symbols-rounded" aria-hidden="true">volume_up</span>
+          Escuchar
         </button>
         <a id="enlace-ics"
            href="#"
            class="btn-recordatorio"
            download="recordatorio-basura.ics"
            aria-label="Descargar recordatorio diario para el calendario a las 17:00">
-          📅 Recordatorio diario
+          Recordatorio diario
         </a>
       </div>
 
@@ -98,7 +106,8 @@
         <button id="btn-microfono"
                 class="btn-mic oculto"
                 aria-label="Dictar pregunta por micrófono">
-          🎙️
+          <span class="material-symbols-rounded" aria-hidden="true">mic</span>
+          Hablar
         </button>
       </div>
 
@@ -109,15 +118,15 @@
       <div class="chips-ejemplos" role="group" aria-label="Preguntas de ejemplo">
         <button class="chip btn-ejemplo" data-pregunta="¿Puedo quemar basura?"
                 aria-label="Pregunta de ejemplo: ¿Puedo quemar basura?">
-          🔥 ¿Puedo quemar basura?
+          ¿Puedo quemar basura?
         </button>
         <button class="chip btn-ejemplo" data-pregunta="¿Qué hago con el desmonte?"
                 aria-label="Pregunta de ejemplo: ¿Qué hago con el desmonte?">
-          🧱 ¿Qué hago con el desmonte?
+          ¿Qué hago con el desmonte?
         </button>
         <button class="chip btn-ejemplo" data-pregunta="¿Desde cuándo hay multas?"
                 aria-label="Pregunta de ejemplo: ¿Desde cuándo hay multas?">
-          📋 ¿Desde cuándo hay multas?
+          ¿Desde cuándo hay multas?
         </button>
       </div>
 
@@ -127,7 +136,8 @@
         <button id="btn-escuchar-respuesta"
                 class="btn-escuchar-chico"
                 aria-label="Escuchar la respuesta en voz alta">
-          🔊 Escuchar
+          <span class="material-symbols-rounded" aria-hidden="true">volume_up</span>
+          Escuchar
         </button>
         <audio id="audio-respuesta" aria-label="Audio de la respuesta"></audio>
       </div>
@@ -152,27 +162,27 @@
         <div class="mosaicos" role="group" aria-label="Tipo de problema">
           <button class="mosaico btn-opcion" data-tipo="Basura acumulada en la calle"
                   aria-label="Basura acumulada en la calle">
-            <span class="mosaico-emoji" aria-hidden="true">🗑️</span>
+            <span class="material-symbols-rounded mosaico-icono" aria-hidden="true" style="font-size:40px">delete</span>
             <span>Basura acumulada</span>
           </button>
           <button class="mosaico btn-opcion" data-tipo="Quema de basura"
                   aria-label="Quema de basura">
-            <span class="mosaico-emoji" aria-hidden="true">🔥</span>
+            <span class="material-symbols-rounded mosaico-icono" aria-hidden="true" style="font-size:40px">local_fire_department</span>
             <span>Quema de basura</span>
           </button>
           <button class="mosaico btn-opcion" data-tipo="Desmonte en la vía pública"
                   aria-label="Desmonte en la vía pública">
-            <span class="mosaico-emoji" aria-hidden="true">🧱</span>
+            <span class="material-symbols-rounded mosaico-icono" aria-hidden="true" style="font-size:40px">construction</span>
             <span>Desmonte</span>
           </button>
           <button class="mosaico btn-opcion" data-tipo="Camión no pasó"
                   aria-label="Camión no pasó">
-            <span class="mosaico-emoji" aria-hidden="true">🚛</span>
+            <span class="material-symbols-rounded mosaico-icono" aria-hidden="true" style="font-size:40px">local_shipping</span>
             <span>Camión no pasó</span>
           </button>
           <button class="mosaico mosaico-ancho btn-opcion" data-tipo="Otro problema de residuos"
                   aria-label="Otro problema de residuos">
-            <span class="mosaico-emoji" aria-hidden="true">📋</span>
+            <span class="material-symbols-rounded mosaico-icono" aria-hidden="true" style="font-size:40px">more_horiz</span>
             <span>Otro problema</span>
           </button>
         </div>
@@ -184,7 +194,8 @@
         <p class="ayuda">La foto sirve como evidencia. No es obligatoria.</p>
         <label for="campo-foto" class="btn-foto" tabindex="0"
                aria-label="Tomar o elegir foto del problema">
-          <span aria-hidden="true">📷</span> Tomar o elegir foto
+          <span class="material-symbols-rounded" aria-hidden="true">photo_camera</span>
+          Tomar o elegir foto
         </label>
         <input id="campo-foto"
                type="file"
@@ -197,16 +208,16 @@
           <p id="nombre-foto" class="texto-foto"></p>
         </div>
         <p class="aviso-privacidad-foto">
-          <span aria-hidden="true">🔒</span> No tomes fotos de personas.
+          No tomes fotos de personas.
         </p>
         <div class="fila-botones">
           <button id="btn-sin-foto" class="btn-secundario"
                   aria-label="Continuar sin foto">
-            Continuar sin foto →
+            Continuar sin foto
           </button>
           <button id="btn-con-foto" class="btn-primario oculto"
                   aria-label="Continuar con la foto seleccionada">
-            Continuar con foto →
+            Continuar con foto
           </button>
         </div>
       </div>
@@ -221,7 +232,7 @@
                aria-label="Referencia del lugar del problema" />
         <button id="btn-siguiente-paso3" class="btn-primario"
                 aria-label="Continuar al siguiente paso">
-          Continuar →
+          Continuar
         </button>
       </div>
 
@@ -231,7 +242,7 @@
         <p class="ayuda">Copia este texto y pégalo en el formulario del OEFA.</p>
 
         <div id="aviso-personas" class="aviso-personas oculto" role="alert">
-          <span aria-hidden="true">⚠️</span>
+          <span class="material-symbols-rounded" aria-hidden="true">warning</span>
           Tu foto parece tener personas. Para cuidar su privacidad, mejor no la adjuntes en la denuncia.
         </div>
 
@@ -243,10 +254,12 @@
 
         <button id="btn-copiar" class="btn-primario"
                 aria-label="Copiar el texto del reporte al portapapeles">
-          📋 Copiar texto
+          <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
+          Copiar texto
         </button>
         <p id="msg-copiado" class="msg-ok oculto" aria-live="polite">
-          ✅ ¡Copiado! Ahora pégalo en el formulario del OEFA.
+          <span class="material-symbols-rounded" aria-hidden="true">check_circle</span>
+          ¡Copiado! Ahora pégalo en el formulario del OEFA.
         </p>
 
         <div class="recuadro-instrucciones" aria-label="Pasos para enviar la denuncia al OEFA">
@@ -267,7 +280,8 @@
            rel="noopener noreferrer"
            class="btn-oefa"
            aria-label="Abrir formulario de denuncias del OEFA (se abre en nueva pestaña)">
-          Abrir formulario del OEFA ↗
+          <span class="material-symbols-rounded" aria-hidden="true">open_in_new</span>
+          Abrir formulario del OEFA
         </a>
 
         <button id="btn-nuevo-reporte" class="btn-secundario"
@@ -294,17 +308,17 @@
   <nav class="barra-nav" aria-label="Navegación principal">
     <button class="nav-btn" onclick="irA('seccion-estado')"
             aria-label="Ir a Ahora: estado del horario">
-      <span class="nav-icono" aria-hidden="true">🕔</span>
+      <span class="material-symbols-rounded nav-icono" aria-hidden="true" style="font-size:30px">schedule</span>
       <span class="nav-texto">Ahora</span>
     </button>
     <button class="nav-btn" onclick="irA('seccion-pregunta')"
             aria-label="Ir a Preguntar sobre la ordenanza">
-      <span class="nav-icono" aria-hidden="true">💬</span>
+      <span class="material-symbols-rounded nav-icono" aria-hidden="true" style="font-size:30px">chat</span>
       <span class="nav-texto">Preguntar</span>
     </button>
     <button class="nav-btn" onclick="irA('seccion-reporte')"
             aria-label="Ir a Reportar un problema">
-      <span class="nav-icono" aria-hidden="true">📸</span>
+      <span class="material-symbols-rounded nav-icono" aria-hidden="true" style="font-size:30px">photo_camera</span>
       <span class="nav-texto">Reportar</span>
     </button>
   </nav>

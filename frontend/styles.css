@@ -1,5 +1,5 @@
 /* Villa a Tiempo — estilos (rediseño Wave 8+)
-   Paleta VES · Atkinson Hyperlegible · Móvil primero · AA ≥ 4.5:1 */
+   Paleta VES · Lexend · Móvil primero · AA ≥ 4.5:1 */
 
 /* ============================================================
    Variables de color y tipografía
@@ -41,13 +41,23 @@ html {
 }
 
 body {
-  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, Arial, sans-serif;
+  font-family: 'Lexend', system-ui, sans-serif;
   background: var(--fondo);
   color: var(--azul);
   line-height: 1.5;
   min-height: 100vh;
   /* espacio para barra nav fija abajo */
   padding-bottom: 80px;
+}
+
+/* ── Material Symbols: color = currentColor siempre ─────────── */
+.material-symbols-rounded {
+  color: currentColor;
+  vertical-align: middle;
+  line-height: 1;
+  /* evita que el navegador los trate como texto */
+  font-size: inherit;
+  user-select: none;
 }
 
 /* ── Clases utilitarias ───────────────────────────────────────── */
@@ -224,10 +234,15 @@ main {
 .estado-camion { background: var(--amarillo-claro); border-left: 8px solid var(--amarillo); }
 
 .estado-icono {
-  font-size: 2rem;
+  font-size: 56px;
   line-height: 1;
   flex-shrink: 0;
+  /* color set per-state via clase parent */
 }
+
+.estado-si   .estado-icono { color: var(--azul); }
+.estado-no   .estado-icono { color: var(--rojo); }
+.estado-camion .estado-icono { color: var(--azul); }
 
 .estado-titulo {
   font-size: 2rem;   /* ~40px */
@@ -577,7 +592,7 @@ input[type="text"]:focus {
   border-color: var(--azul);
 }
 
-.mosaico-emoji { font-size: 2rem; line-height: 1; }
+.mosaico-icono { font-size: 40px; line-height: 1; }
 
 .mosaico-ancho {
   grid-column: 1 / -1;

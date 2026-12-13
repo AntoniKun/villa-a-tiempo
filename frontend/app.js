@@ -58,11 +58,17 @@ async function cargarEstado() {
 
     let clase, icono, titulo;
     if (datos.puede_sacar) {
-      clase = 'estado-si'; icono = '✅'; titulo = 'SÍ';
+      clase = 'estado-si';
+      icono = '<span class="material-symbols-rounded estado-icono" aria-hidden="true">check_circle</span>';
+      titulo = 'SÍ';
     } else if (datos.en_ruta_camion) {
-      clase = 'estado-camion'; icono = '🚛'; titulo = 'NO, LA FRANJA YA CERRÓ';
+      clase = 'estado-camion';
+      icono = '<span class="material-symbols-rounded estado-icono" aria-hidden="true">local_shipping</span>';
+      titulo = 'NO, LA FRANJA YA CERRÓ';
     } else {
-      clase = 'estado-no'; icono = '🚫'; titulo = 'NO';
+      clase = 'estado-no';
+      icono = '<span class="material-symbols-rounded estado-icono" aria-hidden="true">cancel</span>';
+      titulo = 'NO';
     }
 
     contenedor.innerHTML = `
@@ -79,7 +85,7 @@ async function cargarEstado() {
     // Vigencia
     const vigEl = $('estado-vigencia');
     if (datos.vigencia) {
-      vigEl.textContent = 'ℹ️ ' + datos.vigencia;
+      vigEl.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true" style="font-size:1.1em">info</span> ' + datos.vigencia;
       mostrar(vigEl);
     } else {
       ocultar(vigEl);
@@ -99,9 +105,9 @@ async function cargarEstado() {
    ============================================================ */
 async function escuchar(texto, audioEl, boton) {
   if (!texto) return;
-  const original = boton.textContent;
+  const original = boton.innerHTML;
   boton.disabled = true;
-  boton.textContent = '⏳';
+  boton.innerHTML = boton.innerHTML.replace(/>\s*\S.*$/, '> Cargando…');
   try {
     const datos = await llamarApi('/tts', {
       method: 'POST',
@@ -114,7 +120,7 @@ async function escuchar(texto, audioEl, boton) {
     alert(MSG_SIN_CONEXION);
   } finally {
     boton.disabled = false;
-    boton.textContent = original;
+    boton.innerHTML = original;
   }
 }
 
@@ -182,7 +188,7 @@ function iniciarMicrofono() {
 
   rec.onstart = () => {
     activo = true;
-    btn.textContent = '🔴';
+    btn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">mic</span> Grabando…';
     btn.setAttribute('aria-label', 'Grabando… Presiona para detener');
   };
   rec.onresult = e => {
@@ -191,7 +197,7 @@ function iniciarMicrofono() {
   };
   rec.onend = rec.onerror = () => {
     activo = false;
-    btn.textContent = '🎙️';
+    btn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">mic</span> Hablar';
     btn.setAttribute('aria-label', 'Dictar pregunta por micrófono');
   };
 }
