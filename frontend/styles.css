@@ -430,6 +430,7 @@ main {
 
 input[type="text"] {
   flex: 1;
+  min-width: 0;
   font-family: inherit;
   font-size: 1rem;
   color: var(--azul);
@@ -447,18 +448,23 @@ input[type="text"]:focus {
 }
 
 .btn-mic {
-  width: 64px;
-  height: 64px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 64px;
+  width: auto;
+  padding: 0 18px;
   background: var(--azul);
   color: var(--blanco);
   border: none;
-  border-radius: 50%;
-  font-size: 1.5rem;
+  border-radius: 32px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  white-space: nowrap;
 }
 
 .btn-mic:hover { background: #0a2d8a; }
