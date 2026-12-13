@@ -253,19 +253,19 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 ### Wave 9 — Verificación final
 
-- [ ] 24.1 `curl <API_URL>/ask -d '{"pregunta":"¿puedo quemar basura?"}'` y verificar campo `fuente` y que la respuesta cita art. 13
+- [x] 24.1 `curl <API_URL>/ask -d '{"pregunta":"¿puedo quemar basura?"}'` y verificar campo `fuente` y que la respuesta cita art. 13
   _Requirements: 2.7_
 - [ ] 24.2 `curl <API_URL>/ask` con `ASK_MODO=bedrock` activo y verificar `fuente: "bedrock"` (si la cuenta tiene cuota)
   _Requirements: 2.1_
 - [ ] 24.3 Verificar que el `.ics` descargado se importa en Google Calendar con repetición diaria y hora 17:00 Lima
   _Requirements: 4.3_
-- [ ] 24.4 Verificar logs y métrica de errores visibles en CloudWatch; confirmar que la alarma está configurada con `FunctionName`
+- [x] 24.4 Verificar logs y métrica de errores visibles en CloudWatch; confirmar que la alarma está configurada con `FunctionName`
   _Requirements: 7.5_
-- [ ] 25.1 Revisar contraste, aria-labels y navegación por teclado con axe o revisión manual
+- [x] 25.1 Revisar contraste, aria-labels y navegación por teclado con axe o revisión manual
   _Requirements: 9.4, 9.5_
-- [ ] 25.2 Verificar que el lifecycle de S3 está activo para los 3 prefijos de media
+- [x] 25.2 Verificar que el lifecycle de S3 está activo para los 3 prefijos de media
   _Requirements: 10.2_
-- [ ] 25.3 Verificar que CloudWatch no registra contenido de fotos ni texto de preguntas
+- [x] 25.3 Verificar que CloudWatch no registra contenido de fotos ni texto de preguntas
   _Requirements: 10.3_
 
 ## Notes
