@@ -299,3 +299,4 @@ Agrega una fila aquí como prueba de push (paso 4.5) y cada vez que termines una
 | 13 dic, 14:07 | Leysi | Puesta a punto (sección 4) y prueba de conexión con el repo | 112 passed | 50 / 50 |
 | 13 dic, 15:05 | Leysi | Ola A: ics.py, router /status y /reminder.ics (Kiro adelantó ask, tts y reporte, sin marcar) | 156 passed | ~41 / 50 |
 | 13 dic, 15:20 | Leysi | Ola B: template.yaml mínimo (sin StageName, etapa $default). Listo para `sam deploy` de Antonio | 156 passed | 40 / 50 |
+| 13 dic, 15:45 | Antonio | Primer deploy (stack villa-a-tiempo, us-east-2). API: https://x0x4c3lzh2.execute-api.us-east-2.amazonaws.com — /status, /reminder.ics y CORS probados con curl; `frontend/config.js` ya tiene la URL | 156 passed | — |

@@ -105,13 +105,13 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 - [x] 7.7 Escribir `template.yaml` mínimo: `AWS::Serverless::Function` (Python 3.12, `Handler: src.app.lambda_handler`, `CodeUri: backend/`, timeout 30 s, memoria 256 MB, `ASK_MODO: local`) + `AWS::Serverless::HttpApi` con `CorsConfiguration` (GET, POST, OPTIONS; Content-Type) con rutas `GET /status` y `GET /reminder.ics`
   _Requirements: 7.1, 7.2, 7.6_
-- [ ] 7.8 Ejecutar `sam build` y verificar que `.aws-sam/build/VillaAtiempoFunction/data/ordenanza.json` existe
+- [x] 7.8 Ejecutar `sam build` y verificar que `.aws-sam/build/VillaAtiempoFunction/data/ordenanza.json` existe
   _Requirements: 7.6_
-- [ ] 7.9 Ejecutar `sam deploy --guided` (pedir confirmación antes); anotar la URL del API Gateway en el output
+- [x] 7.9 Ejecutar `sam deploy --guided` (pedir confirmación antes); anotar la URL del API Gateway en el output
   _Requirements: 7.1_
-- [ ] 7.10 `curl <API_URL>/status` y verificar que devuelve JSON con `puede_sacar`, `franja` y `vigencia`; también ejecutar prueba preflight: `curl -i -X OPTIONS <API_URL>/status -H "Origin: https://ejemplo.com" -H "Access-Control-Request-Method: GET"` y verificar que la respuesta incluye `Access-Control-Allow-Origin` y `Access-Control-Allow-Methods`
+- [x] 7.10 `curl <API_URL>/status` y verificar que devuelve JSON con `puede_sacar`, `franja` y `vigencia`; también ejecutar prueba preflight: `curl -i -X OPTIONS <API_URL>/status -H "Origin: https://ejemplo.com" -H "Access-Control-Request-Method: GET"` y verificar que la respuesta incluye `Access-Control-Allow-Origin` y `Access-Control-Allow-Methods`
   _Requirements: 1.5, 1.9_
-- [ ] 7.11 `curl <API_URL>/reminder.ics` y verificar `Content-Type: text/calendar` y presencia de `RRULE`
+- [x] 7.11 `curl <API_URL>/reminder.ics` y verificar `Content-Type: text/calendar` y presencia de `RRULE`
   _Requirements: 4.1_
 
 ### Wave 4 — `ask.py`: plan B local
