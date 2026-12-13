@@ -68,7 +68,7 @@ Resources:
           ASK_MODO: local
           ALLOWED_ORIGIN: "https://villa-a-tiempo.amplify.app"
           BUCKET_NAME: !Ref MediaBucket
-          REKOGNITION_ENABLED: "false"
+          REKOGNITION_ENABLED: "true"
       Policies:
         - S3CrudPolicy:
             BucketName: !Ref MediaBucket
