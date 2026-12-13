@@ -10,7 +10,7 @@ backend/src/reporte.py        /upload-url y /report/analyze (Rekognition opciona
 backend/data/ordenanza.json   artículos curados (texto + lectura fácil)
 backend/data/horarios.json    sector → zonas (dato de apoyo)
 backend/tests/                pytest
-template.yaml                 SAM (us-east-1)
+template.yaml                 SAM (us-east-2)
 frontend/                     index.html, app.js, styles.css (Amplify)
 docs/plan.md                  plan aprobado (fuente de verdad del alcance)
 docs/fuentes/                 PDF y hallazgos de la ordenanza

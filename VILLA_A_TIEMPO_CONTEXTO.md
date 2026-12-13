@@ -134,7 +134,7 @@ IaC: AWS SAM o CDK (la clase de arranque recomendó infraestructura como código
 
 ### ⚠️ Decisiones de costo
 - **No usar Bedrock Knowledge Bases con OpenSearch Serverless**: cobra por hora aunque no se use (puede costar decenas de USD en 3 días). La ordenanza es corta: basta con **meter el texto curado (JSON por artículo) en el prompt** («context stuffing»). Si se quiere RAG, usar una alternativa de costo bajo y medirlo antes.
-- Región única: **us-east-1**. Activar el acceso a modelos de Bedrock en la consola antes de programar.
+- Región única: **us-east-2** (home region de la cuenta; otras regiones están denegadas). Activar el acceso a modelos de Bedrock en la consola antes de programar.
 - Bedrock: usar un modelo económico y rápido (familia Amazon Nova Lite/Micro o Claude Haiku), con `max_tokens` bajo.
 - Polly: voces neurales en español (por ejemplo `es-US` Lupe o Pedro, o `es-MX` Mia). Cachear en S3 los audios de respuestas frecuentes.
 - Lifecycle en S3 de 1 día para audios y fotos. Alarma de AWS Budgets de 5 USD.
@@ -194,7 +194,7 @@ IaC: AWS SAM o CDK (la clase de arranque recomendó infraestructura como código
 ## 6. Plan de implementación (sáb 12 → dom 14, hora de Lima)
 
 ### Sábado 12
-- [ ] **Setup:** cuenta AWS, región us-east-1, Budget de 5 USD, acceso a modelos de Bedrock, usuario IAM o credenciales para la CLI y SAM.
+- [ ] **Setup:** cuenta AWS, región us-east-2, Budget de 5 USD, acceso a modelos de Bedrock, credenciales con `aws login`.
 - [ ] Repositorio público `villa-a-tiempo` en GitHub con ambos como colaboradores; estructura `frontend/`, `backend/`, `data/`, `docs/`.
 - [ ] Curar `ordenanza.json` desde el PDF (arts. 4, 7, 8, 9, 13, 14, 15, 16, 18 y la disposición complementaria).
 - [ ] Backend con SAM: Lambda `/status` (lógica de hora y pruebas unitarias de bordes: 16:59, 17:00, 19:59, 20:00, 01:00) + `/reminder.ics`.
@@ -253,7 +253,7 @@ Se quitan en este orden: Transcribe → Rekognition → DynamoDB → Location.
 ```
 Lee VILLA_A_TIEMPO_CONTEXTO.md completo. Somos 2 principiantes en AWS y tenemos hasta el domingo 14/12 a las 21:00 (hora de Lima).
 1) Propón la estructura del repositorio y un plan de implementación por tareas pequeñas y verificables, siguiendo la sección 6 y el orden de recorte.
-2) Empieza por: template SAM (us-east-1) con API Gateway HTTP + Lambda Python 3.12 para /status y /reminder.ics, con pruebas unitarias de los bordes horarios en America/Lima.
+2) Empieza por: template SAM (us-east-2) con API Gateway HTTP + Lambda Python 3.12 para /status y /reminder.ics, con pruebas unitarias de los bordes horarios en America/Lima.
 3) Luego /ask (Bedrock, contexto cerrado desde data/ordenanza.json) y /tts (Polly + S3 con URL prefirmada).
 No uses Knowledge Bases con OpenSearch Serverless. Minimiza costos. Pregúntame antes de ejecutar cualquier comando que cree recursos en AWS.
 ```

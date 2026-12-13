@@ -72,7 +72,7 @@ Lambda Python 3.12 ──► Bedrock (respuestas con contexto cerrado)
    ▼
 S3 (audios y fotos temporales, lifecycle 1 día)
 CloudWatch (logs, métricas, alarma de errores)
-AWS Budgets (alerta de US$5) · IaC con AWS SAM · región us-east-1
+AWS Budgets (alerta de US$5) · IaC con AWS SAM · región us-east-2 (home region de la cuenta)
 ```
 
 **Costo:** pocos USD. Sin Knowledge Bases ni OpenSearch Serverless (cobran por hora). Modelo económico con `max_tokens` bajo. Cachear en S3 audios de respuestas frecuentes.
@@ -111,7 +111,7 @@ Inicio (estado ahora + micrófono grande) → Respuesta (texto + Escuchar + Reco
 
 | Día | Trabajo |
 |---|---|
-| **Sáb 12** | Setup de AWS: us-east-1, Budget de US$5, acceso a modelos de Bedrock, credenciales para CLI y SAM. Repo público con ambos como colaboradores. Actualizar steering (hecho) y generar la spec en Kiro. Curar `ordenanza.json`. `/status` con tests de bordes + `/reminder.ics`. **Primer deploy (SAM + Amplify) antes de dormir.** |
+| **Sáb 12** | Setup de AWS: us-east-2 (home region), Budget de US$5, acceso a modelos de Bedrock, credenciales con `aws login`. Repo público con ambos como colaboradores. Actualizar steering (hecho) y generar la spec en Kiro. Curar `ordenanza.json`. `/status` con tests de bordes + `/reminder.ics`. **Primer deploy (SAM + Amplify) antes de dormir.** |
 | **Dom 13** | `/ask` (Bedrock) y `/tts` (Polly + S3). Frontend: inicio conectado a `/status`, respuesta con Escuchar. Reporte guiado (`/upload-url`, Rekognition, borrador, enlace OEFA). Alarma de CloudWatch. **Versión entregable por la noche.** |
 | **Lun 14** | Voz de entrada (Transcribe o Web Speech API). Accesibilidad y prueba en celulares reales. Diagrama en `docs/`. README. Grabar el video (≤ 4:45). **Entregar antes de las 21:00.** |
 

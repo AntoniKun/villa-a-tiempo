@@ -1,6 +1,7 @@
 # Tecnología
 
-- **Región:** única, **us-east-1**.
+- **Región:** única, **us-east-2** (Ohio). Es la home region de la cuenta (plan gratuito, tipo «Proyecto»): los servicios regionales fuera de ella están denegados. Nunca usar us-east-1.
+- **Credenciales:** `aws login` (rol temporal `AccountFullAccessRole`), sin usuario IAM ni llaves de acceso. Si caducan, repetir `aws login`.
 - **Backend:** AWS Lambda en **Python 3.12**, detrás de API Gateway **HTTP API**. Sin frameworks web; ruteo por path en `app.py`.
 - **IA y voz:** Amazon **Bedrock** (modelo económico: Amazon Nova Lite/Micro o Claude Haiku, `max_tokens` bajo) y Amazon **Polly** (voz neural en español: `es-US` Lupe/Pedro o `es-MX` Mia). Opcionales: Rekognition (`DetectLabels`), Transcribe, DynamoDB.
 - **Almacenamiento:** Amazon **S3** para la ordenanza, audios de Polly y fotos temporales, con lifecycle de 1 día en audios y fotos. Acceso por URL prefirmada.
