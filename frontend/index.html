@@ -3,10 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Villa a Tiempo</title>
+  <title>Villa a Tiempo — Residuos VES</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <!-- ── Aviso de hackathon (siempre visible) ───────────────────────────── -->
+  <div class="aviso-hackathon" role="note">
+    ⚠️ Proyecto de hackathon. No es un servicio oficial de la Municipalidad ni del OEFA.
+  </div>
+
+  <header class="cabecera">
+    <h1>🗑️ Villa a Tiempo</h1>
+    <p class="subtitulo">Residuos en Villa El Salvador</p>
+  </header>
+
+  <main id="contenido-principal">
+
+    <!-- ── Sección 1: Estado ahora ────────────────────────────────────────── -->
+    <section class="tarjeta" id="seccion-estado" aria-labelledby="titulo-estado">
+      <h2 id="titulo-estado">¿Puedo sacar mi basura ahora?</h2>
+
+      <div id="estado-resultado" aria-live="polite" aria-atomic="true">
+        <p class="cargando">Consultando el horario…</p>
+      </div>
+
+      <!-- Franjas siempre visibles -->
+      <div class="franjas" aria-label="Horarios del servicio">
+        <div class="franja franja-sacar">
+          <span class="franja-etiqueta">🟢 Puedes sacar:</span>
+          <span class="franja-hora">17:00 – 20:00</span>
+        </div>
+        <div class="franja franja-camion">
+          <span class="franja-etiqueta">🚛 Camión pasa:</span>
+          <span class="franja-hora">20:00 – 02:00</span>
+        </div>
+        <p class="franja-nota">(art. 14 — horario oficial programado; la hora real puede variar)</p>
+      </div>
+
+      <div class="fila-botones">
+        <button id="btn-escuchar-estado"
+                class="btn-secundario"
+                aria-label="Escuchar el estado del horario en voz alta">
+          🔊 Escuchar
+        </button>
+        <a href="/reminder.ics"
+           class="btn-secundario"
+           id="enlace-ics"
+           download="recordatorio-basura.ics"
+           aria-label="Descargar recordatorio diario para el calendario a las 17:00">
+          📅 Recordatorio
+        </a>
+      </div>
+
+      <audio id="audio-estado" aria-label="Audio del estado horario"></audio>
+    </section>
+
+    <!-- ── Sección 2: Pregúntale a Villa ─────────────────────────────────── -->
+    <section class="tarjeta" id="seccion-pregunta" aria-labelledby="titulo-pregunta">
+      <h2 id="titulo-pregunta">Pregúntale a Villa</h2>
+      <p class="ayuda">Escribe o dicta tu pregunta sobre la ordenanza.</p>
+
+      <div class="fila-entrada">
+        <label for="campo-pregunta" class="sr-only">Tu pregunta</label>
+        <input id="campo-pregunta"
+               type="text"
+               placeholder="Ej: ¿Puedo quemar basura?"
+               autocomplete="off"
+               aria-label="Escribe tu pregunta sobre la ordenanza" />
+        <button id="btn-microfono"
+                class="btn-mic"
+                aria-label="Dictar pregunta por micrófono"
+                title="Dictar pregunta">
+          🎙️
+        </button>
+      </div>
+
+      <button id="btn-preguntar"
+              class="btn-primario"
+              aria-label="Enviar pregunta">
+        Preguntar
+      </button>
+
+      <div id="respuesta-ask" aria-live="polite" aria-atomic="true" class="respuesta-box oculto">
+        <p id="texto-respuesta"></p>
+        <button id="btn-escuchar-respuesta"
+                class="btn-secundario"
+                aria-label="Escuchar la respuesta en voz alta">
+          🔊 Escuchar respuesta
+        </button>
+        <audio id="audio-respuesta" aria-label="Audio de la respuesta"></audio>
+      </div>
+    </section>
+
+    <!-- ── Sección 3: Reporte guiado ─────────────────────────────────────── -->
+    <section class="tarjeta" id="seccion-reporte" aria-labelledby="titulo-reporte">
+      <h2 id="titulo-reporte">Reportar un problema</h2>
+      <p class="ayuda">Te ayudamos a preparar tu reporte para el OEFA en 4 pasos.</p>
+
+      <!-- Paso 1: Tipo de problema -->
+      <div id="paso-1" class="paso" aria-label="Paso 1 de 4: Tipo de problema">
+        <p class="paso-numero" aria-hidden="true">Paso 1 de 4</p>
+        <h3>¿Qué problema quieres reportar?</h3>
+        <div class="opciones-tipo" role="group" aria-label="Tipo de problema">
+          <button class="btn-opcion" data-tipo="Basura acumulada en la calle"
+                  aria-label="Basura acumulada en la calle">
+            🗑️ Basura acumulada
+          </button>
+          <button class="btn-opcion" data-tipo="Quema de basura"
+                  aria-label="Quema de basura">
+            🔥 Quema de basura
+          </button>
+          <button class="btn-opcion" data-tipo="Desmonte en la vía pública"
+                  aria-label="Desmonte en la vía pública">
+            🧱 Desmonte
+          </button>
+          <button class="btn-opcion" data-tipo="Camión no pasó"
+                  aria-label="Camión no pasó">
+            🚛 Camión no pasó
+          </button>
+          <button class="btn-opcion" data-tipo="Otro problema de residuos"
+                  aria-label="Otro problema de residuos">
+            📋 Otro
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 2: Foto opcional -->
+      <div id="paso-2" class="paso oculto" aria-label="Paso 2 de 4: Foto del problema">
+        <p class="paso-numero" aria-hidden="true">Paso 2 de 4</p>
+        <h3>¿Tienes una foto? (opcional)</h3>
+        <p class="ayuda">La foto sirve como evidencia. No es obligatoria.</p>
+        <label for="campo-foto" class="btn-secundario" style="display:inline-block; cursor:pointer;">
+          📷 Elegir foto
+        </label>
+        <input id="campo-foto"
+               type="file"
+               accept="image/*"
+               class="sr-only"
+               aria-label="Elegir foto del problema como evidencia" />
+        <p id="nombre-foto" class="texto-foto"></p>
+        <div class="fila-botones">
+          <button id="btn-sin-foto" class="btn-secundario"
+                  aria-label="Continuar sin foto">
+            Continuar sin foto →
+          </button>
+          <button id="btn-con-foto" class="btn-primario oculto"
+                  aria-label="Continuar con la foto seleccionada">
+            Continuar con foto →
+          </button>
+        </div>
+      </div>
+
+      <!-- Paso 3: Referencia del lugar -->
+      <div id="paso-3" class="paso oculto" aria-label="Paso 3 de 4: Lugar del problema">
+        <p class="paso-numero" aria-hidden="true">Paso 3 de 4</p>
+        <h3>¿Dónde ocurre el problema?</h3>
+        <label for="campo-referencia" class="sr-only">Referencia del lugar</label>
+        <input id="campo-referencia"
+               type="text"
+               placeholder="Ej: Av. Central con Jr. Los Álamos, sector III"
+               aria-label="Referencia del lugar del problema" />
+        <button id="btn-siguiente-paso3" class="btn-primario"
+                aria-label="Continuar al siguiente paso">
+          Continuar →
+        </button>
+      </div>
+
+      <!-- Paso 4: Texto listo + instrucciones -->
+      <div id="paso-4" class="paso oculto" aria-label="Paso 4 de 4: Texto listo para enviar">
+        <p class="paso-numero" aria-hidden="true">Paso 4 de 4</p>
+        <h3>Tu reporte está listo</h3>
+        <p class="ayuda">Copia este texto y pégalo en Reporta Residuos del OEFA.</p>
+        <textarea id="texto-reporte"
+                  class="caja-reporte"
+                  readonly
+                  aria-label="Texto del reporte listo para copiar"
+                  rows="6"></textarea>
+        <button id="btn-copiar" class="btn-primario"
+                aria-label="Copiar el texto del reporte al portapapeles">
+          📋 Copiar texto
+        </button>
+        <p id="msg-copiado" class="msg-ok oculto" aria-live="polite">¡Copiado! Ahora pégalo en el OEFA.</p>
+
+        <div class="instrucciones-oefa" aria-label="Instrucciones para Reporta Residuos">
+          <h4>Cómo enviar tu reporte al OEFA:</h4>
+          <ol>
+            <li>Abre <strong>Reporta Residuos</strong> con el botón de abajo.</li>
+            <li>Presiona <strong>«Crear reporte»</strong>.</li>
+            <li>Pega el texto copiado en el campo de descripción.</li>
+            <li>Adjunta la foto si tomaste una.</li>
+            <li>Envía el reporte.</li>
+          </ol>
+        </div>
+
+        <a href="https://www.oefa.gob.pe/reportaresiduos/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-primario btn-oefa"
+           aria-label="Ir a Reporta Residuos del OEFA (se abre en nueva pestaña)">
+          🌐 Ir a Reporta Residuos (OEFA)
+        </a>
+
+        <button id="btn-nuevo-reporte" class="btn-secundario"
+                aria-label="Hacer otro reporte desde el principio">
+          Hacer otro reporte
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>
+      Datos: <strong>Ordenanza N.° 542-MVES</strong> (Municipalidad de Villa El Salvador, 2026).
+      Rige desde enero de 2027. 2026 es periodo de sensibilización.
+    </p>
+    <p>
+      Proyecto <em>Desvelados Yamtonio</em> — Hackatón AWS desde cero (Código Facilito + AWS).
+    </p>
+  </footer>
+
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>

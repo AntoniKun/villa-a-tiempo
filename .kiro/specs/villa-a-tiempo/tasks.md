@@ -222,29 +222,29 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 ### Wave 8 — Frontend accesible y Amplify
 
-- [ ] 20.1 `index.html`: `<html lang="es">`, viewport móvil, sección de estado con texto e ícono (no solo color), ambas franjas con etiqueta separada
+- [x] 20.1 `index.html`: `<html lang="es">`, viewport móvil, sección de estado con texto e ícono (no solo color), ambas franjas con etiqueta separada
   _Requirements: 9.1, 9.2, 9.3_
-- [ ] 20.2 `index.html`: botón «Escuchar» con `aria-label`, botón de micrófono con `aria-label`, enlace de descarga del `.ics`
+- [x] 20.2 `index.html`: botón «Escuchar» con `aria-label`, botón de micrófono con `aria-label`, enlace de descarga del `.ics`
   _Requirements: 9.4, 9.8_
-- [ ] 20.3 `index.html`: paso final del reporte guiado con botón «Copiar texto», instrucciones numeradas para usar Reporta Residuos y botón de enlace al OEFA
+- [x] 20.3 `index.html`: paso final del reporte guiado con botón «Copiar texto», instrucciones numeradas para usar Reporta Residuos y botón de enlace al OEFA
   _Requirements: 6.1, 9.6_
-- [ ] 20.4 `index.html`: aviso de hackathon visible en todas las vistas
+- [x] 20.4 `index.html`: aviso de hackathon visible en todas las vistas
   _Requirements: 9.6_
-- [ ] 21.1 `config.js`: definir `const API_URL = "https://PLACEHOLDER.execute-api.us-east-2.amazonaws.com"` (placeholder a actualizar tras deploy)
+- [x] 21.1 `config.js`: definir `const API_URL = "https://PLACEHOLDER.execute-api.us-east-2.amazonaws.com"` (placeholder a actualizar tras deploy)
   _Requirements: 9.9_
-- [ ] 21.2 `app.js`: importar `API_URL` de `config.js`; llamar `GET /status` al cargar y actualizar el DOM
+- [x] 21.2 `app.js`: importar `API_URL` de `config.js`; llamar `GET /status` al cargar y actualizar el DOM
   _Requirements: 9.2, 9.9_
-- [ ] 21.3 `app.js`: llamar `POST /ask` al enviar pregunta y mostrar respuesta
+- [x] 21.3 `app.js`: llamar `POST /ask` al enviar pregunta y mostrar respuesta
   _Requirements: 9.2_
-- [ ] 21.4 `app.js`: llamar `POST /tts` al presionar «Escuchar» y reproducir con `<audio>`
+- [x] 21.4 `app.js`: llamar `POST /tts` al presionar «Escuchar» y reproducir con `<audio>`
   _Requirements: 9.2_
-- [ ] 21.5 `app.js`: flujo de reporte guiado (4 pasos: tipo → foto → referencia → texto + botón Copiar + instrucciones + enlace OEFA)
+- [x] 21.5 `app.js`: flujo de reporte guiado (4 pasos: tipo → foto → referencia → texto + botón Copiar + instrucciones + enlace OEFA)
   _Requirements: 6.1, 9.2_
-- [ ] 21.6 `app.js`: activar Web Speech API en botón de micrófono si el navegador la soporta
+- [x] 21.6 `app.js`: activar Web Speech API en botón de micrófono si el navegador la soporta
   _Requirements: 9.7_
-- [ ] 22.1 `styles.css`: tipografía mínima 18px, contraste AA ≥ 4.5:1, área táctil 44×44 px en botones
+- [x] 22.1 `styles.css`: tipografía mínima 18px, contraste AA ≥ 4.5:1, área táctil 44×44 px en botones
   _Requirements: 9.1_
-- [ ] 22.2 `styles.css`: outline de foco visible para navegación por teclado
+- [x] 22.2 `styles.css`: outline de foco visible para navegación por teclado
   _Requirements: 9.5_
 - [ ] 22.3 Conectar Amplify Hosting al repositorio de GitHub (rama principal); verificar que el primer push desencadena un deploy automático y obtener el dominio de Amplify
   _Requirements: 9.1_

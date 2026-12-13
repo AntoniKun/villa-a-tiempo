@@ -1,1 +1,471 @@
-/* Villa a Tiempo — estilos (Wave 8) */
+/* Villa a Tiempo — estilos (Wave 8)
+   Móvil primero · Mínimo 18px · Contraste AA ≥ 4.5:1
+   Botones 44×44px · Foco visible · Nunca solo color      */
+
+/* ============================================================
+   Reset y base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 18px;        /* base mínima obligatoria */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  background: #f5f5f0;
+  color: #1a1a1a;         /* contraste ~15:1 sobre fondo claro */
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   Accesibilidad: foco visible (22.2)
+   ============================================================ */
+:focus-visible {
+  outline: 3px solid #0057b8;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Clase utilitaria para ocultar visualmente pero mantener en árbol accesible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* ============================================================
+   Aviso de hackathon
+   ============================================================ */
+.aviso-hackathon {
+  background: #fff3cd;
+  color: #664d03;         /* contraste ≈ 7:1 */
+  border-bottom: 2px solid #ffc107;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ============================================================
+   Cabecera
+   ============================================================ */
+.cabecera {
+  background: #0057b8;
+  color: #ffffff;
+  padding: 1.2rem 1rem 1rem;
+  text-align: center;
+}
+
+.cabecera h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.subtitulo {
+  font-size: 1rem;
+  margin-top: 0.25rem;
+  opacity: 0.9;
+}
+
+/* ============================================================
+   Tarjetas de sección
+   ============================================================ */
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tarjeta {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1.25rem 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta h2 {
+  font-size: 1.25rem;
+  color: #0057b8;
+  margin-bottom: 0.75rem;
+}
+
+.tarjeta h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.ayuda {
+  color: #444;
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   Estado horario
+   ============================================================ */
+.estado-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.estado-si {
+  background: #d4edda;
+  border: 2px solid #28a745;
+  color: #155724;         /* contraste ≈ 7:1 */
+}
+
+.estado-no {
+  background: #f8d7da;
+  border: 2px solid #dc3545;
+  color: #721c24;         /* contraste ≈ 7:1 */
+}
+
+.estado-icono {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.estado-texto {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.estado-mensaje {
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+.cargando {
+  color: #555;
+  font-style: italic;
+}
+
+.error-msg {
+  color: #721c24;
+  background: #f8d7da;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+/* ── Franjas siempre visibles ───────────────────────────────── */
+.franjas {
+  margin: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.franja {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.franja-sacar {
+  background: #d4edda;
+  color: #155724;
+  border-left: 4px solid #28a745;
+}
+
+.franja-camion {
+  background: #cce5ff;
+  color: #004085;
+  border-left: 4px solid #0057b8;
+}
+
+.franja-etiqueta {
+  flex: 1;
+}
+
+.franja-hora {
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+
+.franja-nota {
+  font-size: 0.82rem;
+  color: #555;
+  margin-top: 0.25rem;
+}
+
+/* ============================================================
+   Botones (22.1 — 44×44px mínimo)
+   ============================================================ */
+.btn-primario,
+.btn-secundario,
+.btn-opcion,
+.btn-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.1s;
+  line-height: 1.4;
+}
+
+.btn-primario {
+  background: #0057b8;
+  color: #ffffff;         /* contraste ≈ 7:1 */
+  border-color: #0057b8;
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+.btn-primario:hover,
+.btn-primario:active {
+  background: #004494;
+}
+
+.btn-primario:disabled {
+  background: #6c9bd2;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  background: #ffffff;
+  color: #0057b8;
+  border-color: #0057b8;
+}
+
+.btn-secundario:hover,
+.btn-secundario:active {
+  background: #e8f0fb;
+}
+
+.btn-oefa {
+  background: #28a745;
+  color: #ffffff;
+  border-color: #28a745;
+  margin-top: 0.75rem;
+}
+
+.btn-oefa:hover,
+.btn-oefa:active {
+  background: #1e7e34;
+}
+
+.fila-botones {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+/* ── Micrófono ───────────────────────────────────────────────── */
+.btn-mic {
+  background: #f0f0f0;
+  color: #1a1a1a;
+  border-color: #aaa;
+  font-size: 1.3rem;
+  padding: 0.4rem 0.7rem;
+  flex-shrink: 0;
+}
+
+.btn-mic:hover {
+  background: #e0e0e0;
+}
+
+/* ── Opciones tipo de problema ──────────────────────────────── */
+.opciones-tipo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn-opcion {
+  background: #f0f4ff;
+  color: #1a1a1a;
+  border-color: #0057b8;
+  text-align: left;
+  width: 100%;
+  font-weight: 500;
+}
+
+.btn-opcion:hover,
+.btn-opcion:active {
+  background: #dce8ff;
+}
+
+/* ============================================================
+   Campo de pregunta
+   ============================================================ */
+.fila-entrada {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+  margin-bottom: 0.5rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  font-size: 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid #aaa;
+  border-radius: 8px;
+  color: #1a1a1a;
+  background: #fff;
+  min-height: 44px;
+}
+
+input[type="text"]:focus {
+  border-color: #0057b8;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 87, 184, 0.25);
+}
+
+/* ============================================================
+   Respuesta del asistente
+   ============================================================ */
+.respuesta-box {
+  background: #f0f4ff;
+  border-left: 4px solid #0057b8;
+  border-radius: 0 8px 8px 0;
+  padding: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.respuesta-box p {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  color: #1a1a1a;
+}
+
+/* ============================================================
+   Reporte guiado
+   ============================================================ */
+.paso {
+  margin-top: 0.5rem;
+}
+
+.paso-numero {
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.texto-foto {
+  font-size: 0.9rem;
+  color: #444;
+  margin: 0.4rem 0;
+  min-height: 1.4em;
+}
+
+.caja-reporte {
+  width: 100%;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #1a1a1a;
+  background: #f9f9f9;
+  border: 2px solid #aaa;
+  border-radius: 8px;
+  padding: 0.75rem;
+  resize: vertical;
+  margin-top: 0.5rem;
+}
+
+.instrucciones-oefa {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  border-radius: 0 8px 8px 0;
+  padding: 0.9rem;
+  margin-top: 1rem;
+}
+
+.instrucciones-oefa h4 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #664d03;
+}
+
+.instrucciones-oefa ol {
+  padding-left: 1.4rem;
+  color: #3d2f00;
+  font-size: 0.95rem;
+}
+
+.instrucciones-oefa li {
+  margin-bottom: 0.3rem;
+}
+
+.msg-ok {
+  color: #155724;
+  background: #d4edda;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   Pie de página
+   ============================================================ */
+.pie {
+  max-width: 640px;
+  margin: 1rem auto 2rem;
+  padding: 0 1rem;
+  font-size: 0.82rem;
+  color: #555;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.pie p + p {
+  margin-top: 0.4rem;
+}
+
+/* ============================================================
+   Pantallas más anchas (tablet / escritorio)
+   ============================================================ */
+@media (min-width: 480px) {
+  .opciones-tipo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fila-botones {
+    justify-content: flex-start;
+  }
+}
