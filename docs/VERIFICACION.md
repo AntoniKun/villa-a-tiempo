@@ -33,4 +33,3 @@ Fecha: 13 de diciembre de 2026. Entorno: producción (API en us-east-2 y fronten
 
 - El grupo de logs de la Lambda no tiene retención configurada (los logs no caducan). No guardan datos personales, pero conviene fijar 7 días o borrarlos al hacer `sam delete`.
 - El foco del campo de pregunta se marca con borde azul y una sombra suave; se podría reforzar para baja visión.
-- Quedan dos emojis en mensajes de la foto en `app.js` (📎 y ⚠️).
