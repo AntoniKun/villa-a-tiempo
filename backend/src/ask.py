@@ -91,7 +91,13 @@ def _buscar_local(pregunta: str, articulos: list) -> dict:
         }
 
     num = mejor_articulo["num"]
-    respuesta = f"{mejor_articulo['lectura_facil']} (art. {num})"
+    # Nums que no son dígitos son disposiciones (p. ej. "Segundo")
+    if re.match(r"^\d+$", num):
+        cita = f"(art. {num})"
+    else:
+        num_fem = re.sub(r"o$", "a", num) if re.search(r"o$", num) else num
+        cita = f"({num_fem} Disposición Complementaria)"
+    respuesta = f"{mejor_articulo['lectura_facil']} {cita}"
     if mejor_articulo.get("es_multa_o_prohibicion"):
         respuesta += f" {_VIGENCIA}"
 
@@ -148,9 +154,11 @@ def responder(
             inferenceConfig={"maxTokens": 300},
         )
         texto = response["output"]["message"]["content"][0]["text"].strip()
+        # Extraer números de artículo citados en el texto: «(art. N)»
+        arts_citados = re.findall(r"\(art\.\s*(\w+)\)", texto)
         return {
             "respuesta": texto,
-            "articulos": [],
+            "articulos": arts_citados,
             "fuente": "bedrock",
         }
     except Exception as exc:

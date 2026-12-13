@@ -50,6 +50,12 @@ Resources:
             ApiId: !Ref VillaAtiempoApi
             Path: /reminder.ics
             Method: GET
+        AskPost:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VillaAtiempoApi
+            Path: /ask
+            Method: POST
 
 Outputs:
   ApiUrl:

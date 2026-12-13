@@ -116,47 +116,47 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 ### Wave 4 — `ask.py`: plan B local
 
-- [ ] 8.1 Normalizar `pregunta`: minúsculas, eliminar tildes con `unicodedata.normalize("NFD")`, quitar stopwords en español, split por espacios y puntuación
+- [x] 8.1 Normalizar `pregunta`: minúsculas, eliminar tildes con `unicodedata.normalize("NFD")`, quitar stopwords en español, split por espacios y puntuación
   _Requirements: 2.6_
-- [ ] 8.2 Puntuar artículos contando coincidencias de tokens normalizados contra el campo `palabras_clave` de cada artículo
+- [x] 8.2 Puntuar artículos contando coincidencias de tokens normalizados contra el campo `palabras_clave` de cada artículo
   _Requirements: 2.6_
-- [ ] 8.3 Si puntuación ≥ 1: devolver `lectura_facil + " (art. N)"` más texto de vigencia si `es_multa_o_prohibicion` es `true`, con `fuente: "local"`
+- [x] 8.3 Si puntuación ≥ 1: devolver `lectura_facil + " (art. N)"` más texto de vigencia si `es_multa_o_prohibicion` es `true`, con `fuente: "local"`
   _Requirements: 2.6, 2.7_
-- [ ] 8.4 Si ningún artículo coincide: devolver `"No lo dice la ordenanza; consulta con la Municipalidad de VES"` con `fuente: "local"`
+- [x] 8.4 Si ningún artículo coincide: devolver `"No lo dice la ordenanza; consulta con la Municipalidad de VES"` con `fuente: "local"`
   _Requirements: 2.6_
 
 ### Wave 4 — `ask.py`: Bedrock y fallback
 
-- [ ] 9.1 Construir el texto del prompt con todos los artículos de `ordenanza.json` e instrucciones de lectura fácil (≤ 80 palabras), cita `(art. N)` y vigencia cuando aplique
+- [x] 9.1 Construir el texto del prompt con todos los artículos de `ordenanza.json` e instrucciones de lectura fácil (≤ 80 palabras), cita `(art. N)` y vigencia cuando aplique
   _Requirements: 2.2, 2.3_
-- [ ] 9.2 Llamar a `bedrock_client.converse` (API Converse) con el prompt en el campo `system` y la `pregunta` como mensaje `user`; `max_tokens` ≤ 300
+- [x] 9.2 Llamar a `bedrock_client.converse` (API Converse) con el prompt en el campo `system` y la `pregunta` como mensaje `user`; `max_tokens` ≤ 300
   _Requirements: 2.1_
-- [ ] 9.3 Parsear la respuesta de Converse y extraer el texto del asistente
+- [x] 9.3 Parsear la respuesta de Converse y extraer el texto del asistente
   _Requirements: 2.8_
-- [ ] 9.4 Si `ask_modo == "local"`: saltar directamente a `_buscar_local` sin llamar a Bedrock
+- [x] 9.4 Si `ask_modo == "local"`: saltar directamente a `_buscar_local` sin llamar a Bedrock
   _Requirements: 2.4_
-- [ ] 9.5 Si `converse` lanza excepción: capturar, loggear y delegar a `_buscar_local`
+- [x] 9.5 Si `converse` lanza excepción: capturar, loggear y delegar a `_buscar_local`
   _Requirements: 2.5_
-- [ ] 9.6 Incluir `fuente: "bedrock"` o `fuente: "local"` según el origen de la respuesta
+- [x] 9.6 Incluir `fuente: "bedrock"` o `fuente: "local"` según el origen de la respuesta
   _Requirements: 2.7_
 
 ### Wave 4 — Ruta `POST /ask` y tests
 
-- [ ] 10.1 Parsear body JSON en ruta `POST /ask`, validar `pregunta` no vacía (400 si falta)
+- [x] 10.1 Parsear body JSON en ruta `POST /ask`, validar `pregunta` no vacía (400 si falta)
   _Requirements: 2.9_
-- [ ] 10.2 Cargar `ordenanza.json` usando `Path(__file__).resolve().parent.parent / "data" / "ordenanza.json"` (funciona en Lambda y en pytest locales); leer `ASK_MODO` del entorno (predeterminado `"local"`)
+- [x] 10.2 Cargar `ordenanza.json` usando `Path(__file__).resolve().parent.parent / "data" / "ordenanza.json"` (funciona en Lambda y en pytest locales); leer `ASK_MODO` del entorno (predeterminado `"local"`)
   _Requirements: 2.4_
-- [ ] 10.3 Crear cliente `bedrock-runtime` en `us-east-2` con `Config(retries={"max_attempts": 1}, read_timeout=10)` y llamar a `responder`
+- [x] 10.3 Crear cliente `bedrock-runtime` en `us-east-2` con `Config(retries={"max_attempts": 1}, read_timeout=10)` y llamar a `responder`
   _Requirements: 2.1, 2.3b_
-- [ ] 11.1 Test: `ASK_MODO=local` llama solo a `_buscar_local`, nunca al cliente Bedrock (stub)
+- [x] 11.1 Test: `ASK_MODO=local` llama solo a `_buscar_local`, nunca al cliente Bedrock (stub)
   _Requirements: 2.4_
-- [ ] 11.2 Test: stub de Bedrock que lanza `Exception` → respuesta con `fuente: "local"`
+- [x] 11.2 Test: stub de Bedrock que lanza `Exception` → respuesta con `fuente: "local"`
   _Requirements: 2.5_
-- [ ] 11.3 PBT Hypothesis Property 6: coincidencia por `palabras_clave` → `lectura_facil` con cita art. + vigencia si `es_multa_o_prohibicion`, ≥ 50 muestras
+- [x] 11.3 PBT Hypothesis Property 6: coincidencia por `palabras_clave` → `lectura_facil` con cita art. + vigencia si `es_multa_o_prohibicion`, ≥ 50 muestras
   _Requirements: 2.6, 2.7_
-- [ ] 11.4 PBT Hypothesis Property 7: tokens que no están en ningún `palabras_clave` → mensaje estándar, ≥ 50 muestras
+- [x] 11.4 PBT Hypothesis Property 7: tokens que no están en ningún `palabras_clave` → mensaje estándar, ≥ 50 muestras
   _Requirements: 2.6_
-- [ ] 11.5 Test: `POST /ask` sin `pregunta` devuelve 400
+- [x] 11.5 Test: `POST /ask` sin `pregunta` devuelve 400
   _Requirements: 2.9_
 
 ### Wave 5 — `tts.py` y ruta `POST /tts`

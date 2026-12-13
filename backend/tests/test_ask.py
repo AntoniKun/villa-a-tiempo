@@ -191,3 +191,79 @@ def test_normalizar_elimina_stopwords():
     assert "la" not in tokens
     assert "horario" in tokens
     assert "basura" in tokens
+
+
+# ---------------------------------------------------------------------------
+# Num no numérico → cita «(NªDisposición Complementaria)» no «(art. Segundo)»
+# ---------------------------------------------------------------------------
+
+_ART_DISPOSICION = {
+    "num": "Segundo",
+    "titulo": "Sensibilización",
+    "texto": "Durante 2026 solo se sensibiliza.",
+    "lectura_facil": "En 2026 solo se informa; la ordenanza rige desde 2027.",
+    "palabras_clave": ["vigencia", "vigente", "rige", "2027", "sensibilizacion"],
+    "es_multa_o_prohibicion": False,
+}
+
+
+def test_buscar_local_num_no_numerico_cita_disposicion():
+    resultado = _buscar_local("vigencia", [_ART_DISPOSICION])
+    assert resultado["fuente"] == "local"
+    assert "Segundo" in resultado["articulos"]
+    assert "(art. Segundo)" not in resultado["respuesta"]
+    assert "(Segunda Disposición Complementaria)" in resultado["respuesta"]
+
+
+# ---------------------------------------------------------------------------
+# Bedrock: "articulos" se extrae con regex del texto de la respuesta
+# ---------------------------------------------------------------------------
+
+class _BeddrockStubConArts:
+    """Stub que devuelve un texto con citas (art. N) incrustadas."""
+    def converse(self, **kwargs):
+        return {
+            "output": {
+                "message": {
+                    "content": [{
+                        "text": (
+                            "Puedes sacar la basura de 17:00 a 20:00 (art. 14). "
+                            "Usa bolsa negra bien cerrada (art. 9)."
+                        )
+                    }]
+                }
+            }
+        }
+
+
+def test_bedrock_extrae_articulos_del_texto():
+    resultado = responder(
+        "¿a qué hora saco la basura?",
+        _BeddrockStubConArts(),
+        _ARTICULOS,
+        ask_modo="bedrock",
+    )
+    assert resultado["fuente"] == "bedrock"
+    assert "14" in resultado["articulos"]
+    assert "9" in resultado["articulos"]
+
+
+def test_bedrock_sin_citas_devuelve_articulos_vacio():
+    class _StubSinCitas:
+        def converse(self, **kwargs):
+            return {
+                "output": {
+                    "message": {
+                        "content": [{"text": "No lo dice la ordenanza."}]
+                    }
+                }
+            }
+
+    resultado = responder(
+        "algo raro",
+        _StubSinCitas(),
+        _ARTICULOS,
+        ask_modo="bedrock",
+    )
+    assert resultado["fuente"] == "bedrock"
+    assert resultado["articulos"] == []
