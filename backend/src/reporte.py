@@ -13,14 +13,15 @@ import logging
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
-ENLACE_OEFA = "https://www.oefa.gob.pe/reportaresiduos/"
+ENLACE_OEFA = "https://sistemas.oefa.gob.pe/sifa/frontend/mf-registro-denuncias/#/bienvenida"
 
 _INSTRUCCIONES_OEFA = [
-    "1. Abre Reporta Residuos en: https://www.oefa.gob.pe/reportaresiduos/",
-    "2. Crea un nuevo reporte.",
-    "3. Pega el texto del borrador en el campo de descripción.",
-    "4. Adjunta la foto si tomaste una.",
-    "5. Envía el reporte.",
+    "1. Abre el formulario de denuncias ambientales del OEFA con el botón de abajo.",
+    "2. Elige si quieres denunciar de forma anónima.",
+    "3. Marca en el mapa o escribe el lugar del problema.",
+    "4. Pega el texto que copiaste en la descripción de los hechos.",
+    "5. Adjunta tu foto si tienes una.",
+    "6. Envía y guarda el código que te dan. También puedes llamar gratis al 0800-10058.",
 ]
 
 # Etiquetas de Rekognition consideradas relevantes para residuos

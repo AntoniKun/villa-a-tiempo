@@ -456,6 +456,46 @@ input[type="text"]:focus {
   margin-top: 0.4rem;
 }
 
+/* ── Vigencia (debajo del estado) ───────────────────────────── */
+.estado-vigencia {
+  font-size: 0.88rem;
+  color: #555;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: #fff8e1;
+  border-left: 3px solid #ffc107;
+  border-radius: 0 6px 6px 0;
+}
+
+/* ── Botones de ejemplo ─────────────────────────────────────── */
+.ejemplos-preguntas {
+  margin-top: 0.75rem;
+}
+
+.fila-ejemplos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.btn-ejemplo {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 0.5rem 0.9rem;
+}
+
+@media (min-width: 480px) {
+  .fila-ejemplos {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .btn-ejemplo {
+    flex: 1 1 auto;
+  }
+}
+
 /* ============================================================
    Pantallas más anchas (tablet / escritorio)
    ============================================================ */

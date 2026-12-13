@@ -157,4 +157,4 @@ def test_instrucciones_oefa_incluye_enlace():
         rekognition_enabled=False,
     )
     texto_instrucciones = " ".join(resultado["instrucciones_oefa"])
-    assert "oefa.gob.pe" in texto_instrucciones or "Reporta Residuos" in texto_instrucciones
+    assert "oefa.gob.pe" in texto_instrucciones or "formulario de denuncias" in texto_instrucciones

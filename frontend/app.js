@@ -26,8 +26,14 @@ async function llamarApi(ruta, opciones) {
 
 async function cargarEstado() {
   const contenedor = $('estado-resultado');
+
+  // Parámetro ?now=... para la demo del video
+  const params = new URLSearchParams(window.location.search);
+  const nowParam = params.get('now');
+  const qs = nowParam ? '?now=' + encodeURIComponent(nowParam) : '';
+
   try {
-    const datos = await llamarApi('/status', { method: 'GET' });
+    const datos = await llamarApi('/status' + qs, { method: 'GET' });
 
     const icono   = datos.puede_sacar ? '✅' : '🚫';
     const titulo  = datos.puede_sacar
@@ -35,12 +41,17 @@ async function cargarEstado() {
       : 'No puedes sacar tu basura ahora';
     const clase   = datos.puede_sacar ? 'estado-si' : 'estado-no';
 
+    const vigenciaTxt = datos.vigencia
+      ? `<p class="estado-vigencia">ℹ️ ${datos.vigencia}</p>`
+      : '';
+
     contenedor.innerHTML = `
       <div class="estado-caja ${clase}" role="status">
         <span class="estado-icono" aria-hidden="true">${icono}</span>
         <strong class="estado-texto">${titulo}</strong>
         <p class="estado-mensaje">${datos.mensaje || ''}</p>
-      </div>`;
+      </div>
+      ${vigenciaTxt}`;
 
     // Guardamos el mensaje para el botón "Escuchar"
     contenedor.dataset.mensajeTts = datos.mensaje || titulo;
@@ -49,8 +60,8 @@ async function cargarEstado() {
     const enlaceIcs = $('enlace-ics');
     if (enlaceIcs) enlaceIcs.href = API_URL + '/reminder.ics';
 
-  } catch (e) {
-    contenedor.innerHTML = `<p class="error-msg">No se pudo consultar el horario. Intenta de nuevo. (${e.message})</p>`;
+  } catch (_e) {
+    contenedor.innerHTML = `<p class="error-msg">No pudimos conectar. Revisa tu internet e inténtalo otra vez.</p>`;
   }
 }
 
@@ -71,8 +82,8 @@ async function escuchar(texto, audioEl, boton) {
     });
     audioEl.src = datos.audio_url;
     audioEl.play();
-  } catch (e) {
-    alert('No se pudo reproducir el audio. Intenta de nuevo.');
+  } catch (_e) {
+    alert('No pudimos conectar. Revisa tu internet e inténtalo otra vez.');
   } finally {
     boton.disabled = false;
     boton.textContent = textoOriginal;
@@ -108,8 +119,8 @@ async function enviarPregunta() {
     });
     textoEl.textContent = datos.respuesta || 'Sin respuesta.';
     respuestaBox.dataset.mensajeTts = datos.respuesta || '';
-  } catch (e) {
-    textoEl.textContent = `No se pudo obtener respuesta. (${e.message})`;
+  } catch (_e) {
+    textoEl.textContent = 'No pudimos conectar. Revisa tu internet e inténtalo otra vez.';
   } finally {
     btnPreguntar.disabled = false;
     btnPreguntar.textContent = 'Preguntar';
@@ -292,7 +303,21 @@ async function generarBorrador() {
       body: JSON.stringify(payload),
     });
     areaTexto.value = datos.borrador_reporte;
-  } catch (_) {
+
+    // Actualizar instrucciones y enlace desde la respuesta del servidor
+    if (datos.instrucciones_oefa && datos.instrucciones_oefa.length) {
+      const lista = $('lista-instrucciones-oefa');
+      if (lista) {
+        lista.innerHTML = datos.instrucciones_oefa
+          .map(paso => `<li>${paso.replace(/^\d+\.\s*/, '')}</li>`)
+          .join('');
+      }
+    }
+    if (datos.enlace_oefa) {
+      const enlace = $('enlace-oefa');
+      if (enlace) enlace.href = datos.enlace_oefa;
+    }
+  } catch (_e) {
     // Si la API no está disponible, armamos el texto localmente
     areaTexto.value = armarBorradorLocal();
   }
@@ -342,8 +367,9 @@ function iniciarPaso4() {
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // 1. Estado horario
+  // 1. Estado horario (carga inicial + refresco cada 60 s)
   cargarEstado();
+  setInterval(cargarEstado, 60000);
 
   // 2. Botón "Escuchar" del estado
   $('btn-escuchar-estado').addEventListener('click', () => {
@@ -355,6 +381,14 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btn-preguntar').addEventListener('click', enviarPregunta);
   $('campo-pregunta').addEventListener('keydown', e => {
     if (e.key === 'Enter') enviarPregunta();
+  });
+
+  // Botones de ejemplo
+  document.querySelectorAll('.btn-ejemplo').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('campo-pregunta').value = btn.dataset.pregunta;
+      enviarPregunta();
+    });
   });
 
   // 4. Escuchar respuesta

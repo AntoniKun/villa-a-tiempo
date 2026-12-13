@@ -27,6 +27,7 @@
       <div id="estado-resultado" aria-live="polite" aria-atomic="true">
         <p class="cargando">Consultando el horario…</p>
       </div>
+      <!-- La vigencia se inyecta dentro de estado-resultado por app.js -->
 
       <!-- Franjas siempre visibles -->
       <div class="franjas" aria-label="Horarios del servicio">
@@ -84,6 +85,27 @@
               aria-label="Enviar pregunta">
         Preguntar
       </button>
+
+      <div class="ejemplos-preguntas" aria-label="Preguntas de ejemplo">
+        <p class="ayuda">O elige una pregunta:</p>
+        <div class="fila-ejemplos">
+          <button class="btn-ejemplo btn-secundario"
+                  data-pregunta="¿Puedo quemar basura?"
+                  aria-label="Pregunta de ejemplo: ¿Puedo quemar basura?">
+            🔥 ¿Puedo quemar basura?
+          </button>
+          <button class="btn-ejemplo btn-secundario"
+                  data-pregunta="¿Qué hago con el desmonte?"
+                  aria-label="Pregunta de ejemplo: ¿Qué hago con el desmonte?">
+            🧱 ¿Qué hago con el desmonte?
+          </button>
+          <button class="btn-ejemplo btn-secundario"
+                  data-pregunta="¿Desde cuándo hay multas?"
+                  aria-label="Pregunta de ejemplo: ¿Desde cuándo hay multas?">
+            📋 ¿Desde cuándo hay multas?
+          </button>
+        </div>
+      </div>
 
       <div id="respuesta-ask" aria-live="polite" aria-atomic="true" class="respuesta-box oculto">
         <p id="texto-respuesta"></p>
@@ -174,7 +196,7 @@
       <div id="paso-4" class="paso oculto" aria-label="Paso 4 de 4: Texto listo para enviar">
         <p class="paso-numero" aria-hidden="true">Paso 4 de 4</p>
         <h3>Tu reporte está listo</h3>
-        <p class="ayuda">Copia este texto y pégalo en Reporta Residuos del OEFA.</p>
+        <p class="ayuda">Copia este texto y pégalo en el formulario de denuncias ambientales del OEFA.</p>
         <textarea id="texto-reporte"
                   class="caja-reporte"
                   readonly
@@ -184,25 +206,27 @@
                 aria-label="Copiar el texto del reporte al portapapeles">
           📋 Copiar texto
         </button>
-        <p id="msg-copiado" class="msg-ok oculto" aria-live="polite">¡Copiado! Ahora pégalo en el OEFA.</p>
+        <p id="msg-copiado" class="msg-ok oculto" aria-live="polite">¡Copiado! Ahora pégalo en el formulario del OEFA.</p>
 
-        <div class="instrucciones-oefa" aria-label="Instrucciones para Reporta Residuos">
-          <h4>Cómo enviar tu reporte al OEFA:</h4>
-          <ol>
-            <li>Abre <strong>Reporta Residuos</strong> con el botón de abajo.</li>
-            <li>Presiona <strong>«Crear reporte»</strong>.</li>
-            <li>Pega el texto copiado en el campo de descripción.</li>
-            <li>Adjunta la foto si tomaste una.</li>
-            <li>Envía el reporte.</li>
+        <div class="instrucciones-oefa" aria-label="Instrucciones para el formulario de denuncias del OEFA">
+          <h4>Cómo enviar tu denuncia al OEFA:</h4>
+          <ol id="lista-instrucciones-oefa">
+            <li>Abre el formulario de denuncias ambientales del OEFA con el botón de abajo.</li>
+            <li>Elige si quieres denunciar de forma anónima.</li>
+            <li>Marca en el mapa o escribe el lugar del problema.</li>
+            <li>Pega el texto que copiaste en la descripción de los hechos.</li>
+            <li>Adjunta tu foto si tienes una.</li>
+            <li>Envía y guarda el código que te dan. También puedes llamar gratis al <strong>0800-10058</strong>.</li>
           </ol>
         </div>
 
-        <a href="https://www.oefa.gob.pe/reportaresiduos/"
+        <a id="enlace-oefa"
+           href="https://sistemas.oefa.gob.pe/sifa/frontend/mf-registro-denuncias/#/bienvenida"
            target="_blank"
            rel="noopener noreferrer"
            class="btn-primario btn-oefa"
-           aria-label="Ir a Reporta Residuos del OEFA (se abre en nueva pestaña)">
-          🌐 Ir a Reporta Residuos (OEFA)
+           aria-label="Ir al formulario de denuncias ambientales del OEFA (se abre en nueva pestaña)">
+          🌐 Ir al formulario de denuncias del OEFA
         </a>
 
         <button id="btn-nuevo-reporte" class="btn-secundario"

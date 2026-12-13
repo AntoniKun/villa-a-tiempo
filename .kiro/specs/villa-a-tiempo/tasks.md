@@ -182,40 +182,40 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 ### Wave 6 — Reporte guiado y URL prefirmada
 
-- [ ] 15.1 Ruta `POST /upload-url`: parsear `tipo`; si no es `"foto"` o `"audio"` → 400
+- [x] 15.1 Ruta `POST /upload-url`: parsear `tipo`; si no es `"foto"` o `"audio"` → 400
   _Requirements: 5.4_
-- [ ] 15.2 Generar `s3_key` con prefijo `fotos/` o `audios/` + UUID
+- [x] 15.2 Generar `s3_key` con prefijo `fotos/` o `audios/` + UUID
   _Requirements: 5.1, 5.2_
-- [ ] 15.3 Generar URL prefirmada PUT (expiración 300 s) y devolver `{upload_url, s3_key}`
+- [x] 15.3 Generar URL prefirmada PUT (expiración 300 s) y devolver `{upload_url, s3_key}`
   _Requirements: 5.1, 5.2, 5.3_
-- [ ] 16.1 Implementar `analizar`: generar `borrador_reporte` con `tipo_problema` y `referencia`; generar `instrucciones_oefa` como lista numerada (1. Abrir Reporta Residuos, 2. Crear reporte, 3. Pegar el texto, 4. Adjuntar foto si tiene, 5. Enviar)
+- [x] 16.1 Implementar `analizar`: generar `borrador_reporte` con `tipo_problema` y `referencia`; generar `instrucciones_oefa` como lista numerada (1. Abrir Reporta Residuos, 2. Crear reporte, 3. Pegar el texto, 4. Adjuntar foto si tiene, 5. Enviar)
   _Requirements: 6.1_
-- [ ] 16.2 Si `rekognition_enabled` y `s3_key`: llamar `detect_labels`, filtrar etiquetas relevantes y agregarlas al borrador
+- [x] 16.2 Si `rekognition_enabled` y `s3_key`: llamar `detect_labels`, filtrar etiquetas relevantes y agregarlas al borrador
   _Requirements: 6.2_
-- [ ] 16.3 Incluir `enlace_oefa: "https://sistemas.oefa.gob.pe/sifa/frontend/mf-registro-denuncias/#/bienvenida"` e `instrucciones_oefa` en la respuesta
+- [x] 16.3 Incluir `enlace_oefa: "https://sistemas.oefa.gob.pe/sifa/frontend/mf-registro-denuncias/#/bienvenida"` e `instrucciones_oefa` en la respuesta
   _Requirements: 6.1, 6.4_
-- [ ] 17.1 Ruta `POST /report/analyze`: validar `tipo_problema` y `referencia` (400 si faltan), leer `REKOGNITION_ENABLED`, llamar `analizar`
+- [x] 17.1 Ruta `POST /report/analyze`: validar `tipo_problema` y `referencia` (400 si faltan), leer `REKOGNITION_ENABLED`, llamar `analizar`
   _Requirements: 6.5_
-- [ ] 18.1 Test: `POST /report/analyze` sin `tipo_problema` devuelve 400
+- [x] 18.1 Test: `POST /report/analyze` sin `tipo_problema` devuelve 400
   _Requirements: 6.5_
-- [ ] 18.2 Test: `analizar` sin Rekognition devuelve borrador con `enlace_oefa`
+- [x] 18.2 Test: `analizar` sin Rekognition devuelve borrador con `enlace_oefa`
   _Requirements: 6.1, 6.3, 6.4_
-- [ ] 18.3 Test: `analizar` con stub de Rekognition agrega etiquetas al borrador
+- [x] 18.3 Test: `analizar` con stub de Rekognition agrega etiquetas al borrador
   _Requirements: 6.2_
-- [ ] 18.4 Test: `POST /upload-url` con `tipo: "video"` devuelve 400
+- [x] 18.4 Test: `POST /upload-url` con `tipo: "video"` devuelve 400
   _Requirements: 5.4_
 
 ### Wave 7 — `template.yaml` completo
 
-- [ ] 19.1 Actualizar función: confirmar `Handler: src.app.lambda_handler`, `CodeUri: backend/`, timeout 30 s, memoria 256 MB; agregar todas las variables de entorno restantes (`REKOGNITION_ENABLED`, `BEDROCK_MODEL_ID`, `POLLY_VOICE_ID`, `POLLY_ENGINE`)
+- [x] 19.1 Actualizar función: confirmar `Handler: src.app.lambda_handler`, `CodeUri: backend/`, timeout 30 s, memoria 256 MB; agregar todas las variables de entorno restantes (`REKOGNITION_ENABLED`, `BEDROCK_MODEL_ID`, `POLLY_VOICE_ID`, `POLLY_ENGINE`)
   _Requirements: 7.1_
-- [ ] 19.2 Confirmar `AWS::Serverless::HttpApi` con `CorsConfiguration` (GET, POST, OPTIONS; Content-Type) y agregar rutas `POST /upload-url` y `POST /report/analyze`
+- [x] 19.2 Confirmar `AWS::Serverless::HttpApi` con `CorsConfiguration` (GET, POST, OPTIONS; Content-Type) y agregar rutas `POST /upload-url` y `POST /report/analyze`
   _Requirements: 7.2_
-- [ ] 19.3 Confirmar `AWS::S3::Bucket` con lifecycle 1 día para `tts/`, `fotos/`, `audios/` y CORS para PUT desde el origen Amplify
+- [x] 19.3 Confirmar `AWS::S3::Bucket` con lifecycle 1 día para `tts/`, `fotos/`, `audios/` y CORS para PUT desde el origen Amplify
   _Requirements: 7.3, 10.2, 5.1, 5.2_
-- [ ] 19.4 Definir política IAM: `bedrock:InvokeModel` sobre los dos ARNs (inference profile en us-east-2 y modelo base `arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0`); `polly:SynthesizeSpeech` sobre `*`; `s3:PutObject` y `s3:GetObject` sobre el bucket; `rekognition:DetectLabels` sobre `*`
+- [x] 19.4 Definir política IAM: `bedrock:InvokeModel` sobre los dos ARNs (inference profile en us-east-2 y modelo base `arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0`); `polly:SynthesizeSpeech` sobre `*`; `s3:PutObject` y `s3:GetObject` sobre el bucket; `rekognition:DetectLabels` sobre `*`
   _Requirements: 7.4_
-- [ ] 19.5 Agregar `AWS::CloudWatch::Alarm` con `Dimensions: [{Name: FunctionName, Value: !Ref VillaAtiempoFunction}]`, umbral ≥ 5 errores en 5 minutos
+- [x] 19.5 Agregar `AWS::CloudWatch::Alarm` con `Dimensions: [{Name: FunctionName, Value: !Ref VillaAtiempoFunction}]`, umbral ≥ 5 errores en 5 minutos
   _Requirements: 7.5_
 - [ ] 19.6 Confirmar variables de entorno completas en `template.yaml`; ejecutar `sam deploy`
   _Requirements: 7.1_
