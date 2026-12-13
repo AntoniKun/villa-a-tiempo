@@ -296,3 +296,4 @@ Agrega una fila aquí como prueba de push (paso 4.5) y cada vez que termines una
 | Fecha y hora (Lima) | Quién | Qué hizo | Tests | Créditos de Kiro restantes |
 |---|---|---|---|---|
 | 13 dic, 14:00 | Antonio | Spec + olas 0 y 1; este documento | 112 passed | 1,7 / 50 |
+| 13 dic, 14:07 | Leysi | Puesta a punto (sección 4) y prueba de conexión con el repo | 112 passed | Por anotar al abrir Kiro |
