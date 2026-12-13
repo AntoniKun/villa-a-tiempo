@@ -85,6 +85,7 @@ def test_analizar_sin_rekognition_devuelve_borrador_con_enlace():
     assert isinstance(resultado["instrucciones_oefa"], list)
     assert len(resultado["instrucciones_oefa"]) > 0
     assert resultado["etiquetas"] == []
+    assert resultado["aviso_privacidad"] is False
 
 
 # ---------------------------------------------------------------------------
@@ -112,6 +113,10 @@ def test_analizar_con_rekognition_agrega_etiquetas():
     assert "fuego" in resultado["etiquetas"]
     # El borrador debe mencionar las etiquetas traducidas
     assert "basura" in resultado["borrador_reporte"] or "fuego" in resultado["borrador_reporte"]
+    # Con foto → frase de adjuntar foto
+    assert "Tengo una foto del problema para adjuntar." in resultado["borrador_reporte"]
+    # Sin personas en este stub → aviso_privacidad False
+    assert resultado["aviso_privacidad"] is False
 
 
 def test_analizar_rekognition_no_incluye_etiquetas_irrelevantes():
@@ -169,3 +174,59 @@ def test_instrucciones_oefa_incluye_enlace():
     )
     texto_instrucciones = " ".join(resultado["instrucciones_oefa"])
     assert "oefa.gob.pe" in texto_instrucciones or "formulario de denuncias" in texto_instrucciones
+
+
+# ---------------------------------------------------------------------------
+# Privacidad: aviso_privacidad True cuando Rekognition detecta personas
+# ---------------------------------------------------------------------------
+
+class _RekognitionStubConPersona:
+    """Stub que devuelve Trash + Person (persona detectada)."""
+    def __init__(self):
+        self.last_call = {}
+
+    def detect_labels(self, Image: dict, **kwargs):
+        self.last_call = Image
+        return {
+            "Labels": [
+                {"Name": "Trash",  "Confidence": 92.0},
+                {"Name": "Person", "Confidence": 85.0},
+            ]
+        }
+
+
+def test_aviso_privacidad_true_cuando_hay_persona():
+    stub = _RekognitionStubConPersona()
+    resultado = analizar(
+        tipo_problema="basura acumulada",
+        referencia="Parque central",
+        s3_key="fotos/con-persona.jpg",
+        rekognition_client=stub,
+        rekognition_enabled=True,
+        bucket="mi-bucket",
+    )
+    assert resultado["aviso_privacidad"] is True
+
+
+def test_aviso_privacidad_false_sin_persona():
+    stub = _RekognitionStubConEtiquetas()  # Trash, Fire, Sky — sin Person
+    resultado = analizar(
+        tipo_problema="quema de basura",
+        referencia="Esquina sur",
+        s3_key="fotos/sin-persona.jpg",
+        rekognition_client=stub,
+        rekognition_enabled=True,
+        bucket="mi-bucket",
+    )
+    assert resultado["aviso_privacidad"] is False
+
+
+def test_aviso_privacidad_false_sin_rekognition():
+    resultado = analizar(
+        tipo_problema="basura acumulada",
+        referencia="Lote 3",
+        s3_key="fotos/foto.jpg",
+        rekognition_client=None,
+        rekognition_enabled=False,
+    )
+    assert resultado["aviso_privacidad"] is False

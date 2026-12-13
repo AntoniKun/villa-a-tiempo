@@ -1,33 +1,54 @@
-// Villa a Tiempo — lógica de la interfaz (Wave 8)
+// Villa a Tiempo — lógica de la interfaz
 // API_URL viene de config.js, cargado antes que este archivo.
 
 /* ============================================================
-   Utilidades
+   Utilidades DOM
    ============================================================ */
-
 function $(id) { return document.getElementById(id); }
-
 function mostrar(el) { el.classList.remove('oculto'); }
 function ocultar(el) { el.classList.add('oculto'); }
 
+function irA(id) {
+  const el = $(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 async function llamarApi(ruta, opciones) {
-  const url = API_URL + ruta;
-  const resp = await fetch(url, opciones);
+  const resp = await fetch(API_URL + ruta, opciones);
   if (!resp.ok) {
     const err = await resp.json().catch(() => ({}));
-    throw new Error(err.error || `Error ${resp.status}`);
+    throw new Error(err.error || 'Error ' + resp.status);
   }
   return resp.json();
+}
+
+const MSG_SIN_CONEXION = 'No pudimos conectar. Revisa tu internet e inténtalo otra vez.';
+
+/* ============================================================
+   Tamaño de letra (A− / A+)
+   ============================================================ */
+const TAMANOS = [100, 115, 130];
+let idxTamano = +(localStorage.getItem('vat-tamano') || 0);
+
+function aplicarTamano() {
+  document.documentElement.style.fontSize = TAMANOS[idxTamano] + '%';
+}
+
+function iniciarTamano() {
+  aplicarTamano();
+  $('btn-tamano-menos').addEventListener('click', () => {
+    if (idxTamano > 0) { idxTamano--; aplicarTamano(); localStorage.setItem('vat-tamano', idxTamano); }
+  });
+  $('btn-tamano-mas').addEventListener('click', () => {
+    if (idxTamano < TAMANOS.length - 1) { idxTamano++; aplicarTamano(); localStorage.setItem('vat-tamano', idxTamano); }
+  });
 }
 
 /* ============================================================
    1. Estado horario — GET /status
    ============================================================ */
-
 async function cargarEstado() {
   const contenedor = $('estado-resultado');
-
-  // Parámetro ?now=... para la demo del video
   const params = new URLSearchParams(window.location.search);
   const nowParam = params.get('now');
   const qs = nowParam ? '?now=' + encodeURIComponent(nowParam) : '';
@@ -35,45 +56,52 @@ async function cargarEstado() {
   try {
     const datos = await llamarApi('/status' + qs, { method: 'GET' });
 
-    const icono   = datos.puede_sacar ? '✅' : '🚫';
-    const titulo  = datos.puede_sacar
-      ? 'Sí, puedes sacar tu basura ahora'
-      : 'No puedes sacar tu basura ahora';
-    const clase   = datos.puede_sacar ? 'estado-si' : 'estado-no';
-
-    const vigenciaTxt = datos.vigencia
-      ? `<p class="estado-vigencia">ℹ️ ${datos.vigencia}</p>`
-      : '';
+    let clase, icono, titulo;
+    if (datos.puede_sacar) {
+      clase = 'estado-si'; icono = '✅'; titulo = 'SÍ';
+    } else if (datos.en_ruta_camion) {
+      clase = 'estado-camion'; icono = '🚛'; titulo = 'NO, LA FRANJA YA CERRÓ';
+    } else {
+      clase = 'estado-no'; icono = '🚫'; titulo = 'NO';
+    }
 
     contenedor.innerHTML = `
-      <div class="estado-caja ${clase}" role="status">
+      <div class="estado-bloque ${clase}" role="status">
         <span class="estado-icono" aria-hidden="true">${icono}</span>
-        <strong class="estado-texto">${titulo}</strong>
-        <p class="estado-mensaje">${datos.mensaje || ''}</p>
-      </div>
-      ${vigenciaTxt}`;
+        <div>
+          <div class="estado-titulo">${titulo}</div>
+          <p class="estado-mensaje">${datos.mensaje || ''}</p>
+        </div>
+      </div>`;
 
-    // Guardamos el mensaje para el botón "Escuchar"
     contenedor.dataset.mensajeTts = datos.mensaje || titulo;
 
-    // Actualizamos el enlace del .ics con la URL base correcta
+    // Vigencia
+    const vigEl = $('estado-vigencia');
+    if (datos.vigencia) {
+      vigEl.textContent = 'ℹ️ ' + datos.vigencia;
+      mostrar(vigEl);
+    } else {
+      ocultar(vigEl);
+    }
+
+    // Enlace .ics
     const enlaceIcs = $('enlace-ics');
     if (enlaceIcs) enlaceIcs.href = API_URL + '/reminder.ics';
 
   } catch (_e) {
-    contenedor.innerHTML = `<p class="error-msg">No pudimos conectar. Revisa tu internet e inténtalo otra vez.</p>`;
+    contenedor.innerHTML = `<p class="error-msg">${MSG_SIN_CONEXION}</p>`;
   }
 }
 
 /* ============================================================
    2. TTS — POST /tts
    ============================================================ */
-
 async function escuchar(texto, audioEl, boton) {
   if (!texto) return;
-  const textoOriginal = boton.textContent;
+  const original = boton.textContent;
   boton.disabled = true;
-  boton.textContent = '⏳ Cargando…';
+  boton.textContent = '⏳';
   try {
     const datos = await llamarApi('/tts', {
       method: 'POST',
@@ -83,32 +111,30 @@ async function escuchar(texto, audioEl, boton) {
     audioEl.src = datos.audio_url;
     audioEl.play();
   } catch (_e) {
-    alert('No pudimos conectar. Revisa tu internet e inténtalo otra vez.');
+    alert(MSG_SIN_CONEXION);
   } finally {
     boton.disabled = false;
-    boton.textContent = textoOriginal;
+    boton.textContent = original;
   }
 }
 
 /* ============================================================
    3. Pregúntale a Villa — POST /ask
    ============================================================ */
-
 async function enviarPregunta() {
   const campo    = $('campo-pregunta');
   const pregunta = campo.value.trim();
-  if (!pregunta) {
-    campo.focus();
-    return;
-  }
+  if (!pregunta) { campo.focus(); return; }
 
-  const respuestaBox  = $('respuesta-ask');
-  const textoEl       = $('texto-respuesta');
-  const btnPreguntar  = $('btn-preguntar');
+  const respuestaBox = $('respuesta-ask');
+  const textoEl      = $('texto-respuesta');
+  const artsEl       = $('respuesta-arts');
+  const btn          = $('btn-preguntar');
 
-  btnPreguntar.disabled = true;
-  btnPreguntar.textContent = '⏳ Consultando…';
+  btn.disabled = true;
+  btn.textContent = '⏳ Consultando…';
   textoEl.textContent = '';
+  artsEl.innerHTML = '';
   mostrar(respuestaBox);
 
   try {
@@ -119,64 +145,52 @@ async function enviarPregunta() {
     });
     textoEl.textContent = datos.respuesta || 'Sin respuesta.';
     respuestaBox.dataset.mensajeTts = datos.respuesta || '';
+
+    // Insignias de artículos
+    if (datos.articulos && datos.articulos.length) {
+      artsEl.innerHTML = datos.articulos
+        .map(n => `<span class="badge-art">art. ${n}</span>`)
+        .join('');
+    }
   } catch (_e) {
-    textoEl.textContent = 'No pudimos conectar. Revisa tu internet e inténtalo otra vez.';
+    textoEl.textContent = MSG_SIN_CONEXION;
   } finally {
-    btnPreguntar.disabled = false;
-    btnPreguntar.textContent = 'Preguntar';
+    btn.disabled = false;
+    btn.textContent = 'Preguntar';
   }
 }
 
 /* ============================================================
    4. Web Speech API — micrófono
    ============================================================ */
-
 function iniciarMicrofono() {
-  const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = $('btn-microfono');
+  if (!SR) return; // queda oculto por defecto
 
-  if (!SpeechRecognition) {
-    btn.style.display = 'none';
-    return;
-  }
-
-  const rec = new SpeechRecognition();
-  rec.lang  = 'es-PE';
-  rec.continuous    = false;
+  mostrar(btn);
+  const rec = new SR();
+  rec.lang = 'es-PE';
+  rec.continuous = false;
   rec.interimResults = false;
-
-  let escuchando = false;
+  let activo = false;
 
   btn.addEventListener('click', () => {
-    if (escuchando) {
-      rec.stop();
-      return;
-    }
+    if (activo) { rec.stop(); return; }
     rec.start();
   });
 
   rec.onstart = () => {
-    escuchando = true;
+    activo = true;
     btn.textContent = '🔴';
     btn.setAttribute('aria-label', 'Grabando… Presiona para detener');
   };
-
-  rec.onresult = (e) => {
-    const transcripcion = e.results[0][0].transcript;
-    $('campo-pregunta').value = transcripcion;
+  rec.onresult = e => {
+    $('campo-pregunta').value = e.results[0][0].transcript;
     enviarPregunta();
   };
-
-  rec.onend = () => {
-    escuchando = false;
-    btn.textContent = '🎙️';
-    btn.setAttribute('aria-label', 'Dictar pregunta por micrófono');
-  };
-
-  rec.onerror = () => {
-    escuchando = false;
+  rec.onend = rec.onerror = () => {
+    activo = false;
     btn.textContent = '🎙️';
     btn.setAttribute('aria-label', 'Dictar pregunta por micrófono');
   };
@@ -185,110 +199,113 @@ function iniciarMicrofono() {
 /* ============================================================
    5. Reporte guiado — 4 pasos
    ============================================================ */
+const estadoReporte = { tipo: '', s3Key: null, referencia: '' };
 
-const estadoReporte = {
-  tipo:       '',
-  s3Key:      null,
-  referencia: '',
-};
-
-function irAPaso(numPaso, conScroll = true) {
-  [1, 2, 3, 4].forEach(n => {
-    const el = $('paso-' + n);
-    if (el) {
-      if (n === numPaso) mostrar(el);
-      else ocultar(el);
-    }
+function irAPaso(n, conScroll = true) {
+  [1, 2, 3, 4].forEach(i => {
+    const el = $('paso-' + i);
+    if (el) { if (i === n) mostrar(el); else ocultar(el); }
   });
-  if (conScroll) {
-    $('seccion-reporte').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+
+  // Puntos de progreso
+  [1, 2, 3, 4].forEach(i => {
+    const pt = $('punto-' + i);
+    if (!pt) return;
+    pt.classList.remove('activo', 'hecho');
+    if (i < n) pt.classList.add('hecho');
+    else if (i === n) pt.classList.add('activo');
+  });
+
+  const texPaso = $('texto-paso');
+  if (texPaso) texPaso.textContent = `Paso ${n} de 4`;
+
+  if (conScroll) irA('seccion-reporte');
 }
 
-// ── Paso 1: elegir tipo ──────────────────────────────────────────────────────
+// Paso 1
 function iniciarPaso1() {
   document.querySelectorAll('.btn-opcion').forEach(btn => {
     btn.addEventListener('click', () => {
-      estadoReporte.tipo   = btn.dataset.tipo;
-      estadoReporte.s3Key  = null;
+      estadoReporte.tipo  = btn.dataset.tipo;
+      estadoReporte.s3Key = null;
       irAPaso(2);
     });
   });
 }
 
-// ── Paso 2: foto opcional ────────────────────────────────────────────────────
+// Paso 2
 function iniciarPaso2() {
   const campoFoto  = $('campo-foto');
+  const preview    = $('preview-foto');
+  const imgPrev    = $('img-preview');
   const nombreFoto = $('nombre-foto');
-  const btnConFoto = $('btn-con-foto');
-  const btnSinFoto = $('btn-sin-foto');
+  const btnCon     = $('btn-con-foto');
+  const btnSin     = $('btn-sin-foto');
 
   campoFoto.addEventListener('change', () => {
     if (campoFoto.files.length > 0) {
-      nombreFoto.textContent = '📎 ' + campoFoto.files[0].name;
-      mostrar(btnConFoto);
+      const file = campoFoto.files[0];
+      nombreFoto.textContent = '📎 ' + file.name;
+      imgPrev.src = URL.createObjectURL(file);
+      mostrar(preview);
+      mostrar(btnCon);
     } else {
-      nombreFoto.textContent = '';
-      ocultar(btnConFoto);
+      ocultar(preview);
+      ocultar(btnCon);
     }
   });
 
-  btnSinFoto.addEventListener('click', () => {
+  btnSin.addEventListener('click', () => {
     estadoReporte.s3Key = null;
     irAPaso(3);
   });
 
-  btnConFoto.addEventListener('click', async () => {
-    btnConFoto.disabled  = true;
-    btnConFoto.textContent = '⏳ Subiendo…';
+  btnCon.addEventListener('click', async () => {
+    btnCon.disabled = true;
+    btnCon.textContent = '⏳ Subiendo…';
     try {
       await subirFoto(campoFoto.files[0]);
-    } catch (e) {
-      // Si falla la subida, continuamos sin foto y mostramos aviso amable
-      nombreFoto.textContent = '⚠️ No se pudo subir la foto, continuamos sin ella.';
+    } catch (_e) {
+      nombreFoto.textContent = '⚠️ No se pudo subir la foto. Continuamos sin ella.';
       estadoReporte.s3Key = null;
     }
-    btnConFoto.disabled  = false;
-    btnConFoto.textContent = 'Continuar con foto →';
+    btnCon.disabled = false;
+    btnCon.textContent = 'Continuar con foto →';
     irAPaso(3);
   });
 }
 
 async function subirFoto(archivo) {
-  // Pide URL prefirmada
   const datos = await llamarApi('/upload-url', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ tipo: 'foto' }),
   });
-  // Sube directamente al bucket
-  const resp = await fetch(datos.upload_url, {
+  const r = await fetch(datos.upload_url, {
     method: 'PUT',
     body: archivo,
     headers: { 'Content-Type': archivo.type || 'image/jpeg' },
   });
-  if (!resp.ok) throw new Error('Error al subir foto');
+  if (!r.ok) throw new Error('upload fail');
   estadoReporte.s3Key = datos.s3_key;
 }
 
-// ── Paso 3: referencia ───────────────────────────────────────────────────────
+// Paso 3
 function iniciarPaso3() {
   $('btn-siguiente-paso3').addEventListener('click', () => {
     const ref = $('campo-referencia').value.trim();
-    if (!ref) {
-      $('campo-referencia').focus();
-      return;
-    }
+    if (!ref) { $('campo-referencia').focus(); return; }
     estadoReporte.referencia = ref;
     generarBorrador();
   });
 }
 
-// ── Paso 4: texto listo ──────────────────────────────────────────────────────
+// Paso 4
 async function generarBorrador() {
   irAPaso(4);
-  const areaTexto = $('texto-reporte');
-  areaTexto.value = '⏳ Preparando tu reporte…';
+  const area = $('texto-reporte');
+  area.value = '⏳ Preparando tu reporte…';
+  ocultar($('aviso-personas'));
 
   try {
     const payload = {
@@ -302,14 +319,18 @@ async function generarBorrador() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
-    areaTexto.value = datos.borrador_reporte;
 
-    // Actualizar instrucciones y enlace desde la respuesta del servidor
+    area.value = datos.borrador_reporte;
+
+    // Aviso de privacidad si hay personas detectadas
+    if (datos.aviso_privacidad) mostrar($('aviso-personas'));
+
+    // Instrucciones dinámicas
     if (datos.instrucciones_oefa && datos.instrucciones_oefa.length) {
       const lista = $('lista-instrucciones-oefa');
       if (lista) {
         lista.innerHTML = datos.instrucciones_oefa
-          .map(paso => `<li>${paso.replace(/^\d+\.\s*/, '')}</li>`)
+          .map(p => `<li>${p.replace(/^\d+\.\s*/, '')}</li>`)
           .join('');
       }
     }
@@ -318,18 +339,17 @@ async function generarBorrador() {
       if (enlace) enlace.href = datos.enlace_oefa;
     }
   } catch (_e) {
-    // Si la API no está disponible, armamos el texto localmente
-    areaTexto.value = armarBorradorLocal();
+    area.value = armarBorradorLocal();
   }
 }
 
 function armarBorradorLocal() {
   const lineas = [
-    `Problema: ${estadoReporte.tipo}`,
-    `Ubicación: ${estadoReporte.referencia}`,
+    'Problema: ' + estadoReporte.tipo,
+    'Ubicación: ' + estadoReporte.referencia,
     'Distrito: Villa El Salvador, Lima',
   ];
-  if (estadoReporte.s3Key) lineas.push('Se adjunta foto como evidencia.');
+  if (estadoReporte.s3Key) lineas.push('Tengo una foto del problema para adjuntar.');
   return lineas.join('\n');
 }
 
@@ -339,7 +359,6 @@ function iniciarPaso4() {
     try {
       await navigator.clipboard.writeText(texto);
     } catch (_) {
-      // Fallback para navegadores sin clipboard API
       $('texto-reporte').select();
       document.execCommand('copy');
     }
@@ -349,41 +368,39 @@ function iniciarPaso4() {
   });
 
   $('btn-nuevo-reporte').addEventListener('click', () => {
-    estadoReporte.tipo       = '';
-    estadoReporte.s3Key      = null;
+    estadoReporte.tipo = '';
+    estadoReporte.s3Key = null;
     estadoReporte.referencia = '';
     $('campo-referencia').value = '';
-    $('campo-foto').value        = '';
-    $('nombre-foto').textContent  = '';
+    $('campo-foto').value = '';
+    ocultar($('preview-foto'));
     ocultar($('btn-con-foto'));
     ocultar($('msg-copiado'));
-    irAPaso(1);
+    ocultar($('aviso-personas'));
+    irAPaso(1, false);
   });
 }
 
 /* ============================================================
    Inicialización
    ============================================================ */
-
 document.addEventListener('DOMContentLoaded', () => {
+  iniciarTamano();
 
-  // 1. Estado horario (carga inicial + refresco cada 60 s)
+  // Estado
   cargarEstado();
   setInterval(cargarEstado, 60000);
 
-  // 2. Botón "Escuchar" del estado
   $('btn-escuchar-estado').addEventListener('click', () => {
-    const texto = ($('estado-resultado').dataset.mensajeTts || '').trim();
-    if (texto) escuchar(texto, $('audio-estado'), $('btn-escuchar-estado'));
+    const txt = ($('estado-resultado').dataset.mensajeTts || '').trim();
+    if (txt) escuchar(txt, $('audio-estado'), $('btn-escuchar-estado'));
   });
 
-  // 3. Pregúntale a Villa
+  // Pregunta
   $('btn-preguntar').addEventListener('click', enviarPregunta);
   $('campo-pregunta').addEventListener('keydown', e => {
     if (e.key === 'Enter') enviarPregunta();
   });
-
-  // Botones de ejemplo
   document.querySelectorAll('.btn-ejemplo').forEach(btn => {
     btn.addEventListener('click', () => {
       $('campo-pregunta').value = btn.dataset.pregunta;
@@ -391,19 +408,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Escuchar respuesta
   $('btn-escuchar-respuesta').addEventListener('click', () => {
-    const texto = ($('respuesta-ask').dataset.mensajeTts || '').trim();
-    if (texto) escuchar(texto, $('audio-respuesta'), $('btn-escuchar-respuesta'));
+    const txt = ($('respuesta-ask').dataset.mensajeTts || '').trim();
+    if (txt) escuchar(txt, $('audio-respuesta'), $('btn-escuchar-respuesta'));
   });
 
-  // 5. Micrófono
   iniciarMicrofono();
 
-  // 6. Reporte guiado
+  // Reporte
   iniciarPaso1();
   iniciarPaso2();
   iniciarPaso3();
   iniciarPaso4();
-  irAPaso(1, false); // Empieza en paso 1
+  irAPaso(1, false);
 });

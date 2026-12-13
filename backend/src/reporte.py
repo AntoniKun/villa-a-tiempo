@@ -31,6 +31,9 @@ _ETIQUETAS_RELEVANTES = {
     "burning", "dump", "junk",
 }
 
+# Etiquetas que indican presencia de personas (alerta de privacidad)
+_ETIQUETAS_PERSONAS = {"person", "human", "face", "people"}
+
 # Traducción de etiquetas al español (sin duplicados por grupo)
 _TRADUCCION = {
     "trash":       "basura",
@@ -89,6 +92,7 @@ def analizar(
       enlace_oefa           str    — URL del formulario del OEFA
     """
     etiquetas: list[str] = []
+    aviso_privacidad: bool = False
 
     # ── Rekognition (opcional) ────────────────────────────────────────────────
     if rekognition_enabled and s3_key and rekognition_client is not None:
@@ -103,9 +107,15 @@ def analizar(
                 MaxLabels=10,
                 MinConfidence=70.0,
             )
+            todas = respuesta_rek.get("Labels", [])
+            # Alerta de privacidad si detecta personas
+            aviso_privacidad = any(
+                label["Name"].lower() in _ETIQUETAS_PERSONAS
+                for label in todas
+            )
             etiquetas_en = [
                 label["Name"]
-                for label in respuesta_rek.get("Labels", [])
+                for label in todas
                 if label["Name"].lower() in _ETIQUETAS_RELEVANTES
             ]
             etiquetas = _traducir_etiquetas(etiquetas_en)
@@ -121,7 +131,7 @@ def analizar(
     if etiquetas:
         lineas_borrador.append(f"Elementos detectados en la foto: {', '.join(etiquetas)}")
     if s3_key:
-        lineas_borrador.append("Se adjunta foto como evidencia.")
+        lineas_borrador.append("Tengo una foto del problema para adjuntar.")
 
     borrador_reporte = "\n".join(lineas_borrador)
 
@@ -130,4 +140,5 @@ def analizar(
         "borrador_reporte": borrador_reporte,
         "instrucciones_oefa": _INSTRUCCIONES_OEFA,
         "enlace_oefa": ENLACE_OEFA,
+        "aviso_privacidad": aviso_privacidad,
     }
