@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Lexend, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#051E66"/>
+    </marker>
+    <marker id="flecha-gris" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8A93A8"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#F8F8F8"/>
+  <rect x="0" y="0" width="1600" height="8" fill="#FFCC00"/>
+
+  <text x="60" y="64" font-size="34px" font-weight="700" fill="#051E66">Villa a Tiempo · Arquitectura en AWS (us-east-2)</text>
+  <text x="60" y="94" font-size="18px" fill="#3D4A6B">Asistente web por voz para cumplir la Ordenanza 542-MVES · Todo el backend está definido en template.yaml (AWS SAM)</text>
+
+  <!-- Zona usuario -->
+  <rect x="40" y="130" width="300" height="820" rx="22" fill="#F3F5FA" stroke="#DDE2EE" stroke-width="2"/>
+  <text x="62" y="162" font-size="17px" font-weight="700" fill="#051E66" letter-spacing="1px">VECINO</text>
+
+  <rect x="70" y="190" width="240" height="150" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <text x="90" y="228" font-size="20px" font-weight="700" fill="#051E66">Celular o PC</text>
+  <text x="90" y="256" font-size="15px" fill="#3D4A6B">Navegador, sin descargas</text>
+  <text x="90" y="280" font-size="15px" fill="#3D4A6B">Voz con Web Speech API</text>
+  <text x="90" y="304" font-size="15px" fill="#3D4A6B">(dictado de la pregunta)</text>
+
+  <rect x="70" y="560" width="240" height="150" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <text x="90" y="598" font-size="20px" font-weight="700" fill="#051E66">Formulario SINADA</text>
+  <text x="90" y="626" font-size="15px" fill="#3D4A6B">OEFA · denuncias</text>
+  <text x="90" y="650" font-size="15px" fill="#3D4A6B">ambientales (enlace</text>
+  <text x="90" y="674" font-size="15px" fill="#3D4A6B">y texto listo para pegar)</text>
+
+  <rect x="70" y="760" width="240" height="140" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <text x="90" y="798" font-size="20px" font-weight="700" fill="#051E66">Calendario</text>
+  <text x="90" y="826" font-size="15px" fill="#3D4A6B">Recordatorio diario</text>
+  <text x="90" y="850" font-size="15px" fill="#3D4A6B">.ics a las 17:00 (Lima)</text>
+
+  <!-- Zona AWS -->
+  <rect x="380" y="130" width="1180" height="820" rx="22" fill="#FFFBEA" stroke="#FFCC00" stroke-width="3"/>
+  <text x="404" y="162" font-size="17px" font-weight="700" fill="#051E66" letter-spacing="1px">AWS · CUENTA DEL PROYECTO · us-east-2</text>
+
+  <!-- Amplify -->
+  <rect x="420" y="190" width="300" height="150" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <rect x="420" y="190" width="300" height="10" rx="5" fill="#FFCC00"/>
+  <text x="440" y="238" font-size="20px" font-weight="700" fill="#051E66">AWS Amplify Hosting</text>
+  <text x="440" y="266" font-size="15px" fill="#3D4A6B">Frontend HTML/CSS/JS sin build</text>
+  <text x="440" y="290" font-size="15px" fill="#3D4A6B">Se publica solo con cada</text>
+  <text x="440" y="314" font-size="15px" fill="#3D4A6B">push a GitHub (main)</text>
+
+  <!-- API Gateway -->
+  <rect x="420" y="400" width="300" height="150" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <rect x="420" y="400" width="300" height="10" rx="5" fill="#FFCC00"/>
+  <text x="440" y="448" font-size="20px" font-weight="700" fill="#051E66">Amazon API Gateway</text>
+  <text x="440" y="476" font-size="15px" fill="#3D4A6B">HTTP API · CORS solo para</text>
+  <text x="440" y="500" font-size="15px" fill="#3D4A6B">el dominio de Amplify</text>
+  <text x="440" y="524" font-size="15px" fill="#3D4A6B">/status /ask /tts /reminder.ics …</text>
+
+  <!-- Lambda -->
+  <rect x="800" y="370" width="330" height="210" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <rect x="800" y="370" width="330" height="10" rx="5" fill="#FFCC00"/>
+  <text x="820" y="418" font-size="20px" font-weight="700" fill="#051E66">AWS Lambda · Python 3.12</text>
+  <text x="820" y="446" font-size="15px" fill="#3D4A6B">app.py: ruteo por path</text>
+  <text x="820" y="470" font-size="15px" fill="#3D4A6B">estado.py: hora de Lima (lógica pura)</text>
+  <text x="820" y="494" font-size="15px" fill="#3D4A6B">ask.py: plan B local + Bedrock</text>
+  <text x="820" y="518" font-size="15px" fill="#3D4A6B">tts.py · reporte.py · ics.py</text>
+  <text x="820" y="550" font-size="15px" fill="#3D4A6B">ordenanza.json empaquetado</text>
+
+  <!-- Polly -->
+  <rect x="1220" y="190" width="300" height="130" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <rect x="1220" y="190" width="300" height="10" rx="5" fill="#FFCC00"/>
+  <text x="1240" y="238" font-size="20px" font-weight="700" fill="#051E66">Amazon Polly</text>
+  <text x="1240" y="266" font-size="15px" fill="#3D4A6B">Voz Lupe (es-US), motor</text>
+  <text x="1240" y="290" font-size="15px" fill="#3D4A6B">standard → MP3</text>
+
+  <!-- S3 -->
+  <rect x="1220" y="370" width="300" height="160" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <rect x="1220" y="370" width="300" height="10" rx="5" fill="#FFCC00"/>
+  <text x="1240" y="418" font-size="20px" font-weight="700" fill="#051E66">Amazon S3</text>
+  <text x="1240" y="446" font-size="15px" fill="#3D4A6B">tts/ · fotos/ · audios/</text>
+  <text x="1240" y="470" font-size="15px" fill="#3D4A6B">Se borran solos en 1 día</text>
+  <text x="1240" y="494" font-size="15px" fill="#3D4A6B">Sin acceso público:</text>
+  <text x="1240" y="518" font-size="15px" fill="#3D4A6B">URL prefirmadas</text>
+
+  <!-- Rekognition -->
+  <rect x="1220" y="580" width="300" height="140" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <rect x="1220" y="580" width="300" height="10" rx="5" fill="#FFCC00"/>
+  <text x="1240" y="628" font-size="20px" font-weight="700" fill="#051E66">Amazon Rekognition</text>
+  <text x="1240" y="656" font-size="15px" fill="#3D4A6B">DetectLabels: basura, humo…</text>
+  <text x="1240" y="680" font-size="15px" fill="#3D4A6B">y aviso si hay personas</text>
+
+  <!-- Bedrock (desactivado) -->
+  <rect x="800" y="640" width="330" height="140" rx="18" fill="#FFFFFF" stroke="#8A93A8" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="820" y="688" font-size="20px" font-weight="700" fill="#3D4A6B">Amazon Bedrock</text>
+  <text x="820" y="716" font-size="15px" fill="#3D4A6B">Claude Haiku 4.5 · listo en código</text>
+  <text x="820" y="740" font-size="15px" fill="#3D4A6B">Desactivado: cuota 0 en el plan</text>
+  <text x="820" y="764" font-size="15px" fill="#3D4A6B">gratuito (ASK_MODO=local)</text>
+
+  <!-- CloudWatch -->
+  <rect x="420" y="640" width="300" height="140" rx="18" fill="#FFFFFF" stroke="#051E66" stroke-width="2.5"/>
+  <rect x="420" y="640" width="300" height="10" rx="5" fill="#FFCC00"/>
+  <text x="440" y="688" font-size="20px" font-weight="700" fill="#051E66">Amazon CloudWatch</text>
+  <text x="440" y="716" font-size="15px" fill="#3D4A6B">Logs de la Lambda y alarma</text>
+  <text x="440" y="740" font-size="15px" fill="#3D4A6B">si hay 5 errores en 5 min</text>
+
+  <!-- Infra / costos -->
+  <rect x="420" y="820" width="1100" height="100" rx="18" fill="#FFFFFF" stroke="#DDE2EE" stroke-width="2"/>
+  <rect x="440" y="846" width="12" height="48" rx="6" fill="#7FFF00"/>
+  <text x="468" y="866" font-size="20px" font-weight="700" fill="#051E66">AWS SAM + CloudFormation · AWS Budgets (US$5) · IAM de mínimo privilegio</text>
+  <text x="468" y="894" font-size="15px" fill="#3D4A6B">Infraestructura como código en template.yaml · Código y spec escritos con Kiro (steering, requirements, design, tasks) · Repositorio en GitHub</text>
+
+  <!-- Flechas -->
+  <path d="M310 250 C 360 250, 370 265, 420 265" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+  <text x="318" y="240" font-size="14px" fill="#051E66" font-weight="600">1. abre</text>
+
+  <path d="M240 340 C 240 470, 330 475, 420 475" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)" marker-start="url(#flecha)"/>
+  <text x="272" y="456" font-size="14px" fill="#051E66" font-weight="600">2. JSON (fetch)</text>
+
+  <path d="M720 475 L 800 475" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+
+  <path d="M1130 420 C 1180 420, 1180 255, 1220 255" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+  <text x="1140" y="330" font-size="14px" fill="#051E66" font-weight="600">texto</text>
+
+  <path d="M1370 320 L 1370 370" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+  <text x="1380" y="352" font-size="14px" fill="#051E66" font-weight="600">MP3</text>
+
+  <path d="M1130 470 L 1220 470" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+  <text x="1138" y="460" font-size="14px" fill="#051E66" font-weight="600">URL firmada</text>
+
+  <path d="M1130 540 C 1180 540, 1180 650, 1220 650" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+
+  <path d="M1370 580 L 1370 530" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+  <text x="1380" y="562" font-size="14px" fill="#051E66" font-weight="600">lee foto</text>
+
+  <path d="M965 580 L 965 640" stroke="#8A93A8" stroke-width="2.5" fill="none" stroke-dasharray="8 6" marker-end="url(#flecha-gris)"/>
+  <text x="975" y="618" font-size="14px" fill="#6B7389" font-style="italic">opcional</text>
+
+  <path d="M800 560 C 760 600, 760 650, 720 690" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+  <text x="730" y="600" font-size="14px" fill="#051E66" font-weight="600">logs</text>
+
+  <path d="M310 322 Q 330 356 380 356 L 1180 356 Q 1236 356 1250 368" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+  <text x="742" y="350" font-size="14px" fill="#051E66" font-weight="600">3. foto y audio directo con S3 (URL prefirmada)</text>
+
+  <path d="M240 340 C 200 450, 180 520, 190 560" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+  <text x="60" y="470" font-size="14px" fill="#051E66" font-weight="600">4. pega el texto</text>
+
+  <path d="M420 520 C 360 640, 330 760, 310 830" stroke="#051E66" stroke-width="2.5" fill="none" marker-end="url(#flecha)"/>
+  <text x="345" y="795" font-size="14px" fill="#051E66" font-weight="600">.ics</text>
+</svg>
