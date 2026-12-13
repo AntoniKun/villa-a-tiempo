@@ -192,7 +192,7 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
   _Requirements: 6.1_
 - [ ] 16.2 Si `rekognition_enabled` y `s3_key`: llamar `detect_labels`, filtrar etiquetas relevantes y agregarlas al borrador
   _Requirements: 6.2_
-- [ ] 16.3 Incluir `enlace_oefa: "https://www.oefa.gob.pe/reportaresiduos/"` e `instrucciones_oefa` en la respuesta
+- [ ] 16.3 Incluir `enlace_oefa: "https://sistemas.oefa.gob.pe/sifa/frontend/mf-registro-denuncias/#/bienvenida"` e `instrucciones_oefa` en la respuesta
   _Requirements: 6.1, 6.4_
 - [ ] 17.1 Ruta `POST /report/analyze`: validar `tipo_problema` y `referencia` (400 si faltan), leer `REKOGNITION_ENABLED`, llamar `analizar`
   _Requirements: 6.5_
@@ -246,9 +246,9 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
   _Requirements: 9.1_
 - [x] 22.2 `styles.css`: outline de foco visible para navegación por teclado
   _Requirements: 9.5_
-- [ ] 22.3 Conectar Amplify Hosting al repositorio de GitHub (rama principal); verificar que el primer push desencadena un deploy automático y obtener el dominio de Amplify
+- [x] 22.3 Conectar Amplify Hosting al repositorio de GitHub (rama principal); verificar que el primer push desencadena un deploy automático y obtener el dominio de Amplify
   _Requirements: 9.1_
-- [ ] 22.4 Actualizar `ALLOWED_ORIGIN` en `template.yaml` y `CorsConfiguration` del `HttpApi` y del bucket S3 con el dominio real de Amplify; actualizar `API_URL` en `config.js` con la URL del API Gateway; ejecutar `sam deploy`
+- [x] 22.4 Actualizar `ALLOWED_ORIGIN` en `template.yaml` y `CorsConfiguration` del `HttpApi` y del bucket S3 con el dominio real de Amplify; actualizar `API_URL` en `config.js` con la URL del API Gateway; ejecutar `sam deploy`
   _Requirements: 7.2, 9.9_
 
 ### Wave 9 — Verificación final

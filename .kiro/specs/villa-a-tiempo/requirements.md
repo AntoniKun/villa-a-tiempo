@@ -26,7 +26,7 @@ Villa a Tiempo es un asistente web por voz para que los vecinos de Villa El Salv
 - **Vigencia**: la ordenanza impone multas desde enero de 2027; 2026 es período de sensibilización.
 - **UIT**: Unidad Impositiva Tributaria; unidad de referencia para las multas de la ordenanza.
 - **Ordenanza**: Ordenanza N.° 542-MVES, Municipalidad de Villa El Salvador, 29 abr 2026.
-- **OEFA**: Organismo de Evaluación y Fiscalización Ambiental; opera Reporta Residuos.
+- **OEFA**: Organismo de Evaluación y Fiscalización Ambiental; opera el Servicio Nacional de Denuncias Ambientales (SINADA).
 - **ICS**: formato de archivo de calendario (iCalendar) que los dispositivos importan como evento.
 - **URL prefirmada**: URL de S3 con firma temporal que permite descargar o subir un objeto sin credenciales AWS.
 - **Rekognition**: servicio AWS de análisis de imágenes (DetectLabels); recortable del MVP.
@@ -163,7 +163,7 @@ Villa a Tiempo es un asistente web por voz para que los vecinos de Villa El Salv
 
 6.3 WHERE Rekognition no esté disponible o `s3_key` esté ausente, THE sistema SHALL generar el borrador solo con `tipo_problema` y `referencia`, sin llamar a Rekognition.
 
-6.4 THE sistema SHALL incluir en la respuesta `enlace_oefa: "https://www.oefa.gob.pe/reportaresiduos/"`.
+6.4 THE sistema SHALL incluir en la respuesta `enlace_oefa: "https://sistemas.oefa.gob.pe/sifa/frontend/mf-registro-denuncias/#/bienvenida"`.
 
 6.5 IF `tipo_problema` o `referencia` están ausentes, THEN THE sistema SHALL devolver HTTP 400.
 

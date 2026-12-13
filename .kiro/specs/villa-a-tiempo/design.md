@@ -229,7 +229,7 @@ def analizar(tipo_problema: str, referencia: str,
     """
     Devuelve {etiquetas, borrador_reporte, instrucciones_oefa, enlace_oefa}.
     Si rekognition_enabled y s3_key: llama DetectLabels.
-    instrucciones_oefa: lista numerada de pasos para usar Reporta Residuos.
+    instrucciones_oefa: lista numerada de pasos para usar el formulario de denuncias ambientales (SINADA) del OEFA.
     """
 ```
 

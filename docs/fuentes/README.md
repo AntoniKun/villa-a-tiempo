@@ -8,7 +8,7 @@
 Enlaces:
 - El Peruano (HTML, sin la tabla): https://busquedas.elperuano.pe/dispositivo/NL/2513686-1
 - gob.pe (descarga de los PDF): https://www.gob.pe/institucion/munivillaelsalvador/normas-legales/8117064-542-mves
-- Reporta Residuos (OEFA): buscar el enlace oficial vigente antes de ponerlo en la app.
+- Reporta Residuos (OEFA): el enlace https://www.oefa.gob.pe/reportaresiduos/ redirige a https://www.gob.pe/oefa (verificado el 13 dic 2026). Canal vigente: Servicio Nacional de Denuncias Ambientales (SINADA), https://www.gob.pe/913-servicio-nacional-de-denuncias-ambientales; formulario en línea https://sistemas.oefa.gob.pe/sifa/frontend/mf-registro-denuncias/#/bienvenida. Permite denuncia anónima; línea gratuita 0800-10058. Las denuncias por inadecuada disposición de basura el OEFA las deriva a la entidad competente (la Municipalidad).
 
 ## Hallazgos (10 dic 2026)
 

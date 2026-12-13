@@ -30,7 +30,7 @@
    - Franja para sacar basura: **17:00–20:00**. Camión: **20:00–02:00** (art. 14). Mostrar siempre **las dos**, por separado.
    - El camión es «horario oficial programado; la hora real puede variar».
    - La ordenanza **rige desde enero de 2027** (2026 es sensibilización). Decirlo siempre que se hable de multas.
-   - El reporte **no compite con el OEFA**: prepara el texto y deriva a https://www.oefa.gob.pe/reportaresiduos/.
+   - El reporte **no compite con el OEFA**: prepara el texto y deriva al formulario de denuncias ambientales (SINADA) del OEFA: https://sistemas.oefa.gob.pe/sifa/frontend/mf-registro-denuncias/#/bienvenida (el antiguo enlace de Reporta Residuos ya no funciona).
    - Aviso visible: «Proyecto de hackathon. No es un servicio oficial de la Municipalidad ni del OEFA».
    - Privacidad: no pedir nombre, DNI ni teléfono.
 
