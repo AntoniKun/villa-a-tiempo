@@ -694,6 +694,17 @@ input[type="text"]:focus {
   line-height: 1.5;
 }
 
+.msg-microfono {
+  font-size: 0.95rem;
+  color: var(--azul);
+  background: var(--amarillo-claro);
+  border-left: 6px solid var(--amarillo);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin: 0.6rem 0 0;
+  line-height: 1.4;
+}
+
 .msg-ok {
   font-size: 0.9rem;
   color: #1b5e20;

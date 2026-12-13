@@ -169,12 +169,28 @@ async function enviarPregunta() {
 /* ============================================================
    4. Web Speech API — micrófono
    ============================================================ */
+function avisoMicrofono(texto) {
+  const msg = $('msg-microfono');
+  if (!msg) return;
+  if (texto) { msg.textContent = texto; mostrar(msg); }
+  else { msg.textContent = ''; ocultar(msg); }
+}
+
 function iniciarMicrofono() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = $('btn-microfono');
-  if (!SR) return; // queda oculto por defecto
+  if (!btn) return;
 
-  mostrar(btn);
+  // El botón se ve siempre, para que la pantalla sea igual para todos.
+  // Si el navegador no permite dictar, explicamos qué hacer.
+  if (!SR) {
+    btn.addEventListener('click', () => {
+      avisoMicrofono('Este navegador no permite dictar. Escribe tu pregunta o abre la página en Google Chrome.');
+      $('campo-pregunta').focus();
+    });
+    return;
+  }
+
   const rec = new SR();
   rec.lang = 'es-PE';
   rec.continuous = false;
@@ -183,7 +199,9 @@ function iniciarMicrofono() {
 
   btn.addEventListener('click', () => {
     if (activo) { rec.stop(); return; }
-    rec.start();
+    avisoMicrofono('');
+    try { rec.start(); }
+    catch (e) { avisoMicrofono('No pudimos usar el micrófono. Escribe tu pregunta.'); }
   });
 
   rec.onstart = () => {
@@ -195,7 +213,16 @@ function iniciarMicrofono() {
     $('campo-pregunta').value = e.results[0][0].transcript;
     enviarPregunta();
   };
-  rec.onend = rec.onerror = () => {
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      avisoMicrofono('Para dictar, permite el uso del micrófono en tu navegador. También puedes escribir tu pregunta.');
+    } else if (e.error === 'no-speech') {
+      avisoMicrofono('No te escuchamos. Aprieta «Hablar» y di tu pregunta.');
+    } else {
+      avisoMicrofono('No pudimos usar el micrófono. Escribe tu pregunta.');
+    }
+  };
+  rec.onend = () => {
     activo = false;
     btn.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">mic</span> Hablar';
     btn.setAttribute('aria-label', 'Dictar pregunta por micrófono');
