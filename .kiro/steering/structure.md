@@ -12,7 +12,9 @@ backend/data/horarios.json    sector → zonas (dato de apoyo)
 backend/tests/                pytest
 template.yaml                 SAM (us-east-2)
 frontend/                     index.html, app.js, styles.css (Amplify)
-docs/plan.md                  plan aprobado (fuente de verdad del alcance)
+docs/plan.md                  plan original aprobado (12 dic) con la lista de cambios finales
+docs/historial/               contexto inicial del proyecto (histórico)
+docs/VERIFICACION.md          verificación final (pruebas unitarias y en vivo)
 docs/fuentes/                 PDF y hallazgos de la ordenanza
 docs/arquitectura.png         diagrama para README y video
 README.md                     problema, demo, arquitectura, servicios AWS, costos, privacidad, uso de Kiro, integrantes

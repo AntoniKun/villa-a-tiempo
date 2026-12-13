@@ -1,5 +1,7 @@
 # Villa a Tiempo — Contexto completo para Claude Code
 
+> **📌 Documento histórico.** Es el contexto inicial del proyecto, escrito antes del plan aprobado ([`../plan.md`](../plan.md)). Se conserva por la investigación del problema, pero **varios datos ya no están vigentes** (por ejemplo, el enlace de Reporta Residuos, la región us-east-1 en algunas partes o Bedrock como pieza central). Lo vigente está en el [README](../../README.md).
+
 > Documento de traspaso. Reúne todo lo decidido sobre el hackathon, el problema, la idea y el plan.
 > Úsalo como `CLAUDE.md` (o pégalo al inicio de la sesión) para que Claude Code arme y ejecute el plan de implementación.
 > Equipo: **Desvelados Yamtonio** — Antonio (AntoniKun) y Leysi (Yamwin). Primera hackathon de ambos.

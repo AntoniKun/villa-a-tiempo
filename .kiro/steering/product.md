@@ -6,7 +6,7 @@ Pitch: «El OEFA ya tiene dónde reportar. Lo que falta es que el vecino sepa la
 
 **Usuario:** vecinos de VES, sobre todo adultos mayores, personas con baja visión y con poca experiencia digital.
 
-Hackatón «AWS desde cero» (Código Facilito + AWS), **Reto 3: Impacto Social** (guiar a un usuario paso a paso a realizar una tarea). Equipo **Desvelados Yamtonio**: Antonio y Leysi. Cierre: 14 dic 2026, 23:59 UTC−6 (15 dic, 00:59 en Lima). Plan completo: `docs/plan.md`. Contexto de origen: `VILLA_A_TIEMPO_CONTEXTO.md`.
+Hackatón «AWS desde cero» (Código Facilito + AWS), **Reto 3: Impacto Social** (guiar a un usuario paso a paso a realizar una tarea). Equipo **Desvelados Yamtonio**: Antonio y Leysi. Cierre: 14 dic 2026, 23:59 UTC−6 (15 dic, 00:59 en Lima). Plan original: `docs/plan.md` (con la lista de cambios finales). Contexto inicial (histórico): `docs/historial/contexto-inicial.md`. Estado final: `README.md`.
 
 ## Reglas de dominio (no negociables)
 

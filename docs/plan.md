@@ -1,6 +1,15 @@
 # Plan — Villa a Tiempo (Hackatón AWS desde cero, 11–14 dic 2026)
 
-> **Versión 2 (12 dic 2026).** Reemplaza el plan del 10 dic (selector de sector y grupo). Origen del cambio: `VILLA_A_TIEMPO_CONTEXTO.md`. Equipo **Desvelados Yamtonio**: Antonio y Leysi.
+> **📌 Plan original (12 dic 2026), conservado como historia del proyecto.** El resultado final y vigente está en el [README](../README.md) y la verificación en [`VERIFICACION.md`](VERIFICACION.md). Lo que cambió durante el desarrollo:
+>
+> 1. **Región us-east-2** en vez de us-east-1: es la región principal de la cuenta del plan gratuito y las demás están bloqueadas.
+> 2. **Bedrock quedó en el diseño, pero desactivado:** la cuota diaria de tokens del plan gratuito es 0. `/ask` responde con un **plan B local** sobre `ordenanza.json` (se activa Bedrock con `ASK_MODO=bedrock`).
+> 3. **Polly con motor standard** (voz Lupe): en us-east-2 no hay voces neural.
+> 4. **Reporta Residuos → formulario SINADA del OEFA:** el enlace de Reporta Residuos dejó de llevar a esa herramienta; el reporte deriva al Servicio Nacional de Denuncias Ambientales (puede ser anónimo, línea 0800-10058).
+> 5. **Voz de entrada con Web Speech API** del navegador en vez de Transcribe.
+> 6. **Sin DynamoDB ni Location; Rekognition sí se incluyó**, con etiquetas en español y aviso de privacidad si la foto tiene personas.
+
+> **Versión 2 (12 dic 2026).** Reemplaza el plan del 10 dic (selector de sector y grupo). Origen del cambio: [`historial/contexto-inicial.md`](historial/contexto-inicial.md). Equipo **Desvelados Yamtonio**: Antonio y Leysi.
 
 ## Por qué cambió el enfoque
 
