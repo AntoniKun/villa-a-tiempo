@@ -217,7 +217,7 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
   _Requirements: 7.4_
 - [x] 19.5 Agregar `AWS::CloudWatch::Alarm` con `Dimensions: [{Name: FunctionName, Value: !Ref VillaAtiempoFunction}]`, umbral ≥ 5 errores en 5 minutos
   _Requirements: 7.5_
-- [ ] 19.6 Confirmar variables de entorno completas en `template.yaml`; ejecutar `sam deploy`
+- [x] 19.6 Confirmar variables de entorno completas en `template.yaml`; ejecutar `sam deploy`
   _Requirements: 7.1_
 
 ### Wave 8 — Frontend accesible y Amplify
