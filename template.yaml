@@ -35,7 +35,8 @@ Resources:
       CorsConfiguration:
         CorsRules:
           - AllowedOrigins:
-              - "*"
+              - "https://villa-a-tiempo.amplify.app"
+              - "http://localhost:8765"
             AllowedMethods:
               - GET
               - PUT
@@ -47,7 +48,8 @@ Resources:
     Properties:
       CorsConfiguration:
         AllowOrigins:
-          - "*"
+          - "https://villa-a-tiempo.amplify.app"
+          - "http://localhost:8765"
         AllowMethods:
           - GET
           - POST
@@ -64,6 +66,7 @@ Resources:
       Environment:
         Variables:
           ASK_MODO: local
+          ALLOWED_ORIGIN: "https://villa-a-tiempo.amplify.app"
           BUCKET_NAME: !Ref MediaBucket
       Policies:
         - S3CrudPolicy:
