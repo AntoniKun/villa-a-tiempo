@@ -232,7 +232,7 @@ function iniciarMicrofono() {
 /* ============================================================
    5. Reporte guiado — 4 pasos
    ============================================================ */
-const estadoReporte = { tipo: '', s3Key: null, referencia: '' };
+const estadoReporte = { tipo: '', s3Key: null, referencia: '', foto: null };
 
 function irAPaso(n, conScroll = true) {
   [1, 2, 3, 4].forEach(i => {
@@ -268,25 +268,28 @@ function iniciarPaso1() {
 
 // Paso 2
 function iniciarPaso2() {
-  const campoFoto  = $('campo-foto');
+  const campoFoto  = $('campo-foto');          // galería
+  const campoCam   = $('campo-foto-camara');   // cámara
   const preview    = $('preview-foto');
   const imgPrev    = $('img-preview');
   const nombreFoto = $('nombre-foto');
   const btnCon     = $('btn-con-foto');
   const btnSin     = $('btn-sin-foto');
 
-  campoFoto.addEventListener('change', () => {
-    if (campoFoto.files.length > 0) {
-      const file = campoFoto.files[0];
-      nombreFoto.textContent = '📎 ' + file.name;
-      imgPrev.src = URL.createObjectURL(file);
+  $('btn-tomar-foto').addEventListener('click', () => campoCam.click());
+  $('btn-galeria-foto').addEventListener('click', () => campoFoto.click());
+
+  const alElegir = campo => {
+    if (campo.files.length > 0) {
+      estadoReporte.foto = campo.files[0];
+      nombreFoto.textContent = 'Foto lista: ' + estadoReporte.foto.name;
+      imgPrev.src = URL.createObjectURL(estadoReporte.foto);
       mostrar(preview);
       mostrar(btnCon);
-    } else {
-      ocultar(preview);
-      ocultar(btnCon);
     }
-  });
+  };
+  campoFoto.addEventListener('change', () => alElegir(campoFoto));
+  campoCam.addEventListener('change', () => alElegir(campoCam));
 
   btnSin.addEventListener('click', () => {
     estadoReporte.s3Key = null;
@@ -297,9 +300,9 @@ function iniciarPaso2() {
     btnCon.disabled = true;
     btnCon.textContent = '⏳ Subiendo…';
     try {
-      await subirFoto(campoFoto.files[0]);
+      await subirFoto(estadoReporte.foto);
     } catch (_e) {
-      nombreFoto.textContent = '⚠️ No se pudo subir la foto. Continuamos sin ella.';
+      nombreFoto.textContent = 'No se pudo subir la foto. Continuamos sin ella.';
       estadoReporte.s3Key = null;
     }
     btnCon.disabled = false;
@@ -406,6 +409,8 @@ function iniciarPaso4() {
     estadoReporte.referencia = '';
     $('campo-referencia').value = '';
     $('campo-foto').value = '';
+    $('campo-foto-camara').value = '';
+    estadoReporte.foto = null;
     ocultar($('preview-foto'));
     ocultar($('btn-con-foto'));
     ocultar($('msg-copiado'));

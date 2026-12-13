@@ -630,6 +630,23 @@ input[type="text"]:focus {
 
 .btn-foto:hover { background: var(--lima-claro); }
 
+.fila-foto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.fila-foto .btn-foto {
+  margin-bottom: 0;
+  text-align: center;
+  line-height: 1.2;
+}
+
+@media (max-width: 340px) {
+  .fila-foto { grid-template-columns: 1fr; }
+}
+
 .preview-foto {
   margin: 0.5rem 0;
   text-align: center;

@@ -14,7 +14,7 @@
   <!-- Material Symbols Rounded (relleno) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0&display=block" />
 
-  <link rel="stylesheet" href="styles.css?v=20261213d" />
+  <link rel="stylesheet" href="styles.css?v=20261213e" />
 </head>
 <body>
 
@@ -193,17 +193,21 @@
       <div id="paso-2" class="paso oculto" aria-label="Paso 2 de 4: Foto del problema">
         <h3>¿Tienes una foto? <span class="badge-opcional">Opcional</span></h3>
         <p class="ayuda">La foto sirve como evidencia. No es obligatoria.</p>
-        <label for="campo-foto" class="btn-foto" tabindex="0"
-               aria-label="Tomar o elegir foto del problema">
-          <span class="material-symbols-rounded" aria-hidden="true">photo_camera</span>
-          Tomar o elegir foto
-        </label>
-        <input id="campo-foto"
-               type="file"
-               accept="image/*"
-               capture="environment"
-               class="sr-only"
-               aria-label="Elegir foto del problema como evidencia" />
+        <div class="fila-foto">
+          <button type="button" id="btn-tomar-foto" class="btn-foto">
+            <span class="material-symbols-rounded" aria-hidden="true">photo_camera</span>
+            Tomar foto
+          </button>
+          <button type="button" id="btn-galeria-foto" class="btn-foto">
+            <span class="material-symbols-rounded" aria-hidden="true">photo_library</span>
+            Elegir de la galería
+          </button>
+        </div>
+        <!-- Dos campos ocultos: uno abre la cámara (capture) y otro la galería -->
+        <input id="campo-foto-camara" type="file" accept="image/*" capture="environment"
+               class="sr-only" tabindex="-1" aria-hidden="true" />
+        <input id="campo-foto" type="file" accept="image/*"
+               class="sr-only" tabindex="-1" aria-hidden="true" />
         <div id="preview-foto" class="preview-foto oculto" aria-label="Vista previa de la foto seleccionada">
           <img id="img-preview" src="" alt="Vista previa de tu foto" />
           <p id="nombre-foto" class="texto-foto"></p>
@@ -324,7 +328,7 @@
     </button>
   </nav>
 
-  <script src="config.js?v=20261213d"></script>
-  <script src="app.js?v=20261213d"></script>
+  <script src="config.js?v=20261213e"></script>
+  <script src="app.js?v=20261213e"></script>
 </body>
 </html>
