@@ -95,8 +95,7 @@ def _buscar_local(pregunta: str, articulos: list) -> dict:
     if re.match(r"^\d+$", num):
         cita = f"(art. {num})"
     else:
-        num_fem = re.sub(r"o$", "a", num) if re.search(r"o$", num) else num
-        cita = f"({num_fem} Disposición Complementaria)"
+        cita = f"(artículo {num.lower()} de la Ordenanza 542-MVES)"
     respuesta = f"{mejor_articulo['lectura_facil']} {cita}"
     if mejor_articulo.get("es_multa_o_prohibicion"):
         respuesta += f" {_VIGENCIA}"

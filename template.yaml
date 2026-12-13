@@ -15,6 +15,36 @@ Globals:
 
 Resources:
 
+  MediaBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-tts
+            Status: Enabled
+            Filter:
+              Prefix: tts/
+            ExpirationInDays: 1
+          - Id: expire-fotos
+            Status: Enabled
+            Filter:
+              Prefix: fotos/
+            ExpirationInDays: 1
+          - Id: expire-audios
+            Status: Enabled
+            Filter:
+              Prefix: audios/
+            ExpirationInDays: 1
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins:
+              - "*"
+            AllowedMethods:
+              - GET
+              - PUT
+            AllowedHeaders:
+              - "*"
+
   VillaAtiempoApi:
     Type: AWS::Serverless::HttpApi
     Properties:
@@ -37,6 +67,15 @@ Resources:
       Environment:
         Variables:
           ASK_MODO: local
+          BUCKET_NAME: !Ref MediaBucket
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref MediaBucket
+        - Statement:
+            - Effect: Allow
+              Action:
+                - polly:SynthesizeSpeech
+              Resource: "*"
       Events:
         StatusGet:
           Type: HttpApi
@@ -56,6 +95,12 @@ Resources:
             ApiId: !Ref VillaAtiempoApi
             Path: /ask
             Method: POST
+        TtsPost:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref VillaAtiempoApi
+            Path: /tts
+            Method: POST
 
 Outputs:
   ApiUrl:
@@ -64,3 +109,6 @@ Outputs:
   FunctionArn:
     Description: ARN de la funcion Lambda
     Value: !GetAtt VillaAtiempoFunction.Arn
+  MediaBucketName:
+    Description: Nombre del bucket S3 de media
+    Value: !Ref MediaBucket

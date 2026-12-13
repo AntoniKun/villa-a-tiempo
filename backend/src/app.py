@@ -58,6 +58,24 @@ def _parsear_now(raw: str) -> datetime:
     return dt
 
 
+def _make_s3_client():
+    """
+    Crea un cliente S3 en us-east-2 con SigV4 y virtual-hosted style,
+    para que las URL prefirmadas funcionen sin redirecciones.
+    """
+    import boto3
+    from botocore.config import Config
+    return boto3.client(
+        "s3",
+        region_name="us-east-2",
+        endpoint_url="https://s3.us-east-2.amazonaws.com",
+        config=Config(
+            signature_version="s3v4",
+            s3={"addressing_style": "virtual"},
+        ),
+    )
+
+
 def _handle_status(event: dict) -> dict:
     """GET /status — estado de la franja horaria."""
     params = event.get("queryStringParameters") or {}
@@ -147,7 +165,7 @@ def _handle_tts(event: dict) -> dict:
         import boto3
         from src.tts import sintetizar
         polly_client = boto3.client("polly", region_name="us-east-2")
-        s3_client = boto3.client("s3", region_name="us-east-2")
+        s3_client = _make_s3_client()
         resultado = sintetizar(texto, polly_client, s3_client, BUCKET_NAME)
         return _responder(200, resultado)
     except Exception:
@@ -171,8 +189,7 @@ def _handle_upload_url(event: dict) -> dict:
     prefijo = "fotos/" if tipo == "foto" else "audios/"
     s3_key = f"{prefijo}{uuid.uuid4()}"
 
-    import boto3
-    s3_client = boto3.client("s3", region_name="us-east-2")
+    s3_client = _make_s3_client()
     upload_url = s3_client.generate_presigned_url(
         "put_object",
         Params={"Bucket": BUCKET_NAME, "Key": s3_key},

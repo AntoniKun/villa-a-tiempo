@@ -212,7 +212,7 @@ def test_buscar_local_num_no_numerico_cita_disposicion():
     assert resultado["fuente"] == "local"
     assert "Segundo" in resultado["articulos"]
     assert "(art. Segundo)" not in resultado["respuesta"]
-    assert "(Segunda Disposición Complementaria)" in resultado["respuesta"]
+    assert "(artículo segundo de la Ordenanza 542-MVES)" in resultado["respuesta"]
 
 
 # ---------------------------------------------------------------------------

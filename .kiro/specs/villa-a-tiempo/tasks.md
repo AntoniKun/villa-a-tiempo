@@ -161,23 +161,23 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 ### Wave 5 — `tts.py` y ruta `POST /tts`
 
-- [ ] 12.1 Llamar a `polly_client.synthesize_speech` con `Engine="standard"`, `VoiceId="Lupe"`, `LanguageCode="es-US"`, `OutputFormat="mp3"`
+- [x] 12.1 Llamar a `polly_client.synthesize_speech` con `Engine="standard"`, `VoiceId="Lupe"`, `LanguageCode="es-US"`, `OutputFormat="mp3"`
   _Requirements: 3.1_
-- [ ] 12.2 Leer stream de audio y subir a S3 bajo `tts/<uuid>.mp3`
+- [x] 12.2 Leer stream de audio y subir a S3 bajo `tts/<uuid>.mp3`
   _Requirements: 3.2_
-- [ ] 12.3 Generar URL prefirmada con expiración de 3600 s y devolver `{audio_url}`
+- [x] 12.3 Generar URL prefirmada con expiración de 3600 s y devolver `{audio_url}`
   _Requirements: 3.3_
-- [ ] 13.1 Ruta `POST /tts`: parsear `texto`, validar no vacío (400), crear clientes, llamar `sintetizar`
+- [x] 13.1 Ruta `POST /tts`: parsear `texto`, validar no vacío (400), crear clientes, llamar `sintetizar`
   _Requirements: 3.4, 3.6_
-- [ ] 13.2 Si `sintetizar` lanza excepción: devolver 502
+- [x] 13.2 Si `sintetizar` lanza excepción: devolver 502
   _Requirements: 3.5_
-- [ ] 13.3 Agregar `AWS::S3::Bucket` (con lifecycle 1 día y CORS para PUT) al `template.yaml`; agregar variables `BUCKET_NAME` y políticas `s3:PutObject`/`s3:GetObject` a la función; agregar rutas `POST /ask` y `POST /tts` al `HttpApi`; ejecutar `sam deploy`
+- [x] 13.3 Agregar `AWS::S3::Bucket` (con lifecycle 1 día y CORS para PUT) al `template.yaml`; agregar variables `BUCKET_NAME` y políticas `s3:PutObject`/`s3:GetObject` a la función; agregar rutas `POST /ask` y `POST /tts` al `HttpApi`; ejecutar `sam deploy`
   _Requirements: 7.3, 7.4, 5.1, 5.2_
-- [ ] 14.1 Test con stub de Polly: verificar `Engine="standard"` y `VoiceId="Lupe"` en la llamada
+- [x] 14.1 Test con stub de Polly: verificar `Engine="standard"` y `VoiceId="Lupe"` en la llamada
   _Requirements: 3.1_
-- [ ] 14.2 Test con stub de S3: verificar que el objeto se guarda bajo el prefijo `tts/`
+- [x] 14.2 Test con stub de S3: verificar que el objeto se guarda bajo el prefijo `tts/`
   _Requirements: 3.2_
-- [ ] 14.3 Test: `POST /tts` sin `texto` devuelve 400
+- [x] 14.3 Test: `POST /tts` sin `texto` devuelve 400
   _Requirements: 3.4_
 
 ### Wave 6 — Reporte guiado y URL prefirmada
