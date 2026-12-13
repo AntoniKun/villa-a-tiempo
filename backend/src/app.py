@@ -231,6 +231,7 @@ def _handle_report_analyze(event: dict) -> dict:
         s3_key=s3_key,
         rekognition_client=rekognition_client,
         rekognition_enabled=REKOGNITION_ENABLED,
+        bucket=BUCKET_NAME,
     )
     return _responder(200, resultado)
 

@@ -1,8 +1,8 @@
 """
 reporte.py — Reporte guiado de problemas de residuos para Villa a Tiempo.
 
-Genera un borrador de reporte listo para pegar en Reporta Residuos del
-OEFA, opcionalmente enriquecido con etiquetas de Amazon Rekognition.
+Genera un borrador de reporte listo para pegar en el formulario del OEFA,
+opcionalmente enriquecido con etiquetas de Amazon Rekognition.
 
 El cliente boto3 (rekognition_client) se recibe como parámetro para
 facilitar los tests con stubs sin mocks de red.
@@ -31,6 +31,37 @@ _ETIQUETAS_RELEVANTES = {
     "burning", "dump", "junk",
 }
 
+# Traducción de etiquetas al español (sin duplicados por grupo)
+_TRADUCCION = {
+    "trash":       "basura",
+    "garbage":     "basura",
+    "waste":       "basura",
+    "litter":      "basura",
+    "rubbish":     "basura",
+    "junk":        "basura",
+    "debris":      "escombros",
+    "fire":        "fuego",
+    "burning":     "fuego",
+    "smoke":       "humo",
+    "pollution":   "contaminación",
+    "dump":        "botadero",
+    "dumpster":    "contenedor",
+    "bin":         "contenedor",
+    "pile":        "montón",
+}
+
+
+def _traducir_etiquetas(etiquetas_en: list[str]) -> list[str]:
+    """Traduce etiquetas al español y elimina duplicados manteniendo el orden."""
+    vistas: set[str] = set()
+    resultado: list[str] = []
+    for e in etiquetas_en:
+        es = _TRADUCCION.get(e.lower(), e)
+        if es not in vistas:
+            vistas.add(es)
+            resultado.append(es)
+    return resultado
+
 
 def analizar(
     tipo_problema: str,
@@ -38,52 +69,46 @@ def analizar(
     s3_key: str | None,
     rekognition_client,
     rekognition_enabled: bool = False,
+    bucket: str = "",
 ) -> dict:
     """
     Genera el borrador de reporte y las instrucciones para el OEFA.
 
     Parámetros:
-      tipo_problema         — descripción del tipo de problema (p. ej. "quema de basura")
-      referencia            — referencia del lugar (p. ej. "esquina de la Av. Central")
-      s3_key                — clave S3 de la foto subida; None si no hay foto
+      tipo_problema         — descripción del tipo de problema
+      referencia            — referencia del lugar
+      s3_key                — clave S3 completa de la foto (p. ej. "fotos/<uuid>"); None si no hay foto
       rekognition_client    — cliente boto3 rekognition (o stub); puede ser None
       rekognition_enabled   — True si se debe llamar a DetectLabels
+      bucket                — nombre del bucket S3 que contiene la foto
 
     Devuelve dict con:
-      etiquetas             list   — etiquetas de Rekognition (vacía si no aplica)
+      etiquetas             list   — etiquetas en español (vacía si no aplica)
       borrador_reporte      str    — texto en lectura fácil listo para copiar
-      instrucciones_oefa    list   — pasos numerados para usar Reporta Residuos
-      enlace_oefa           str    — URL de Reporta Residuos
+      instrucciones_oefa    list   — pasos numerados
+      enlace_oefa           str    — URL del formulario del OEFA
     """
     etiquetas: list[str] = []
 
     # ── Rekognition (opcional) ────────────────────────────────────────────────
     if rekognition_enabled and s3_key and rekognition_client is not None:
         try:
-            # s3_key tiene formato "bucket/key" o solo "key";
-            # en esta app siempre pasamos el key; el bucket lo lee de BUCKET_NAME.
-            # Para que funcione con stubs, aceptamos el formato más simple.
-            bucket_name, _, object_key = s3_key.partition("/")
-            if not object_key:
-                # s3_key es solo la clave (sin bucket)
-                object_key = bucket_name
-                bucket_name = ""  # el caller en app.py inyecta BUCKET_NAME
-
             respuesta_rek = rekognition_client.detect_labels(
                 Image={
                     "S3Object": {
-                        "Bucket": bucket_name,
-                        "Name": object_key,
+                        "Bucket": bucket,
+                        "Name": s3_key,
                     }
                 },
                 MaxLabels=10,
                 MinConfidence=70.0,
             )
-            etiquetas = [
+            etiquetas_en = [
                 label["Name"]
                 for label in respuesta_rek.get("Labels", [])
                 if label["Name"].lower() in _ETIQUETAS_RELEVANTES
             ]
+            etiquetas = _traducir_etiquetas(etiquetas_en)
         except Exception as exc:
             logger.warning("Rekognition no disponible: %s", exc)
 

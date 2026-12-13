@@ -16,7 +16,11 @@ from src.reporte import analizar, ENLACE_OEFA
 # ---------------------------------------------------------------------------
 
 class _RekognitionStubConEtiquetas:
+    def __init__(self):
+        self.last_call = {}
+
     def detect_labels(self, Image: dict, **kwargs):
+        self.last_call = Image
         return {
             "Labels": [
                 {"Name": "Trash", "Confidence": 95.0},
@@ -88,34 +92,41 @@ def test_analizar_sin_rekognition_devuelve_borrador_con_enlace():
 # ---------------------------------------------------------------------------
 
 def test_analizar_con_rekognition_agrega_etiquetas():
+    stub = _RekognitionStubConEtiquetas()
     resultado = analizar(
         tipo_problema="quema de basura",
         referencia="Lote 5, sector III",
-        s3_key="mi-bucket/fotos/foto123.jpg",
-        rekognition_client=_RekognitionStubConEtiquetas(),
+        s3_key="fotos/abc.jpg",
+        rekognition_client=stub,
         rekognition_enabled=True,
+        bucket="mi-bucket",
     )
-    # Deben aparecer etiquetas relevantes (Trash, Fire; no Sky)
+    # Verifica que DetectLabels recibió Bucket y Name correctos
+    s3obj = stub.last_call.get("S3Object", {})
+    assert s3obj.get("Bucket") == "mi-bucket"
+    assert s3obj.get("Name") == "fotos/abc.jpg"
+
+    # Deben aparecer etiquetas en español (Trash→basura, Fire→fuego; Sky ignorado)
     assert len(resultado["etiquetas"]) >= 1
-    etiquetas_lower = [e.lower() for e in resultado["etiquetas"]]
-    assert any(e in etiquetas_lower for e in ("trash", "fire"))
-    # El borrador debe mencionar las etiquetas
-    assert any(
-        e.lower() in resultado["borrador_reporte"].lower()
-        for e in resultado["etiquetas"]
-    )
+    assert "basura" in resultado["etiquetas"]
+    assert "fuego" in resultado["etiquetas"]
+    # El borrador debe mencionar las etiquetas traducidas
+    assert "basura" in resultado["borrador_reporte"] or "fuego" in resultado["borrador_reporte"]
 
 
 def test_analizar_rekognition_no_incluye_etiquetas_irrelevantes():
+    stub = _RekognitionStubConEtiquetas()
     resultado = analizar(
         tipo_problema="quema de basura",
         referencia="Lote 5",
-        s3_key="mi-bucket/fotos/foto123.jpg",
-        rekognition_client=_RekognitionStubConEtiquetas(),
+        s3_key="fotos/abc.jpg",
+        rekognition_client=stub,
         rekognition_enabled=True,
+        bucket="mi-bucket",
     )
-    etiquetas_lower = [e.lower() for e in resultado["etiquetas"]]
-    assert "sky" not in etiquetas_lower
+    # "Sky" no es relevante y no debe aparecer (ni en inglés ni como traducción)
+    assert "sky" not in [e.lower() for e in resultado["etiquetas"]]
+    assert "Sky" not in resultado["etiquetas"]
 
 
 # ---------------------------------------------------------------------------
