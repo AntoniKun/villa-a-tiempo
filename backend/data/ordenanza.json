@@ -4,8 +4,8 @@
   "fecha": "2026-04-29",
   "publicacion": "El Peruano, Normas Legales, domingo 10 de mayo de 2026, páginas 44 a 48",
   "fuente_url": "https://www.gob.pe/institucion/munivillaelsalvador/normas-legales/8117064-542-mves",
-  "revisado": false,
-  "nota_revision": "Borrador preparado desde el PDF de El Peruano (docs/fuentes). El equipo debe verificar cada artículo contra el PDF y cambiar revisado a true.",
+  "revisado": true,
+  "nota_revision": "Preparado desde el PDF de El Peruano (docs/fuentes) y verificado por el equipo el 13 dic 2026.",
   "vigencia": "Desde enero de 2027 (2026 es periodo de sensibilización)",
   "franja_sacar": {
     "inicio": "17:00",
