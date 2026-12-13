@@ -1,0 +1,1 @@
+# No external dependencies in the MVP — Lambda uses only Python 3.12 stdlib

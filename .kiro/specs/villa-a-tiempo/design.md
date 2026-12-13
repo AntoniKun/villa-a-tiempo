@@ -52,6 +52,13 @@ graph TD
 Recibe el evento de API Gateway, extrae `rawPath` y `httpMethod`, y delega a la función correspondiente. Devuelve siempre un dict con `statusCode`, `headers` (incluyendo CORS) y `body` JSON.
 
 ```python
+# backend/src/app.py
+from src.estado import calcular_estado
+from src.ics import generar_ics
+from src.ask import responder as ask_responder
+from src.tts import sintetizar
+from src.reporte import analizar
+
 def lambda_handler(event, context) -> dict:
     path = event.get("rawPath", "/")
     method = event.get("requestContext", {}).get("http", {}).get("method", "GET")
@@ -60,6 +67,64 @@ def lambda_handler(event, context) -> dict:
 ```
 
 **CORS:** `Access-Control-Allow-Origin` gestionado por `AWS::Serverless::HttpApi` con `CorsConfiguration` (métodos GET, POST, OPTIONS; header `Content-Type`). La variable `ALLOWED_ORIGIN` se usa en `app.py` como valor de respaldo. El bucket S3 tiene una regla CORS que permite PUT desde el dominio de Amplify para las subidas directas desde el frontend.
+
+### Convenciones de paquete Python
+
+`backend/src/` es un paquete Python con `backend/src/__init__.py` vacío. El handler en SAM usa `Handler: src.app.lambda_handler` y `CodeUri: backend/`, lo que hace que el directorio `backend/` sea la raíz del paquete desplegado. Dentro de `backend/src/` cada módulo importa a los demás con rutas relativas al paquete:
+
+```python
+# desde app.py
+from src.estado import calcular_estado
+from src.ics import generar_ics
+
+# desde ask.py (mismo paquete)
+from src import estado  # si necesita acceder a constantes compartidas
+```
+
+**Carga de `ordenanza.json`:** todos los módulos que leen el JSON usan una ruta relativa al archivo fuente para funcionar tanto en Lambda (`/var/task/`) como en tests locales (`backend/`):
+
+```python
+from pathlib import Path
+import json
+
+_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+
+def _cargar_ordenanza() -> dict:
+    return json.loads((_DATA_DIR / "ordenanza.json").read_text(encoding="utf-8"))
+```
+
+Con `CodeUri: backend/` y `Handler: src.app.lambda_handler`, la estructura en `/var/task/` es:
+
+```
+/var/task/
+  src/
+    __init__.py
+    app.py
+    estado.py
+    ask.py
+    tts.py
+    ics.py
+    reporte.py
+  data/
+    ordenanza.json
+    horarios.json
+```
+
+`Path(__file__).resolve().parent` apunta a `/var/task/src/`; `.parent.parent / "data"` resuelve a `/var/task/data/`, que es donde SAM deposita los archivos de `backend/data/`.
+
+### `backend/tests/conftest.py` — Configuración de tests
+
+Agrega `backend/` al `sys.path` para que los imports `from src.X import Y` funcionen en pytest sin instalar el paquete:
+
+```python
+# backend/tests/conftest.py
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+```
+
+Con esto, `pytest backend/tests` puede importar `from src.estado import calcular_estado` directamente.
 
 ### `backend/src/estado.py` — Lógica pura de estado horario
 

@@ -8,47 +8,47 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 ### Wave 0 — Esqueleto del proyecto
 
-- [ ] 1.1 Crear directorios `backend/src/`, `backend/tests/`, `backend/data/`, `frontend/`
+- [x] 1.1 Crear directorios `backend/src/`, `backend/tests/`, `backend/data/`, `frontend/`
   _Requirements: 7.6_
-- [ ] 1.2 Crear esqueletos vacíos: `backend/src/app.py`, `estado.py`, `ics.py`, `ask.py`, `tts.py`, `reporte.py`
+- [x] 1.2 Crear `backend/src/__init__.py` vacío y esqueletos vacíos: `backend/src/app.py`, `estado.py`, `ics.py`, `ask.py`, `tts.py`, `reporte.py`
+  _Requirements: 8.1, 7.6_
+- [x] 1.3 Crear `backend/tests/__init__.py` vacío y `backend/tests/conftest.py` con `sys.path.insert(0, str(Path(__file__).resolve().parent.parent))` para que `from src.X import Y` funcione en pytest sin instalar el paquete
   _Requirements: 8.1_
-- [ ] 1.3 Crear `backend/tests/conftest.py` y `backend/tests/__init__.py`
-  _Requirements: 8.1_
-- [ ] 1.4 Crear `backend/data/ordenanza.json` de prueba mínimo (estructura válida con 2 artículos ficticios que incluyan los campos `num`, `titulo`, `texto`, `lectura_facil`, `palabras_clave` y `es_multa_o_prohibicion`) y `backend/data/horarios.json` vacío; el contenido real lo cura el equipo desde el PDF
+- [x] 1.4 Crear `backend/data/ordenanza.json` de prueba mínimo (estructura válida con 2 artículos ficticios que incluyan los campos `num`, `titulo`, `texto`, `lectura_facil`, `palabras_clave` y `es_multa_o_prohibicion`) y `backend/data/horarios.json` vacío; el contenido real lo cura el equipo desde el PDF
   _Requirements: 7.6_
-- [ ] 1.5 Crear `frontend/index.html`, `frontend/app.js`, `frontend/styles.css` y `frontend/config.js` vacíos
+- [x] 1.5 Crear `frontend/index.html`, `frontend/app.js`, `frontend/styles.css` y `frontend/config.js` vacíos
   _Requirements: 9.1, 9.9_
-- [ ] 1.6 Crear `backend/requirements-dev.txt` con `pytest`, `hypothesis`, `tzdata`; crear `backend/src/requirements.txt` vacío (sin dependencias externas en el MVP); verificar `pytest backend/tests` sin errores
+- [x] 1.6 Crear `backend/requirements-dev.txt` con `pytest`, `hypothesis`, `tzdata`; crear `backend/src/requirements.txt` vacío (sin dependencias externas en el MVP); verificar `pytest backend/tests` sin errores
   _Requirements: 7.7_
 
 ### Wave 1 — `estado.py`: lógica pura
 
-- [ ] 2.1 Implementar detección de franja de saque (17:00–19:59:59) con `puede_sacar: True`
+- [x] 2.1 Implementar detección de franja de saque (17:00–19:59:59) con `puede_sacar: True`
   _Requirements: 1.2, 8.3_
-- [ ] 2.2 Implementar detección de franja del camión (20:00–01:59:59, cruza medianoche) con `en_ruta_camion: True`; el mensaje SHALL indicar que es el horario oficial programado y que la hora real puede variar (art. 14)
+- [x] 2.2 Implementar detección de franja del camión (20:00–01:59:59, cruza medianoche) con `en_ruta_camion: True`; el mensaje SHALL indicar que es el horario oficial programado y que la hora real puede variar (art. 14)
   _Requirements: 1.3, 8.4_
-- [ ] 2.3 Implementar ventana cerrada (02:00–16:59:59) con `puede_sacar: False` y `en_ruta_camion: False`
+- [x] 2.3 Implementar ventana cerrada (02:00–16:59:59) con `puede_sacar: False` y `en_ruta_camion: False`
   _Requirements: 1.4, 8.5_
-- [ ] 2.4 Implementar `proxima_apertura`: mismo día a 17:00 si aún no pasó; mañana a 17:00 en cualquier otro caso
+- [x] 2.4 Implementar `proxima_apertura`: mismo día a 17:00 si aún no pasó; mañana a 17:00 en cualquier otro caso
   _Requirements: 1.5, 8.6_
-- [ ] 2.5 Incluir `articulo: "14"` y `vigencia: "Rige desde enero de 2027. 2026 es periodo de sensibilización."` en el dict
+- [x] 2.5 Incluir `articulo: "14"` y `vigencia: "Rige desde enero de 2027. 2026 es periodo de sensibilización."` en el dict
   _Requirements: 1.6_
-- [ ] 2.6 Manejar fallback UTC−5 cuando `zoneinfo` no está disponible
+- [x] 2.6 Manejar fallback UTC−5 cuando `zoneinfo` no está disponible
   _Requirements: 1.1_
 
 ### Wave 1 — Tests de `estado.py`
 
-- [ ] 3.1 Tests de los 8 bordes exactos en `America/Lima`: 16:59, 17:00, 19:59, 20:00, 23:59, 00:30, 01:59, 02:00
+- [x] 3.1 Tests de los 8 bordes exactos en `America/Lima`: 16:59, 17:00, 19:59, 20:00, 23:59, 00:30, 01:59, 02:00
   _Requirements: 8.2_
-- [ ] 3.2 PBT Hypothesis Property 1: franja de saque 17:00–19:59, ≥ 100 muestras, `puede_sacar` siempre `True`
+- [x] 3.2 PBT Hypothesis Property 1: franja de saque 17:00–19:59, ≥ 100 muestras, `puede_sacar` siempre `True`
   _Requirements: 1.2, 8.3_
-- [ ] 3.3 PBT Hypothesis Property 2: franja camión 20:00–01:59, ≥ 100 muestras por rango, `en_ruta_camion` siempre `True`
+- [x] 3.3 PBT Hypothesis Property 2: franja camión 20:00–01:59, ≥ 100 muestras por rango, `en_ruta_camion` siempre `True`
   _Requirements: 1.3, 8.4_
-- [ ] 3.4 PBT Hypothesis Property 3: ventana cerrada 02:00–16:59, ≥ 100 muestras, ambos flags `False`
+- [x] 3.4 PBT Hypothesis Property 3: ventana cerrada 02:00–16:59, ≥ 100 muestras, ambos flags `False`
   _Requirements: 1.4, 8.5_
-- [ ] 3.5 PBT Hypothesis Property 4: campos estructurales siempre presentes, ≥ 100 muestras
+- [x] 3.5 PBT Hypothesis Property 4: campos estructurales siempre presentes, ≥ 100 muestras
   _Requirements: 1.5, 1.6, 8.1_
-- [ ] 3.6 PBT Hypothesis Property 5: `proxima_apertura` siempre a las 17:00 y posterior a `t`, ≥ 100 muestras
+- [x] 3.6 PBT Hypothesis Property 5: `proxima_apertura` siempre a las 17:00 y posterior a `t`, ≥ 100 muestras
   _Requirements: 1.5, 8.6_
 
 ### Wave 2 — `ics.py`: recordatorio iCalendar
@@ -75,7 +75,7 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 ### Wave 3 — `app.py`: handler y router con `/status` y `/reminder.ics`
 
-- [ ] 6.1 Parsear `rawPath` y `httpMethod` del evento API Gateway HTTP en `lambda_handler`
+- [ ] 6.1 Parsear `rawPath` y `httpMethod` del evento API Gateway HTTP en `lambda_handler`; los módulos de dominio se importan como paquete (`from src.estado import calcular_estado`, `from src.ics import generar_ics`, etc.)
   _Requirements: 7.1, 7.2_
 - [ ] 6.2 Implementar helper `_responder(status_code, body, extra_headers)` con cabeceras CORS
   _Requirements: 1.9_
@@ -109,8 +109,8 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
   _Requirements: 7.6_
 - [ ] 7.9 Ejecutar `sam deploy --guided` (pedir confirmación antes); anotar la URL del API Gateway en el output
   _Requirements: 7.1_
-- [ ] 7.10 `curl <API_URL>/status` y verificar que devuelve JSON con `puede_sacar`, `franja` y `vigencia`
-  _Requirements: 1.5_
+- [ ] 7.10 `curl <API_URL>/status` y verificar que devuelve JSON con `puede_sacar`, `franja` y `vigencia`; también ejecutar prueba preflight: `curl -i -X OPTIONS <API_URL>/status -H "Origin: https://ejemplo.com" -H "Access-Control-Request-Method: GET"` y verificar que la respuesta incluye `Access-Control-Allow-Origin` y `Access-Control-Allow-Methods`
+  _Requirements: 1.5, 1.9_
 - [ ] 7.11 `curl <API_URL>/reminder.ics` y verificar `Content-Type: text/calendar` y presencia de `RRULE`
   _Requirements: 4.1_
 
@@ -144,7 +144,7 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 - [ ] 10.1 Parsear body JSON en ruta `POST /ask`, validar `pregunta` no vacía (400 si falta)
   _Requirements: 2.9_
-- [ ] 10.2 Cargar `ordenanza.json` desde `/var/task/data/` y leer `ASK_MODO` del entorno (predeterminado `"local"`)
+- [ ] 10.2 Cargar `ordenanza.json` usando `Path(__file__).resolve().parent.parent / "data" / "ordenanza.json"` (funciona en Lambda y en pytest locales); leer `ASK_MODO` del entorno (predeterminado `"local"`)
   _Requirements: 2.4_
 - [ ] 10.3 Crear cliente `bedrock-runtime` en `us-east-2` con `Config(retries={"max_attempts": 1}, read_timeout=10)` y llamar a `responder`
   _Requirements: 2.1, 2.3b_

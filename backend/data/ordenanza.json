@@ -1,0 +1,28 @@
+{
+  "norma": "Ordenanza N.° 542-MVES",
+  "fuente_url": "https://www.gob.pe/...",
+  "vigencia": "Desde enero de 2027 (2026 es periodo de sensibilización)",
+  "franja_sacar": {"inicio": "17:00", "fin": "20:00"},
+  "servicio_camion": {"inicio": "20:00", "fin": "02:00"},
+  "frecuencia": "diaria",
+  "zona_horaria": "America/Lima",
+  "articulos": [
+    {
+      "num": "13",
+      "titulo": "Prohibición de quemar residuos",
+      "texto": "[Texto ficticio] Queda prohibido quemar residuos sólidos en vías públicas, viviendas, terrenos y cualquier espacio del distrito. Quien incinere basura o genere humo mediante quema será pasible de sanción conforme a la presente ordenanza.",
+      "lectura_facil": "No puedes quemar basura. Está prohibido hacerlo en calles, casas y terrenos de Villa El Salvador.",
+      "palabras_clave": ["quemar", "incinerar", "fuego", "humo", "basura", "quema", "prohibido", "residuos"],
+      "es_multa_o_prohibicion": true
+    },
+    {
+      "num": "14",
+      "titulo": "Horario de recolección de residuos sólidos",
+      "texto": "[Texto ficticio] Los vecinos deberán sacar sus residuos a la vereda únicamente entre las 17:00 y las 20:00 horas. El servicio de recolección del camión operará en la franja horaria de 20:00 a 02:00 horas del día siguiente. El horario es de lunes a domingo en todo el distrito.",
+      "lectura_facil": "Puedes sacar la basura entre las 5 de la tarde y las 8 de la noche. El camión pasa de 8 de la noche hasta las 2 de la madrugada.",
+      "palabras_clave": ["horario", "franja", "camion", "recoleccion", "sacar", "basura", "vereda", "residuos", "recoger", "servicio"],
+      "es_multa_o_prohibicion": false
+    }
+  ],
+  "sectores": ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XIII","XIV"]
+}

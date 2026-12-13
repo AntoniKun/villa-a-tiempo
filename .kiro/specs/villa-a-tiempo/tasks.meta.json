@@ -1,0 +1,221 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Crear directorios `backend/src/`, `backend/tests/`, `backend/data/`, `frontend/`": [
+      {
+        "executionId": "c6280b50-c40f-4343-82b5-5e1f97ecb83a",
+        "chatSessionId": "sess_4697f223-a63e-4580-99a3-eb9f3cc5019a",
+        "timestamp": 1797184746948
+      },
+      {
+        "executionId": "c6280b50-c40f-4343-82b5-5e1f97ecb83a",
+        "chatSessionId": "sess_4697f223-a63e-4580-99a3-eb9f3cc5019a",
+        "timestamp": 1797184757632
+      }
+    ],
+    "1.2 Crear `backend/src/__init__.py` vacío y esqueletos vacíos: `backend/src/app.py`, `estado.py`, `ics.py`, `ask.py`, `tts.py`, `reporte.py`": [
+      {
+        "executionId": "6f687d6d-92ad-4f23-a654-4b61ebbbe484",
+        "chatSessionId": "sess_80293f74-7b53-455c-b1b7-15e99f417bc3",
+        "timestamp": 1797184794942
+      },
+      {
+        "executionId": "6f687d6d-92ad-4f23-a654-4b61ebbbe484",
+        "chatSessionId": "sess_80293f74-7b53-455c-b1b7-15e99f417bc3",
+        "timestamp": 1797184937111
+      }
+    ],
+    "1.3 Crear `backend/tests/__init__.py` vacío y `backend/tests/conftest.py` con `sys.path.insert(0, str(Path(__file__).resolve().parent.parent))` para que `from src.X import Y` funcione en pytest sin instalar el paquete": [
+      {
+        "executionId": "d43df4e3-1460-4080-8886-cafa53dec8b6",
+        "chatSessionId": "sess_d762865b-f0b9-4aaf-b4a1-077d645408aa",
+        "timestamp": 1797184961209
+      },
+      {
+        "executionId": "d43df4e3-1460-4080-8886-cafa53dec8b6",
+        "chatSessionId": "sess_d762865b-f0b9-4aaf-b4a1-077d645408aa",
+        "timestamp": 1797184971359
+      }
+    ],
+    "1.4 Crear `backend/data/ordenanza.json` de prueba mínimo (estructura válida con 2 artículos ficticios que incluyan los campos `num`, `titulo`, `texto`, `lectura_facil`, `palabras_clave` y `es_multa_o_prohibicion`) y `backend/data/horarios.json` vacío; el contenido real lo cura el equipo desde el PDF": [
+      {
+        "executionId": "b2912d15-781d-4686-b92c-18595de8d85d",
+        "chatSessionId": "sess_55fa25d1-7d37-4d02-b05e-7f7364b4b202",
+        "timestamp": 1797185121082
+      },
+      {
+        "executionId": "b2912d15-781d-4686-b92c-18595de8d85d",
+        "chatSessionId": "sess_55fa25d1-7d37-4d02-b05e-7f7364b4b202",
+        "timestamp": 1797185140536
+      }
+    ],
+    "1.5 Crear `frontend/index.html`, `frontend/app.js`, `frontend/styles.css` y `frontend/config.js` vacíos": [
+      {
+        "executionId": "ee40d56f-a66c-4b42-932b-091aa30e46fd",
+        "chatSessionId": "sess_a1528a25-dce1-4799-88c9-37ab7ece1b64",
+        "timestamp": 1797185183213
+      },
+      {
+        "executionId": "ee40d56f-a66c-4b42-932b-091aa30e46fd",
+        "chatSessionId": "sess_a1528a25-dce1-4799-88c9-37ab7ece1b64",
+        "timestamp": 1797185199549
+      }
+    ],
+    "1.6 Crear `backend/requirements-dev.txt` con `pytest`, `hypothesis`, `tzdata`; crear `backend/src/requirements.txt` vacío (sin dependencias externas en el MVP); verificar `pytest backend/tests` sin errores": [
+      {
+        "executionId": "4e059699-5ab4-473e-b398-9f975dea1ff1",
+        "chatSessionId": "sess_c36cb015-f4f3-48ac-bfcf-7fdad03a624d",
+        "timestamp": 1797185220865
+      },
+      {
+        "executionId": "4e059699-5ab4-473e-b398-9f975dea1ff1",
+        "chatSessionId": "sess_c36cb015-f4f3-48ac-bfcf-7fdad03a624d",
+        "timestamp": 1797185443140
+      }
+    ],
+    "2.1 Implementar detección de franja de saque (17:00–19:59:59) con `puede_sacar: True`": [
+      {
+        "executionId": "f58dc925-f221-4a16-8729-6633ed75ec01",
+        "chatSessionId": "sess_1828828e-33cd-4b9b-9cea-81ad59cc0fdf",
+        "timestamp": 1797185492545
+      },
+      {
+        "executionId": "f58dc925-f221-4a16-8729-6633ed75ec01",
+        "chatSessionId": "sess_1828828e-33cd-4b9b-9cea-81ad59cc0fdf",
+        "timestamp": 1797185629794
+      }
+    ],
+    "2.2 Implementar detección de franja del camión (20:00–01:59:59, cruza medianoche) con `en_ruta_camion: True`; el mensaje SHALL indicar que es el horario oficial programado y que la hora real puede variar (art. 14)": [
+      {
+        "executionId": "11d3a6a7-22ec-4a08-90cc-ff13051796b0",
+        "chatSessionId": "sess_ca9fe239-aab1-4ed1-8113-71a2484c9331",
+        "timestamp": 1797185655832
+      },
+      {
+        "executionId": "11d3a6a7-22ec-4a08-90cc-ff13051796b0",
+        "chatSessionId": "sess_ca9fe239-aab1-4ed1-8113-71a2484c9331",
+        "timestamp": 1797185714095
+      }
+    ],
+    "2.3 Implementar ventana cerrada (02:00–16:59:59) con `puede_sacar: False` y `en_ruta_camion: False`": [
+      {
+        "executionId": "313e12f9-2a3c-4ed3-abbf-ecb4e9364402",
+        "chatSessionId": "sess_afb99a81-c1ca-41cd-9c12-304024636d8a",
+        "timestamp": 1797185754323
+      },
+      {
+        "executionId": "313e12f9-2a3c-4ed3-abbf-ecb4e9364402",
+        "chatSessionId": "sess_afb99a81-c1ca-41cd-9c12-304024636d8a",
+        "timestamp": 1797185817905
+      }
+    ],
+    "2.4 Implementar `proxima_apertura`: mismo día a 17:00 si aún no pasó; mañana a 17:00 en cualquier otro caso": [
+      {
+        "executionId": "ea74c851-6d6c-4556-abd1-df06b50d827a",
+        "chatSessionId": "sess_3226c2e6-a710-42f1-9903-656de373cf0f",
+        "timestamp": 1797185840832
+      },
+      {
+        "executionId": "ea74c851-6d6c-4556-abd1-df06b50d827a",
+        "chatSessionId": "sess_3226c2e6-a710-42f1-9903-656de373cf0f",
+        "timestamp": 1797185891815
+      }
+    ],
+    "2.5 Incluir `articulo: \"14\"` y `vigencia: \"Rige desde enero de 2027. 2026 es periodo de sensibilización.\"` en el dict": [
+      {
+        "executionId": "9d1fdeb2-3bce-4f0f-85c8-b3f8bcf44a5f",
+        "chatSessionId": "sess_016e8b89-d71c-46b5-b5f2-7ab382826bdb",
+        "timestamp": 1797185914608
+      },
+      {
+        "executionId": "9d1fdeb2-3bce-4f0f-85c8-b3f8bcf44a5f",
+        "chatSessionId": "sess_016e8b89-d71c-46b5-b5f2-7ab382826bdb",
+        "timestamp": 1797185924390
+      }
+    ],
+    "2.6 Manejar fallback UTC−5 cuando `zoneinfo` no está disponible": [
+      {
+        "executionId": "e646b4b2-f7ac-46f1-882f-4ce0dc985733",
+        "chatSessionId": "sess_d05d116d-f509-4ba0-9b25-ebd0670397bf",
+        "timestamp": 1797186250103
+      },
+      {
+        "executionId": "e646b4b2-f7ac-46f1-882f-4ce0dc985733",
+        "chatSessionId": "sess_d05d116d-f509-4ba0-9b25-ebd0670397bf",
+        "timestamp": 1797186285661
+      }
+    ],
+    "3.1 Tests de los 8 bordes exactos en `America/Lima`: 16:59, 17:00, 19:59, 20:00, 23:59, 00:30, 01:59, 02:00": [
+      {
+        "executionId": "b795431c-653e-409d-aa56-08847af12903",
+        "chatSessionId": "sess_92a68d98-4733-4a82-aeff-5436561e7770",
+        "timestamp": 1797186310808
+      },
+      {
+        "executionId": "b795431c-653e-409d-aa56-08847af12903",
+        "chatSessionId": "sess_92a68d98-4733-4a82-aeff-5436561e7770",
+        "timestamp": 1797186391961
+      }
+    ],
+    "3.2 PBT Hypothesis Property 1: franja de saque 17:00–19:59, ≥ 100 muestras, `puede_sacar` siempre `True`": [
+      {
+        "executionId": "527ea9c5-ce29-4a7b-bf7a-6f9322a575ba",
+        "chatSessionId": "sess_f4554d9f-fb37-4ac5-b84d-19bbfb3eb0d5",
+        "timestamp": 1797186419874
+      },
+      {
+        "executionId": "527ea9c5-ce29-4a7b-bf7a-6f9322a575ba",
+        "chatSessionId": "sess_f4554d9f-fb37-4ac5-b84d-19bbfb3eb0d5",
+        "timestamp": 1797186463313
+      }
+    ],
+    "3.3 PBT Hypothesis Property 2: franja camión 20:00–01:59, ≥ 100 muestras por rango, `en_ruta_camion` siempre `True`": [
+      {
+        "executionId": "07b4903b-29cb-49f8-9dcd-3839e54be635",
+        "chatSessionId": "sess_919a6db8-3d66-4e40-bef6-7c4f833d17ae",
+        "timestamp": 1797186481182
+      },
+      {
+        "executionId": "07b4903b-29cb-49f8-9dcd-3839e54be635",
+        "chatSessionId": "sess_919a6db8-3d66-4e40-bef6-7c4f833d17ae",
+        "timestamp": 1797186522602
+      }
+    ],
+    "3.4 PBT Hypothesis Property 3: ventana cerrada 02:00–16:59, ≥ 100 muestras, ambos flags `False`": [
+      {
+        "executionId": "a221bdca-5193-4d85-88af-0478d8434930",
+        "chatSessionId": "sess_3c237fbc-6350-47b7-a60c-9a401b968ad3",
+        "timestamp": 1797186548663
+      },
+      {
+        "executionId": "a221bdca-5193-4d85-88af-0478d8434930",
+        "chatSessionId": "sess_3c237fbc-6350-47b7-a60c-9a401b968ad3",
+        "timestamp": 1797186910177
+      }
+    ],
+    "3.5 PBT Hypothesis Property 4: campos estructurales siempre presentes, ≥ 100 muestras": [
+      {
+        "executionId": "78093cea-f088-413f-a0dc-d8fde810359f",
+        "chatSessionId": "sess_8147b13d-7d53-474e-883d-dddbcafa474b",
+        "timestamp": 1797186963528
+      },
+      {
+        "executionId": "78093cea-f088-413f-a0dc-d8fde810359f",
+        "chatSessionId": "sess_8147b13d-7d53-474e-883d-dddbcafa474b",
+        "timestamp": 1797187009614
+      }
+    ],
+    "3.6 PBT Hypothesis Property 5: `proxima_apertura` siempre a las 17:00 y posterior a `t`, ≥ 100 muestras": [
+      {
+        "executionId": "552fa86b-8052-451c-8a75-c442e9f80284",
+        "chatSessionId": "sess_32580183-dd41-4374-83d3-7157411d2ae2",
+        "timestamp": 1797187027373
+      },
+      {
+        "executionId": "552fa86b-8052-451c-8a75-c442e9f80284",
+        "chatSessionId": "sess_32580183-dd41-4374-83d3-7157411d2ae2",
+        "timestamp": 1797187064084
+      }
+    ]
+  }
+}
