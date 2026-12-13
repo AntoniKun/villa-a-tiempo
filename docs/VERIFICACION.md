@@ -27,7 +27,7 @@ Fecha: 13 de diciembre de 2026. Entorno: producción (API en us-east-2 y fronten
 ## Pendiente
 
 - **24.2 Bedrock en vivo**: no aplica mientras la cuenta tenga cuota 0 en el plan gratuito (ver la nota del README).
-- **24.3 Importar el `.ics` en Google Calendar**: el archivo cumple el formato; falta la prueba manual en un celular.
+- ~~24.3 Importar el `.ics` en Google Calendar~~: **probado por el equipo en un celular el 13 dic: funciona** (recordatorio diario a las 17:00).
 
 ## Recomendaciones menores (no bloquean la entrega)
 

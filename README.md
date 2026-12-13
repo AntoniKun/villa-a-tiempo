@@ -110,11 +110,18 @@ Kiro fue la herramienta principal de desarrollo:
 1. **Steering** (`.kiro/steering/`): `product.md` (reglas de dominio no negociables), `tech.md` (región, servicios, convenciones y restricciones de costo) y `structure.md` (estructura y contrato de la API). Kiro los lee en cada interacción.
 2. **Spec** (`.kiro/specs/villa-a-tiempo/`): `requirements.md` en formato EARS, `design.md` con 8 propiedades de corrección y `tasks.md` con más de 100 tareas trazables a los requisitos, organizadas en olas.
 3. **Ejecución por olas**, con pruebas en cada una: 162 pruebas con pytest y Hypothesis, sin mocks de red (los clientes de boto3 se inyectan como parámetros).
-4. El equipo revisó cada ola antes de desplegarla con SAM.
+4. El equipo revisó cada ola antes de desplegarla con SAM. La verificación final está en [`docs/VERIFICACION.md`](docs/VERIFICACION.md) (162 pruebas unitarias y 45 pruebas contra la API en vivo).
 
 Cuando se acabaron los créditos del plan gratuito de Kiro, los organizadores confirmaron que se podían usar otras herramientas de IA. Usamos **Claude Code** para revisiones, depuración de los despliegues, documentación y algunos ajustes finales.
 
-_Capturas de Kiro: `docs/kiro/` (pendiente)._
+### Capturas de Kiro
+
+| | |
+|---|---|
+| ![Steering en Workspace y Kiro actualizando requirements.md](docs/kiro/01-steering-y-spec-requirements.webp) | ![Kiro actualizando design.md de la spec](docs/kiro/02-spec-design.webp) |
+| **Steering** (product, structure y tech) cargado en el Workspace mientras Kiro ajusta `requirements.md`. | Kiro actualizando **`design.md`** de la spec `villa-a-tiempo`. |
+| ![Lista de tareas de la ola 0 en Kiro](docs/kiro/03-tasks-ola-0.webp) | ![Ola 1: tareas de estado.py ejecutadas por un subagente de Kiro](docs/kiro/04-tasks-ola-1-subagente.webp) |
+| **`tasks.md`**: ejecución de la ola 0 (esqueleto del proyecto) tarea por tarea. | **Ola 1** (`estado.py`): un subagente de Kiro implementa la tarea y corre las pruebas de los bordes horarios. |
 
 ## Cómo correrlo
 

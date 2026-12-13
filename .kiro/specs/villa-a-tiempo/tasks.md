@@ -257,7 +257,7 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
   _Requirements: 2.7_
 - [ ] 24.2 `curl <API_URL>/ask` con `ASK_MODO=bedrock` activo y verificar `fuente: "bedrock"` (si la cuenta tiene cuota)
   _Requirements: 2.1_
-- [ ] 24.3 Verificar que el `.ics` descargado se importa en Google Calendar con repetición diaria y hora 17:00 Lima
+- [x] 24.3 Verificar que el `.ics` descargado se importa en Google Calendar con repetición diaria y hora 17:00 Lima
   _Requirements: 4.3_
 - [x] 24.4 Verificar logs y métrica de errores visibles en CloudWatch; confirmar que la alarma está configurada con `FunctionName`
   _Requirements: 7.5_
