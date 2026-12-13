@@ -190,7 +190,7 @@ Implementa en un solo paso la Wave 2 (tareas 4.1 a 5.3) y la Wave 3 (tareas 6.1 
 Agrega además estos ajustes:
 1) En app.py, si el parámetro `now` llega sin zona horaria, interprétalo como hora de America/Lima (no UTC). Agrega un test.
 2) En estado.py, el mensaje entre 20:00 y 01:59:59 debe empezar con «Ya no puedes sacar la basura; la franja cerró a las 20:00.» y luego decir que el camión pasa de 20:00 a 02:00 según el horario oficial programado y que la hora real puede variar (art. 14). Ajusta los tests si hace falta.
-3) En estado.py, quita la frase «Recuerda usar bolsas bien cerradas» (no está verificada en la ordenanza) y borra la variable `proxima` que no se usa.
+3) En estado.py, cambia «Recuerda usar bolsas bien cerradas.» por «Usa una bolsa negra bien cerrada (art. 9).» y borra la variable `proxima` que no se usa.
 No ejecutes nada de AWS ni sam. No modifiques backend/data/horarios.json ni backend/data/ordenanza.json.
 Al final corre: python -m pytest backend/tests -q
 ```
