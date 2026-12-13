@@ -30,7 +30,7 @@ Hackatón «AWS desde cero» (Código Facilito + AWS), **Reto 3: Impacto Social*
 
 - **MVP, en orden de prioridad:**
   1. Estado ahora (`/status`), con ambas franjas, artículo y aviso de vigencia. Parámetro `now` para la demo (respuesta con `simulado: true`).
-  2. «Pregúntale a Villa» (`/ask`, Bedrock): preguntas libres, lectura fácil, ~80 palabras, cita de artículo.
+  2. «Pregúntale a Villa» (`/ask`, Bedrock con plan B local por palabras clave): preguntas libres, lectura fácil, ~80 palabras, cita de artículo.
   3. Voz (`/tts`, Polly): botón «Escuchar» en cada respuesta.
   4. Recordatorio `.ics` diario a las 17:00 (America/Lima).
   5. Reporte guiado: tipo de problema → foto (opcional, Rekognition) → referencia del lugar → texto listo → enlace al OEFA con instrucciones.

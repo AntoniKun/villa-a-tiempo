@@ -25,13 +25,13 @@
 ### MVP (en orden de prioridad)
 
 1. **Estado ahora** (`/status`, determinístico): dentro de 17:00–20:00 → «Sí, hasta las 8:00 p. m.»; fuera → «La próxima franja abre hoy/mañana a las 5:00 p. m.». Siempre las dos franjas (sacar vs. camión) y el aviso «rige desde enero de 2027».
-2. **Pregúntale a Villa** (`/ask`, Bedrock): «¿me pueden multar?», «¿qué hago con el desmonte?», «¿puedo quemar basura?». Lectura fácil, cita del artículo, solo con el contenido de la ordenanza.
-3. **Escuchar** (`/tts`, Polly): voz neural en español en cada respuesta.
+2. **Pregúntale a Villa** (`/ask`, Bedrock; plan B local por palabras clave mientras la cuenta no tenga cuota de Bedrock): «¿me pueden multar?», «¿qué hago con el desmonte?», «¿puedo quemar basura?». Lectura fácil, cita del artículo, solo con el contenido de la ordenanza.
+3. **Escuchar** (`/tts`, Polly): voz en español en cada respuesta (motor standard, Lupe: en us-east-2 no hay voces neural).
 4. **Recordatorio `.ics`**: diario a las 17:00 (`RRULE:FREQ=DAILY`, `TZID=America/Lima`).
 5. **Reporte guiado**: tipo de problema (camión no pasó / punto crítico / quema / desmonte) → foto (Rekognition detecta basura, desmonte o humo) → referencia del lugar → texto de reporte listo → botón a Reporta Residuos con instrucciones.
 6. **Accesibilidad**: micrófono grande, alto contraste, letra grande, lectura fácil, teclado, `aria-label`, sin depender solo del color.
 
-**Orden de recorte:** Transcribe (plan B: Web Speech API) → Rekognition → DynamoDB → Location. **Nunca se recortan:** status, Bedrock, Polly, `.ics` y reporte guiado (aunque sea sin foto).
+**Orden de recorte:** Transcribe (plan B: Web Speech API) → Rekognition → DynamoDB → Location. **Nunca se recortan:** status, `/ask` (con Bedrock o con su plan B local), Polly, `.ics` y reporte guiado (aunque sea sin foto).
 
 **Fuera de alcance:** cuentas, WhatsApp/push, app nativa, mapa propio.
 
