@@ -38,4 +38,28 @@ def sintetizar(
     Lanza:
       Exception si Polly o S3 fallan (el caller en app.py devuelve 502).
     """
-    raise NotImplementedError("sintetizar aún no implementado")
+    respuesta = polly_client.synthesize_speech(
+        Engine="standard",
+        VoiceId="Lupe",
+        LanguageCode="es-US",
+        OutputFormat="mp3",
+        Text=texto,
+    )
+
+    audio_data = respuesta["AudioStream"].read()
+
+    s3_key = f"{s3_prefix}{uuid.uuid4()}.mp3"
+    s3_client.put_object(
+        Bucket=bucket,
+        Key=s3_key,
+        Body=audio_data,
+        ContentType="audio/mpeg",
+    )
+
+    audio_url = s3_client.generate_presigned_url(
+        "get_object",
+        Params={"Bucket": bucket, "Key": s3_key},
+        ExpiresIn=3600,
+    )
+
+    return {"audio_url": audio_url}

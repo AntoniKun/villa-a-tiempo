@@ -63,7 +63,7 @@ def calcular_estado(ahora: datetime) -> dict:
         mensaje = (
             "Puedes sacar tu basura ahora. "
             "La franja cierra a las 20:00. "
-            "Recuerda usar bolsas bien cerradas."
+            "Usa una bolsa negra bien cerrada (art. 9)."
         )
 
     # ── Franja del camión: 20:00–23:59:59 ────────────────────────────────────
@@ -72,8 +72,9 @@ def calcular_estado(ahora: datetime) -> dict:
         puede_sacar = False
         en_ruta_camion = True
         mensaje = (
-            "El camión está en ruta según el horario oficial programado "
-            "(20:00–02:00). La hora real puede variar (art. 14)."
+            "Ya no puedes sacar la basura; la franja cerró a las 20:00. "
+            "El camión pasa de 20:00 a 02:00 según el horario oficial programado; "
+            "la hora real puede variar (art. 14)."
         )
 
     # ── Franja del camión: 00:00–01:59:59 (madrugada, cruza medianoche) ──────
@@ -82,8 +83,9 @@ def calcular_estado(ahora: datetime) -> dict:
         puede_sacar = False
         en_ruta_camion = True
         mensaje = (
-            "El camión está en ruta según el horario oficial programado "
-            "(20:00–02:00). La hora real puede variar (art. 14)."
+            "Ya no puedes sacar la basura; la franja cerró a las 20:00. "
+            "El camión pasa de 20:00 a 02:00 según el horario oficial programado; "
+            "la hora real puede variar (art. 14)."
         )
 
     # ── Ventana cerrada: 02:00–16:59:59 ──────────────────────────────────────
@@ -91,14 +93,13 @@ def calcular_estado(ahora: datetime) -> dict:
     else:
         puede_sacar = False
         en_ruta_camion = False
-        proxima = _proxima_apertura(ahora_lima)
         mensaje = (
-            f"Ahora no puedes sacar la basura. "
-            f"La próxima franja abre hoy a las 17:00."
+            "Ahora no puedes sacar la basura. "
+            "La próxima franja abre hoy a las 17:00."
             if ahora_lima < ahora_lima.replace(hour=17, minute=0, second=0, microsecond=0)
             else (
-                f"Ahora no puedes sacar la basura. "
-                f"La próxima franja abre mañana a las 17:00."
+                "Ahora no puedes sacar la basura. "
+                "La próxima franja abre mañana a las 17:00."
             )
         )
 

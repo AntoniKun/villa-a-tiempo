@@ -15,6 +15,21 @@ logger.setLevel(logging.INFO)
 
 ENLACE_OEFA = "https://www.oefa.gob.pe/reportaresiduos/"
 
+_INSTRUCCIONES_OEFA = [
+    "1. Abre Reporta Residuos en: https://www.oefa.gob.pe/reportaresiduos/",
+    "2. Crea un nuevo reporte.",
+    "3. Pega el texto del borrador en el campo de descripción.",
+    "4. Adjunta la foto si tomaste una.",
+    "5. Envía el reporte.",
+]
+
+# Etiquetas de Rekognition consideradas relevantes para residuos
+_ETIQUETAS_RELEVANTES = {
+    "trash", "garbage", "waste", "litter", "debris", "rubbish",
+    "dumpster", "bin", "pile", "pollution", "fire", "smoke",
+    "burning", "dump", "junk",
+}
+
 
 def analizar(
     tipo_problema: str,
@@ -39,4 +54,54 @@ def analizar(
       instrucciones_oefa    list   — pasos numerados para usar Reporta Residuos
       enlace_oefa           str    — URL de Reporta Residuos
     """
-    raise NotImplementedError("analizar aún no implementado")
+    etiquetas: list[str] = []
+
+    # ── Rekognition (opcional) ────────────────────────────────────────────────
+    if rekognition_enabled and s3_key and rekognition_client is not None:
+        try:
+            # s3_key tiene formato "bucket/key" o solo "key";
+            # en esta app siempre pasamos el key; el bucket lo lee de BUCKET_NAME.
+            # Para que funcione con stubs, aceptamos el formato más simple.
+            bucket_name, _, object_key = s3_key.partition("/")
+            if not object_key:
+                # s3_key es solo la clave (sin bucket)
+                object_key = bucket_name
+                bucket_name = ""  # el caller en app.py inyecta BUCKET_NAME
+
+            respuesta_rek = rekognition_client.detect_labels(
+                Image={
+                    "S3Object": {
+                        "Bucket": bucket_name,
+                        "Name": object_key,
+                    }
+                },
+                MaxLabels=10,
+                MinConfidence=70.0,
+            )
+            etiquetas = [
+                label["Name"]
+                for label in respuesta_rek.get("Labels", [])
+                if label["Name"].lower() in _ETIQUETAS_RELEVANTES
+            ]
+        except Exception as exc:
+            logger.warning("Rekognition no disponible: %s", exc)
+
+    # ── Borrador ──────────────────────────────────────────────────────────────
+    lineas_borrador = [
+        f"Problema: {tipo_problema}",
+        f"Ubicación: {referencia}",
+        "Distrito: Villa El Salvador, Lima",
+    ]
+    if etiquetas:
+        lineas_borrador.append(f"Elementos detectados en la foto: {', '.join(etiquetas)}")
+    if s3_key:
+        lineas_borrador.append("Se adjunta foto como evidencia.")
+
+    borrador_reporte = "\n".join(lineas_borrador)
+
+    return {
+        "etiquetas": etiquetas,
+        "borrador_reporte": borrador_reporte,
+        "instrucciones_oefa": _INSTRUCCIONES_OEFA,
+        "enlace_oefa": ENLACE_OEFA,
+    }

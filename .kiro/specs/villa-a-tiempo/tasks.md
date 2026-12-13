@@ -53,52 +53,52 @@ Implementación por olas del MVP de Villa a Tiempo. El orden sigue la prioridad 
 
 ### Wave 2 — `ics.py`: recordatorio iCalendar
 
-- [ ] 4.1 Implementar bloque `VTIMEZONE` para `America/Lima` (UTC−5, sin DST)
+- [x] 4.1 Implementar bloque `VTIMEZONE` para `America/Lima` (UTC−5, sin DST)
   _Requirements: 4.4_
-- [ ] 4.2 Calcular `DTSTART;TZID=America/Lima:` como próximo día a las 17:00
+- [x] 4.2 Calcular `DTSTART;TZID=America/Lima:` como próximo día a las 17:00
   _Requirements: 4.2_
-- [ ] 4.3 Incluir `RRULE:FREQ=DAILY`, `SUMMARY` y `DESCRIPTION`
+- [x] 4.3 Incluir `RRULE:FREQ=DAILY`, `SUMMARY` y `DESCRIPTION`
   _Requirements: 4.3, 4.5_
-- [ ] 4.4 Generar `UID` único por llamada con `uuid4`
+- [x] 4.4 Generar `UID` único por llamada con `uuid4`
   _Requirements: 4.6_
-- [ ] 4.5 Formatear el archivo con líneas `\r\n` según RFC 5545 y devolver el string completo
+- [x] 4.5 Formatear el archivo con líneas `\r\n` según RFC 5545 y devolver el string completo
   _Requirements: 4.1_
 
 ### Wave 2 — Tests de `ics.py`
 
-- [ ] 5.1 Test de ejemplo: `RRULE:FREQ=DAILY` aparece en el output
+- [x] 5.1 Test de ejemplo: `RRULE:FREQ=DAILY` aparece en el output
   _Requirements: 4.3_
-- [ ] 5.2 Test de ejemplo: `DTSTART;TZID=America/Lima:` con hora `170000` aparece en el output
+- [x] 5.2 Test de ejemplo: `DTSTART;TZID=America/Lima:` con hora `170000` aparece en el output
   _Requirements: 4.2_
-- [ ] 5.3 PBT Hypothesis Property 8: RRULE, DTSTART y UID único entre dos llamadas, ≥ 50 muestras
+- [x] 5.3 PBT Hypothesis Property 8: RRULE, DTSTART y UID único entre dos llamadas, ≥ 50 muestras
   _Requirements: 4.2, 4.3, 4.6_
 
 ### Wave 3 — `app.py`: handler y router con `/status` y `/reminder.ics`
 
-- [ ] 6.1 Parsear `rawPath` y `httpMethod` del evento API Gateway HTTP en `lambda_handler`; los módulos de dominio se importan como paquete (`from src.estado import calcular_estado`, `from src.ics import generar_ics`, etc.)
+- [x] 6.1 Parsear `rawPath` y `httpMethod` del evento API Gateway HTTP en `lambda_handler`; los módulos de dominio se importan como paquete (`from src.estado import calcular_estado`, `from src.ics import generar_ics`, etc.)
   _Requirements: 7.1, 7.2_
-- [ ] 6.2 Implementar helper `_responder(status_code, body, extra_headers)` con cabeceras CORS
+- [x] 6.2 Implementar helper `_responder(status_code, body, extra_headers)` con cabeceras CORS
   _Requirements: 1.9_
-- [ ] 6.3 Implementar ruta `GET /status`: parsear `now` opcional (ISO 8601 → 400 si inválido), llamar `calcular_estado`, agregar `simulado`
+- [x] 6.3 Implementar ruta `GET /status`: parsear `now` opcional (ISO 8601 → 400 si inválido), llamar `calcular_estado`, agregar `simulado`
   _Requirements: 1.1, 1.7, 1.8_
-- [ ] 6.4 Implementar ruta `GET /reminder.ics`: llamar `generar_ics`, responder con `Content-Type: text/calendar`
+- [x] 6.4 Implementar ruta `GET /reminder.ics`: llamar `generar_ics`, responder con `Content-Type: text/calendar`
   _Requirements: 4.1_
-- [ ] 6.5 Implementar respuesta 404 para rutas no registradas y captura global de excepciones con 500
+- [x] 6.5 Implementar respuesta 404 para rutas no registradas y captura global de excepciones con 500
   _Requirements: 7.1_
 
 ### Wave 3 — Tests de routing y `/status`
 
-- [ ] 7.1 Test: `GET /status` sin `now` devuelve 200 con `puede_sacar`, `franja`, `servicio`, `vigencia`, `simulado: false`
+- [x] 7.1 Test: `GET /status` sin `now` devuelve 200 con `puede_sacar`, `franja`, `servicio`, `vigencia`, `simulado: false`
   _Requirements: 1.5, 1.6_
-- [ ] 7.2 Test: `GET /status?now=2026-12-14T21:00:00-05:00` devuelve `simulado: true` y `puede_sacar: false`
+- [x] 7.2 Test: `GET /status?now=2026-12-14T21:00:00-05:00` devuelve `simulado: true` y `puede_sacar: false`
   _Requirements: 1.7_
-- [ ] 7.3 Test: `GET /status?now=invalid` devuelve 400
+- [x] 7.3 Test: `GET /status?now=invalid` devuelve 400
   _Requirements: 1.8_
-- [ ] 7.4 Test: `GET /reminder.ics` devuelve 200 con `Content-Type: text/calendar` y body con `RRULE`
+- [x] 7.4 Test: `GET /reminder.ics` devuelve 200 con `Content-Type: text/calendar` y body con `RRULE`
   _Requirements: 4.1_
-- [ ] 7.5 Test: ruta desconocida devuelve 404
+- [x] 7.5 Test: ruta desconocida devuelve 404
   _Requirements: 7.2_
-- [ ] 7.6 Test: cabecera `Access-Control-Allow-Origin` presente en todas las respuestas
+- [x] 7.6 Test: cabecera `Access-Control-Allow-Origin` presente en todas las respuestas
   _Requirements: 1.9_
 
 ### Wave 3.5 — `template.yaml` mínimo + primer deploy

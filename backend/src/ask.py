@@ -26,6 +26,20 @@ _STOPWORDS = frozenset([
     "le", "nos", "me", "te", "si", "no", "ni", "mi", "tu", "o",
 ])
 
+_VIGENCIA = "Rige desde enero de 2027. 2026 es periodo de sensibilización."
+
+_MSG_NO_ENCONTRADO = (
+    "No lo dice la ordenanza; consulta con la Municipalidad de VES."
+)
+
+# ── Prompt del sistema para Bedrock ──────────────────────────────────────────
+_SYSTEM_PROMPT_TEMPLATE = """\
+Eres el asistente "Villa a Tiempo". Responde SOLO con información de la siguiente ordenanza de residuos de Villa El Salvador (Lima, Perú). Responde en español peruano sencillo, en lectura fácil, con un máximo de 80 palabras. Siempre cita el artículo con «(art. N)». Si la pregunta es sobre multas u obligaciones, agrega: «{vigencia}». Si la información no está en la ordenanza, responde exactamente: «No lo dice la ordenanza; consulta con la Municipalidad de VES.»
+
+ORDENANZA:
+{articulos_texto}
+"""
+
 
 def _normalizar(texto: str) -> list[str]:
     """
@@ -36,7 +50,15 @@ def _normalizar(texto: str) -> list[str]:
     4. Divide por espacios y puntuación
     5. Filtra stopwords y tokens vacíos
     """
-    raise NotImplementedError("_normalizar aún no implementado")
+    # 1. Minúsculas
+    texto = texto.lower()
+    # 2 & 3. Eliminar tildes: NFD separa base + diacrítico; se queda solo el base ASCII
+    nfd = unicodedata.normalize("NFD", texto)
+    solo_ascii = nfd.encode("ascii", "ignore").decode("ascii")
+    # 4. Dividir por espacios y puntuación
+    tokens = re.split(r"[^a-z0-9]+", solo_ascii)
+    # 5. Filtrar stopwords y vacíos
+    return [t for t in tokens if t and t not in _STOPWORDS]
 
 
 def _buscar_local(pregunta: str, articulos: list) -> dict:
@@ -49,7 +71,35 @@ def _buscar_local(pregunta: str, articulos: list) -> dict:
       articulos   list   — lista de nums de artículos citados
       fuente      str    — siempre "local"
     """
-    raise NotImplementedError("_buscar_local aún no implementado")
+    tokens = set(_normalizar(pregunta))
+
+    mejor_puntuacion = 0
+    mejor_articulo = None
+
+    for art in articulos:
+        kw = set(_normalizar(" ".join(art.get("palabras_clave", []))))
+        puntuacion = len(tokens & kw)
+        if puntuacion > mejor_puntuacion:
+            mejor_puntuacion = puntuacion
+            mejor_articulo = art
+
+    if mejor_puntuacion == 0 or mejor_articulo is None:
+        return {
+            "respuesta": _MSG_NO_ENCONTRADO,
+            "articulos": [],
+            "fuente": "local",
+        }
+
+    num = mejor_articulo["num"]
+    respuesta = f"{mejor_articulo['lectura_facil']} (art. {num})"
+    if mejor_articulo.get("es_multa_o_prohibicion"):
+        respuesta += f" {_VIGENCIA}"
+
+    return {
+        "respuesta": respuesta,
+        "articulos": [num],
+        "fuente": "local",
+    }
 
 
 def responder(
@@ -77,4 +127,32 @@ def responder(
       articulos   list   — lista de nums de artículos citados
       fuente      str    — "bedrock" | "local"
     """
-    raise NotImplementedError("responder aún no implementado")
+    if ask_modo != "bedrock":
+        return _buscar_local(pregunta, ordenanza)
+
+    # Construir el texto del prompt con todos los artículos
+    articulos_texto = "\n".join(
+        f"Art. {a['num']} — {a['titulo']}: {a['lectura_facil']}"
+        for a in ordenanza
+    )
+    system_prompt = _SYSTEM_PROMPT_TEMPLATE.format(
+        vigencia=_VIGENCIA,
+        articulos_texto=articulos_texto,
+    )
+
+    try:
+        response = bedrock_client.converse(
+            modelId="us.anthropic.claude-haiku-4-5-20251001-v1:0",
+            system=[{"text": system_prompt}],
+            messages=[{"role": "user", "content": [{"text": pregunta}]}],
+            inferenceConfig={"maxTokens": 300},
+        )
+        texto = response["output"]["message"]["content"][0]["text"].strip()
+        return {
+            "respuesta": texto,
+            "articulos": [],
+            "fuente": "bedrock",
+        }
+    except Exception as exc:
+        logger.warning("Bedrock no disponible, usando plan B local: %s", exc)
+        return _buscar_local(pregunta, ordenanza)
