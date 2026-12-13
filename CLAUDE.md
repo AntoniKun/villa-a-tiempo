@@ -8,4 +8,4 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Hackathon rule: the project is built with Kiro (spec, steering and most of the code). Update 13 Dec 2026: the organizers confirmed on the hackathon Discord that, when Kiro credits run out, other AI tools may be used to keep developing; what is evaluated is the use of AWS services (architecture and tools). Kiro stays the main tool; Claude Code may write product code when the user asks for it.
 - Reply to the user in Spanish.
-- Current status, team handoff and the next Kiro prompts are in `docs/TRASPASO_LEYSI.md`: read it first before helping with the next wave.
+- The MVP is finished and deployed. Status and test results: `README.md` and `docs/VERIFICACION.md`; video script: `docs/GUION_VIDEO.md`.
