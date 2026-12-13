@@ -168,4 +168,4 @@ docs/               plan, fuentes (PDF de la ordenanza), arquitectura
 ## Equipo «Desvelados Yamtonio»
 
 - **Antonio** ([@AntoniKun](https://github.com/AntoniKun)): backend en AWS, infraestructura, costos y documentación.
-- **Leysi** ([@yamwin](https://github.com/yamwin)): frontend con Kiro, accesibilidad y video.
+- **Leysi** ([@YAMWI](https://github.com/YAMWI)): frontend con Kiro, accesibilidad y video.
