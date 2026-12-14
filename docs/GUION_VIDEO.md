@@ -41,13 +41,13 @@
 
 **Pantalla:** toma real de una calle de Villa El Salvador de noche, con bolsas en la vereda (sin personas). Texto sobre la imagen: «Villa El Salvador · 9:00 p. m.».
 
-**A:** «En Villa El Salvador hay un horario nuevo para sacar la basura. ¿Lo conoces? La mayoría de vecinos no. Y desde enero de 2027, equivocarse puede costar una multa.»
+**A:** «En Villa El Salvador hay un horario nuevo para sacar la basura. ¿Lo conoces? La mayoría de vecinos no. Y desde enero de 2027, estas reglas serán obligatorias.»
 
 ### 2. El problema (0:20 – 0:55)
 
 **Pantalla:** el PDF de la Ordenanza 542-MVES en El Peruano (página 4, la tabla) y luego una tarjeta simple con las dos franjas.
 
-**L:** «La Ordenanza 542 dice que la basura se saca de cinco a ocho de la noche, y que el camión pasa de ocho de la noche a dos de la mañana, todos los días. Este año es de sensibilización: desde enero de 2027 ya hay multas, por ejemplo la mitad de una UIT por quemar basura. Pero todo eso está en un PDF legal. Los adultos mayores, las personas con baja visión o con poca experiencia digital no lo van a leer. Y si quieren denunciar un punto de basura ante el OEFA, no saben cómo hacerlo.»
+**L:** «La Ordenanza 542 dice que la basura se saca de cinco a ocho de la noche, y que el camión pasa de ocho de la noche a dos de la mañana, todos los días. Este año es de sensibilización: desde enero de 2027 las reglas serán obligatorias, y quien no las cumpla podrá recibir una multa. Pero todo eso está en un PDF legal. Los adultos mayores, las personas con baja visión o con poca experiencia digital no lo van a leer. Y si quieren denunciar un punto de basura ante el OEFA, no saben cómo hacerlo.»
 
 ### 3. La solución (0:55 – 1:05)
 
@@ -63,7 +63,7 @@
 **L:** «Lo primero: ¿puedo sacar mi basura ahora? La respuesta es directa: sí o no, con la hora de Lima. Siempre muestra las dos franjas por separado y avisa que la ordenanza rige desde 2027. Si no puedes leer bien, la app te lo dice en voz alta, y puedes agrandar la letra.»
 
 **4b. Pregúntale a Villa (1:35 – 2:10)**
-**Pantalla:** tocar «Hablar» y decir: «¿Puedo quemar basura?». Aparece la respuesta con el artículo 13 y la multa. Tocar «Escuchar». Después escribir una pregunta que no está en la ordenanza, por ejemplo «¿cuánto cuesta un pasaje a Cusco?», y mostrar que responde «No lo dice la ordenanza; consulta con la Municipalidad de VES».
+**Pantalla:** tocar «Hablar» y decir: «¿Puedo quemar basura?». Aparece la respuesta: primero lo que sí se debe hacer, luego el artículo 13 y la multa explicada (qué es la UIT). Tocar «Escuchar». Después escribir una pregunta que no está en la ordenanza, por ejemplo «¿cuánto cuesta un pasaje a Cusco?», y mostrar que responde «No lo dice la ordenanza; consulta con la Municipalidad de VES».
 
 **A:** «También puedes preguntar con tus palabras. La respuesta sale en lectura fácil y cita el artículo de la ordenanza. Y si la ordenanza no lo dice, no inventa: te manda a la Municipalidad.»
 

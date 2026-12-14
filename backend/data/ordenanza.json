@@ -22,7 +22,7 @@
       "num": "Segundo",
       "titulo": "Sensibilización durante 2026 y entrada en vigencia",
       "texto": "DISPONER que, a partir de la publicación de la presente Ordenanza, se realizarán acciones de sensibilización mediante la educación y sensibilización ambiental para la difusión del horario y frecuencia del servicio de recolección de residuos sólidos en el distrito de Villa El Salvador, durante todo el año fiscal 2026. Asimismo, la presente ordenanza entrará en vigencia al día siguiente de vencido dicho plazo de implementación.",
-      "lectura_facil": "Durante todo 2026 la Municipalidad solo informa y educa a los vecinos sobre el horario. La ordenanza empieza a regir en enero de 2027. Desde esa fecha se pueden aplicar las multas.",
+      "lectura_facil": "Durante todo 2026 la Municipalidad informa y educa a los vecinos sobre el horario. La ordenanza empieza a regir en enero de 2027: desde esa fecha, no cumplirla puede tener multa.",
       "palabras_clave": [
         "vigencia",
         "vigente",
@@ -119,7 +119,7 @@
       "num": "7",
       "titulo": "Cumplimiento estricto de las normas",
       "texto": "Bajo ninguna circunstancia, los generadores podrán entregar sus residuos sólidos municipales a recicladores informales, asociaciones de recicladores no formalizadas ni registradas en el registro municipal correspondiente, o a empresas no formalizadas. Además, queda prohibido desechar residuos sólidos en calles, avenidas o cualquier otro lugar no autorizado.",
-      "lectura_facil": "No entregues tu basura a recicladores informales ni a empresas que no estén registradas en la Municipalidad. Tampoco puedes botar basura en calles, avenidas u otros lugares no autorizados.",
+      "lectura_facil": "Entrega tu basura solo al servicio municipal o a recicladores registrados en la Municipalidad. No se la des a recicladores informales ni a empresas no registradas, y no la botes en calles, avenidas u otros lugares no autorizados.",
       "palabras_clave": [
         "reciclador",
         "recicladores",
@@ -161,7 +161,7 @@
       "num": "9",
       "titulo": "Cómo entregan la basura las viviendas",
       "texto": "Los generadores deben acercarse a entregar sus residuos sólidos no aprovechables utilizando una bolsa negra en los lugares de acopio y/o en los puntos donde el vehículo recolector se estacione según la microruta establecida, la cual debe estar bien cerrada. Además, los generadores deben mantener limpia su vereda correspondiente.",
-      "lectura_facil": "La basura que no se recicla va en una bolsa negra bien cerrada. Llévala al punto de acopio o al lugar donde se estaciona el camión en tu ruta. Mantén limpia tu vereda. Romper bolsas de basura en la calle tiene multa del 10 % de la UIT (código 03-149).",
+      "lectura_facil": "La basura que no se recicla va en una bolsa negra bien cerrada. Llévala al punto de acopio o al lugar donde se estaciona el camión en tu ruta, y mantén limpia tu vereda. Romper bolsas de basura en la calle está prohibido y tiene multa del 10 % de la UIT (código 03-149). La UIT es un valor que el Estado fija cada año para calcular multas y trámites.",
       "palabras_clave": [
         "bolsa",
         "bolsas",
@@ -202,7 +202,7 @@
       "num": "11",
       "titulo": "Centros de acopio de residuos de mercados",
       "texto": "Todo mercado debe contar con un centro de acondicionamiento de residuos sólidos (centro de acopio de residuos sólidos) que debe estar construido para tal fin, acorde con las siguientes características mínimas: a) Debe estar ubicado lejos de la zona de comercialización y de los almacenes, de manera que facilite su recolección. b) Debe contar con suelo compactado o afirmado y preferentemente revestido con concreto u otro material impermeable. c) Debe estar ubicado en un lugar con acceso directo que no dificulte la libre transitabilidad para el ingreso de los camiones compactadores. d) Debe contar con contenedores de volumen acorde a la generación del mercado. e) Debe contar con canales para la evacuación de lixiviados y escorrentías. Así mismo, los residuos sólidos generados en los mercados deben almacenarse en bolsas de color negro de volumen de 140 litros llenadas hasta la capacidad de ¾ de su contenido.",
-      "lectura_facil": "Cada mercado debe tener un centro de acopio de basura, lejos de los puestos, con piso firme, contenedores suficientes y fácil acceso para el camión. La basura del mercado va en bolsas negras de 140 litros, llenas solo hasta 3/4. Un mercado sin centro de acopio puede recibir una multa del 100 % de la UIT (código 03-150) y hasta la clausura.",
+      "lectura_facil": "Cada mercado debe tener un centro de acopio de basura, lejos de los puestos y con fácil acceso para el camión. Su basura va en bolsas negras de 140 litros, llenas hasta 3/4. Si un mercado no tiene centro de acopio, puede recibir multa del 100 % de la UIT (código 03-150) y hasta la clausura. La UIT es un valor que el Estado fija cada año para calcular multas y trámites.",
       "palabras_clave": [
         "mercado",
         "mercados",
@@ -220,7 +220,7 @@
       "num": "12",
       "titulo": "Terrenos sin construir",
       "texto": "Los propietarios de los terrenos sin construir tienen la obligación de cercar el espacio correspondiente con el fin de no ser convertidos en depósitos de desmonte, residuos sólidos domiciliarios o letrinas públicas evitando la generación de focos infecciosos, de no cumplir se procede con la sanción administrativa correspondiente al propietario del predio.",
-      "lectura_facil": "Si tienes un terreno sin construir, debes cercarlo para que nadie bote ahí basura ni desmonte y no se vuelva un foco infeccioso. Si no lo cercas, la Municipalidad puede sancionar al dueño.",
+      "lectura_facil": "Si tienes un terreno sin construir, cércalo para que nadie bote ahí basura ni desmonte y no se vuelva un foco infeccioso. Si no se cerca, la Municipalidad puede sancionar al dueño.",
       "palabras_clave": [
         "terreno",
         "terrenos",
@@ -241,7 +241,7 @@
       "num": "13",
       "titulo": "Prohibición de quemar basura",
       "texto": "Está prohibido la quema o incineración de residuos sólidos en general en la vía pública y en el interior de viviendas o edificios o en terrenos sin construir, bajo aplicación de las sanciones administrativas correspondientes.",
-      "lectura_facil": "No puedes quemar basura: ni en la calle, ni dentro de tu casa o edificio, ni en terrenos sin construir. Quemar basura en la vía pública tiene multa del 50 % de la UIT (código 03-151).",
+      "lectura_facil": "Lo correcto es sacar tu basura en bolsa cerrada de 5 a 8 de la noche, para que el camión la recoja. No la quemes: está prohibido en la calle, dentro de casa o en terrenos sin construir. Quemarla en la vía pública tiene multa del 50 % de la UIT (código 03-151). La UIT es un valor que el Estado fija cada año para calcular multas y trámites.",
       "palabras_clave": [
         "quemar",
         "quemo",
@@ -340,7 +340,7 @@
       "num": "18",
       "titulo": "Prohibiciones: sacar la basura fuera de hora y botarla en la calle",
       "texto": "Se prohíbe disponer los residuos para la recolección fuera del horario establecido en la presente Ordenanza para los grupos, empresas e industrias, así como desechar los residuos sólidos en la vía pública, bajo la advertencia de que se aplicará la multa correspondiente. Está prohibido que el personal de recolección de la Subgerencia de Limpieza Pública, utilicen los vehículos recolectores para segregar los residuos sólidos municipales, tal responsabilidad es compartida por los conductores de los vehículos recolectores y el jefe inmediato superior.",
-      "lectura_facil": "Está prohibido sacar la basura fuera del horario (17:00 a 20:00) y botarla en la calle. Quien lo haga puede recibir una multa. La ordenanza no dice el monto de esa multa; consulta con la Municipalidad de VES. Además, el personal del camión no puede usar el vehículo para separar la basura.",
+      "lectura_facil": "Saca tu basura solo de 5 a 8 de la noche (17:00 a 20:00) y no la dejes en la calle fuera de ese horario: está prohibido y puede tener multa. La ordenanza no dice el monto de esa multa; consulta con la Municipalidad de VES. Además, el personal del camión no puede usar el vehículo para separar la basura.",
       "palabras_clave": [
         "prohibido",
         "prohibicion",
