@@ -4,6 +4,7 @@
 
 - **Demo:** https://villa-a-tiempo.amplify.app
 - **Video (≤ 5 min):** https://youtu.be/ulx8W-R1B2Q
+- **Costos y retorno (payback):** [`docs/FINANZAS.md`](docs/FINANZAS.md)
 - Hackatón **«AWS desde cero»** (Código Facilito + AWS) · **Reto 3: Impacto Social** · Equipo **Desvelados Yamtonio**
 
 > ⚠️ Proyecto de hackathon. **No es un servicio oficial** de la Municipalidad de Villa El Salvador ni del OEFA.
@@ -100,6 +101,7 @@ Sin embargo, la cuenta del hackatón está en el **plan gratuito de AWS**, donde
 
 - **Gasto real al 14 de diciembre de 2026: US$0.03**, cubierto por los créditos del plan gratuito (quedan US$179.96; plan gratuito hasta el 11 de junio de 2027). No se pagó nada de bolsillo. La cuenta tiene un **AWS Budget de US$5** con alertas por correo.
 - No hay recursos que cobren por hora: Lambda, API Gateway, S3, Polly y Rekognition cobran solo por uso.
+- **Modelo de costos y payback** si la Municipalidad lo adopta: [`docs/FINANZAS.md`](docs/FINANZAS.md) y la hoja [`docs/finanzas/Villa_a_Tiempo_Payback.xlsx`](docs/finanzas/Villa_a_Tiempo_Payback.xlsx). Separa datos reales (precios oficiales de AWS, BCRP, INEI y el costo del recojo de VES según la Ordenanza 549-MVES) de los supuestos. Con 11,418 usuarios activos al mes, operar en AWS cuesta unos US$20.16 (S/ 69.98) al mes; la app se paga sola si ayuda a ahorrar el 0.087 % del costo del recojo, con un payback de 11.5 meses en el escenario base y 2.3 meses en el optimista.
 - Referencia aproximada: escuchar 1000 respuestas (unos 300 000 caracteres) con Polly standard cuesta alrededor de US$1.20, y analizar 1000 fotos con Rekognition alrededor de US$1.
 - **Al terminar el hackatón** (después del 17 de diciembre): `sam delete --stack-name villa-a-tiempo`, borrar la app de Amplify y revisar que no quede nada.
 
