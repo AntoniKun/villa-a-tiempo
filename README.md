@@ -3,7 +3,7 @@
 **Asistente web por voz para que los vecinos de Villa El Salvador (Lima) cumplan la nueva ordenanza de residuos y reporten problemas.** Sin descargas, con letra grande y pensado para adultos mayores.
 
 - **Demo:** https://villa-a-tiempo.amplify.app
-- **Video (≤ 5 min):** _pendiente_
+- **Video (≤ 5 min):** https://youtu.be/ulx8W-R1B2Q
 - Hackatón **«AWS desde cero»** (Código Facilito + AWS) · **Reto 3: Impacto Social** · Equipo **Desvelados Yamtonio**
 
 > ⚠️ Proyecto de hackathon. **No es un servicio oficial** de la Municipalidad de Villa El Salvador ni del OEFA.
@@ -98,7 +98,7 @@ Sin embargo, la cuenta del hackatón está en el **plan gratuito de AWS**, donde
 
 ## Costos
 
-- **Gasto real al 13 de diciembre de 2026: US$0.00** (Cost Explorer). La cuenta está en el plan gratuito, con créditos, y tiene un **AWS Budget de US$5** con alertas por correo.
+- **Gasto real al 14 de diciembre de 2026: US$0.03**, cubierto por los créditos del plan gratuito (quedan US$179.96; plan gratuito hasta el 11 de junio de 2027). No se pagó nada de bolsillo. La cuenta tiene un **AWS Budget de US$5** con alertas por correo.
 - No hay recursos que cobren por hora: Lambda, API Gateway, S3, Polly y Rekognition cobran solo por uso.
 - Referencia aproximada: escuchar 1000 respuestas (unos 300 000 caracteres) con Polly standard cuesta alrededor de US$1.20, y analizar 1000 fotos con Rekognition alrededor de US$1.
 - **Al terminar el hackatón** (después del 17 de diciembre): `sam delete --stack-name villa-a-tiempo`, borrar la app de Amplify y revisar que no quede nada.
@@ -122,6 +122,8 @@ Cuando se acabaron los créditos del plan gratuito de Kiro, los organizadores co
 | **Steering** (product, structure y tech) cargado en el Workspace mientras Kiro ajusta `requirements.md`. | Kiro actualizando **`design.md`** de la spec `villa-a-tiempo`. |
 | ![Lista de tareas de la ola 0 en Kiro](docs/kiro/03-tasks-ola-0.webp) | ![Ola 1: tareas de estado.py ejecutadas por un subagente de Kiro](docs/kiro/04-tasks-ola-1-subagente.webp) |
 | **`tasks.md`**: ejecución de la ola 0 (esqueleto del proyecto) tarea por tarea. | **Ola 1** (`estado.py`): un subagente de Kiro implementa la tarea y corre las pruebas de los bordes horarios. |
+| ![Terminal de Kiro con 162 pruebas pasadas](docs/kiro/05-pytest-162-passed.png) | |
+| **Pruebas finales** (14 dic 2026): `python -m pytest backend/tests -q` → **162 passed**. | |
 
 ## Cómo correrlo
 
